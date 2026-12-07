@@ -128,13 +128,13 @@ function assertPdfDependencyOnly(current,baseline){
 // Historical H45 PDF dependency contract remains independently verified.
 const H46_DEPENDENCY_HASHES = Object.freeze({
  'package.json':
-  '1e0a76bfbfabc9b9ccf40bb53933240402e734f3cf8c663eee446648dd968ec5',
+  '608b2df2cc89ae699c35393d84273ccb90926fc8f68d8abc3624eb3fe4c852b2',
  'package-lock.json':
-  '8a509548feaf0765f47e82255ab396661465f221e921089ad859c158a0b676ef',
+  '70a53d4309c74713c80463a164755bed0e6b6d8edbc4164dfb9f221b5abd42ba',
  'docker/migrator/package.json':
   '5bd5b79144fdc5b24dd58100796cd7a16b8c2ddaf0fc748df6e031268cd8ff0c',
  'docker/migrator/package-lock.json':
-  '3e2ee62732300a83510642d4852d631f1a868ce41fbed8abdd8cdcdc3e79257b'
+  '044681a3274952238e40938a075fae0fb601837e82c841693403692671376b07'
 });
 
 function assertH46DependencyIntegrity(reader=readFileSync){

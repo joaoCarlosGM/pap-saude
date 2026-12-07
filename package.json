@@ -157,6 +157,9 @@
     "undici@7": "7.30.2",
     "systeminformation": "5.33.26",
     "zod@4": "4.6.7",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.74.0",
+    "@capacitor/cli": {
+      "tar": "8.0.2"
+    }
   }
 }
