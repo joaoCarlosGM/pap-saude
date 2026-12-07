@@ -53,7 +53,7 @@ jobs:
       - name: Commercial Premium workspace browser and real account flows
         run: node tests/beta1/run-isolated.mjs commercial-browser
       - name: Build candidate images once and reuse builder for tools
-        run: bash scripts/admin-beta/build-images.sh "$GITHUB_SHA"
+        run: bash scripts/admin-beta/build-images.sh "$GITHUB_SHA" --h46
       - name: Isolated Nginx template syntax without host listeners
         run: |
           node scripts/admin-beta/test-nginx.mjs
