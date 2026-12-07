@@ -27,3 +27,27 @@ test('migration manifest is exact; existing infrastructure and deployment pipeli
  assert.equal(readFileSync('deploy/admin-beta/routes.map.conf','utf8'),nginxRouteMap());
  const nginx=readFileSync('deploy/admin-beta/nginx.conf','utf8');assert.ok(nginx.includes('proxy_set_header X-PAP-Beta-Client-IP $remote_addr'));assert.ok(!nginx.includes('$proxy_add_x_forwarded_for'));const log=nginx.match(/log_format[^;]+;/)![0];assert.doesNotMatch(log,/\$(?:request|request_uri|uri|args|http_cookie|http_referer|http_authorization)\b/);
 });
+
+test('only H46 selects the pinned security base for every image build', () => {
+ const directory = mkdtempSync('/tmp/pap-h46-build-contract-');
+ try {
+  writeFileSync(join(directory, 'docker'), '#!/usr/bin/env node\nconsole.log(JSON.stringify(process.argv.slice(2)));\n', { mode: 0o700 });
+  const sha = 'a'.repeat(40);
+  const env = { ...process.env, PATH: directory + ':' + process.env.PATH, DOCKER_HOST: 'unix:///var/run/docker.sock' };
+  const buildArguments = (...options: string[]): string[][] =>
+   execFileSync('bash', ['scripts/admin-beta/build-images.sh', sha, ...options], { env, encoding: 'utf8' })
+    .trim().split('\n').map(line => JSON.parse(line));
+  const historical = buildArguments();
+  const h46 = buildArguments('--h46');
+  assert.equal(h46.length, 4);
+  assert.deepEqual(h46.map(args => args[args.indexOf('-t') + 1]),
+   ['builder', 'web', 'migrator', 'tools'].map(kind => 'pap-admin-beta-' + kind + ':' + sha));
+  const historicalBase = 'docker.io/library/node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402';
+  const patchedBase = 'docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694';
+  assert.deepEqual(h46, historical.map(([command, ...args]) =>
+   [command, '--build-context', historicalBase + '=docker-image://' + patchedBase, ...args]));
+  assert.ok(historical.every(args => !args.includes('--build-context')));
+ } finally {
+  rmSync(directory, { recursive: true, force: true });
+ }
+});
