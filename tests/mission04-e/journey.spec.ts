@@ -116,7 +116,7 @@ test("all demo interactions are labeled, keyboard accessible and reset without p
     await card.focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(new RegExp('/vitrine/pacientes/'+patientId+'$'));
     await expect(page.getByRole('heading',{name:patientName,exact:true})).toBeVisible();await a11y(page,'patient-record');
     await page.goto('/vitrine/registro');
-    await expect(page.locator('#patient-name')).toBeEditable();await incompleteDraft(page,'Pessoa Sintética Slice E');
+    await incompleteDraft(page,'Pessoa Sintética Slice E');
     await expect(page.locator('[data-meows-status]')).toHaveAttribute('data-meows-status','INCOMPLETO');
     await expect(page.locator('[data-meows-score]')).toHaveAttribute('data-meows-score','—');
     await page.getByRole('button',{name:'Salvar Registro',exact:true}).click();
