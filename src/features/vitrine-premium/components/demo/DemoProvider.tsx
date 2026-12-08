@@ -8,10 +8,11 @@ import {chartRegistration, type ChartEvent} from '../../lib/longitudinal'
 import type {SoapNote} from "../../lib/registration-record"
 import type { RegistrationData } from '@/features/vitrine-premium/types/registration'
 
+import {showcaseStatePath, type ShowcaseChange, type ShowcaseSnapshot} from '../../lib/demo/persistence'
 import {resetAppointments} from '../../lib/demo-agenda'
 import {writeDemoPhoto} from '../../lib/demo-photo'
 import type {DemoNotice} from '../../lib/demo-notices'
-import {useCardService} from './CardServiceContext'
+import {CardServiceProvider, useCardService, type CardService} from './CardServiceContext'
 import {addSyntheticIdentity,mergeDemoLedgers,type DemoLedger,type SyntheticIdentity} from '@/features/vitrine-premium/lib/pap-id'
 
 type DemoContext = {
@@ -23,7 +24,8 @@ type DemoContext = {
   activity: ChartEvent[]
   save: (data: RegistrationData, operationId: string) => Promise<boolean>
   appendNote: (encounterId: string, note: SoapNote) => Promise<void>
-  reset: () => void
+  reset: () => Promise<void>
+  durable: boolean
   updateProfile: (patch: Partial<DemoProfile>) => void
   mainMenuOpen: boolean
   conversationMenuOpen: boolean
@@ -50,9 +52,34 @@ function initialShowcaseState() {
   return {...state, profile: editDemoProfile(state.profile, {name: 'Ana Paula Ferreira'})}
 }
 
-export function DemoProvider({ children }: { children: React.ReactNode }) {
+export function DemoProvider({ children, snapshot }: { children: React.ReactNode; snapshot?: ShowcaseSnapshot }) {
   const registry=useCardService()
-  const [state, setState] = useState(initialShowcaseState)
+  const [state, setState] = useState(() => snapshot?.state ?? initialShowcaseState())
+  const persisted = useRef(snapshot)
+
+  const [registrySnapshot, setRegistrySnapshot] = useState(snapshot)
+
+  function acceptSnapshot(next: ShowcaseSnapshot) {
+    if (!persisted.current || next.revision >= persisted.current.revision) {
+      persisted.current = next
+      setRegistrySnapshot(next)
+      setState(next.state)
+    }
+    return persisted.current
+  }
+
+  async function persist(change: ShowcaseChange) {
+    const current = persisted.current
+    if (!current) throw Error('SYNTHETIC_WORKSPACE_UNAVAILABLE')
+    const response = await fetch(showcaseStatePath, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...change, generation: current.generation }),
+    })
+    if (!response.ok) throw Error('SYNTHETIC_CHANGE_NOT_CONFIRMED')
+    return acceptSnapshot(await response.json())
+  }
   const hydrate = (value:DemoState) => (registry?.people ?? []).reduce((current,identity) => {
     if (!('patientId' in identity)) return current
     const local = current.patients.find(patient => patient.id !== identity.patientId && normalizeIdentifier(patient.cpf) === identity.document)
@@ -108,6 +135,56 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   const [tourIndex, setTourIndex] = useState<number | null>(null)
   const ready = useRef<HTMLSpanElement>(null)
   useEffect(() => { ready.current?.setAttribute('data-demo-ready', 'true') }, [])
+  const canonicalCards: CardService | null = registrySnapshot ? {
+    people: registrySnapshot.people,
+    ledgers: registrySnapshot.ledgers,
+    history: registrySnapshot.cards,
+    async refresh() {
+      const response = await fetch(showcaseStatePath, { cache: 'no-store', credentials: 'same-origin' })
+      if (!response.ok) throw Error('SYNTHETIC_WORKSPACE_UNAVAILABLE')
+      return acceptSnapshot(await response.json()).ledgers
+    },
+    async issue(patientId, operationId) {
+      const updated = await persist({ kind: 'issue', patientId, operationId })
+      const ledger = updated.ledgers.find(item => 'patientId' in item.patient && item.patient.patientId === patientId)
+      const card = updated.cards.find(item => item.id === operationId)
+      if (!ledger || !card?.url) throw Error('SYNTHETIC_CARD_NOT_CONFIRMED')
+      return { png: card.url, ledger }
+    },
+    async revoke(subject) { await persist({ kind: 'revoke', subject, operationId: crypto.randomUUID() }) },
+    async create(data, operationId) {
+      const updated = await persist({ kind: 'create', data, operationId })
+      const patient = updated.people.find(item => item.document === data.document)
+      if (!patient) throw Error('SYNTHETIC_PATIENT_NOT_CONFIRMED')
+      return { patient, issuance: 'issued' }
+    },
+    async documents(patientId) {
+      return (persisted.current?.documents ?? []).filter(document => document.patientId === patientId)
+    },
+    async upload(patientId,file,category,operationId,groupId) {
+      const current = persisted.current
+      if (!current || file.size > 5242880) throw Error('INVALID_SYNTHETIC_DOCUMENT')
+      const metadata = {patientId, category, operationId, groupId, generation: current.generation, name: file.name, syntheticConsent: true}
+      const response = await fetch(showcaseStatePath, {
+        method: 'POST', credentials: 'same-origin', body: file,
+        headers: {'Content-Type': 'application/pdf', 'x-pap-synthetic-document': encodeURIComponent(JSON.stringify(metadata))},
+      })
+      if (!response.ok) throw Error('SYNTHETIC_DOCUMENT_NOT_CONFIRMED')
+      acceptSnapshot(await response.json())
+    },
+    async archive(patientId, id) { await persist({ kind: 'archive', patientId, id, operationId: crypto.randomUUID() }) },
+    chart: {
+      async activity() { return persisted.current?.events ?? [] },
+      async read(patientId) { return { events: (persisted.current?.events ?? []).filter(event => event.patientId === patientId), documents: [] } },
+      async write(patientId, command) {
+        const updated = await persist({ kind: 'chart', patientId, command, operationId: command.operationId })
+        const event = updated.events.find(entry => entry.id === command.operationId)
+        if (!event) throw Error('SYNTHETIC_CHART_NOT_CONFIRMED')
+        return event
+      },
+    },
+    async issueInitial(patientId) { await persist({ kind: 'issue', patientId, operationId: crypto.randomUUID() }) },
+  } : null
   return <Context.Provider value={{
     identityLedger,identityLedgers,importIdentityLedger: data=>{const next=mergeDemoLedgers(ledgerRef.current,data);ledgerRef.current=next;setIdentityLedgers(next)},registerSyntheticIdentity: identity=>{
       setState(current=>{
@@ -117,7 +194,13 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
           patient.id===`demo-patient-${current.next}` ? {...patient, agendaIdentity: identity.subject} : patient)}
       })
     },
-    activity:durableActivity, state:{...visible,patients:visible.patients.filter(patient => permitted(patient.id)),encounters:merged.filter(visit => permitted(visit.paciente.id))}, save: async (data,operationId) => {
+    durable: !!snapshot, activity:registrySnapshot?.events ?? durableActivity, state:{...visible,patients:visible.patients.filter(patient => permitted(patient.id)),encounters:merged.filter(visit => permitted(visit.paciente.id))}, save: async (data,operationId) => {
+      if (snapshot) {
+        const { edemaProvenance, ...record } = data
+        void edemaProvenance
+        await persist({ kind: 'registration', data: record, operationId })
+        return true
+      }
       const identity = registry?.people.find(person => 'patientId' in person && person.document === normalizeIdentifier(data.cpf))
       const recorded = {at: new Date().toISOString(), agendaIdentity: crypto.randomUUID(), encounterId:undefined as string | undefined}
       const patientId = identity && 'patientId' in identity ? identity.patientId : null
@@ -136,6 +219,10 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       return !!(patientId && registry?.chart)
     },
     appendNote: async (encounterId, note) => {
+      if (snapshot) {
+        await persist({ kind: 'soap', encounterId, note, operationId: note.id })
+        return
+      }
       const encounter = merged.find(item => item.id === encounterId)
       const patientId = encounter?.paciente.id
       if (patientId?.startsWith('review-')) {
@@ -153,7 +240,18 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
         }),
       }))
     },
-    reset: () => { setState(initialShowcaseState());setIdentityLedgers([]);ledgerRef.current=[]; setTourIndex(null);setNotices([]);setReadNotices([]);try{writeDemoPhoto('')}catch{} void resetAppointments().catch(()=>{}); window.dispatchEvent(new Event('pap:vitrine-reset')) },
+    reset: async () => {
+      if (snapshot) await persist({ kind: 'reset', operationId: crypto.randomUUID() })
+      else setState(initialShowcaseState())
+      setIdentityLedgers([])
+      ledgerRef.current = []
+      setTourIndex(null)
+      setNotices([])
+      setReadNotices([])
+      try { writeDemoPhoto('') } catch {}
+      await resetAppointments().catch(() => {})
+      window.dispatchEvent(new Event('pap:vitrine-reset'))
+    },
     updateProfile: patch => setState(current => ({ ...current, profile: editDemoProfile(current.profile, patch) })),
     mainMenuOpen, conversationMenuOpen,
     openMainMenu: () => { setConversationMenuOpen(false); setMainMenuOpen(true) },
@@ -165,7 +263,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     publishNotice: notice => setNotices(current => current.some(item => item.id === notice.id) ? current : [...current, notice]),
     markNoticesRead: ids => setReadNotices(current => Array.from(new Set([...current, ...ids]))),
     tourIndex, setTourIndex,
-  }}><span ref={ready} hidden />{children}</Context.Provider>
+  }}><span ref={ready} hidden />{canonicalCards ? <CardServiceProvider service={canonicalCards}>{children}</CardServiceProvider> : children}</Context.Provider>
 }
 export function useDemo() {
   const value = useContext(Context)

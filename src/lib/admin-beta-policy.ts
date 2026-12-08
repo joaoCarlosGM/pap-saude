@@ -1,3 +1,4 @@
+import { showcaseStatePath } from "@/features/vitrine-premium/lib/demo/persistence";
 import { betaCommercialPathAllowed } from "./beta-commercial-availability";
 /** Deployment availability only. Existing session, MFA, IAM and CSRF guards remain authoritative. */
 export function adminBetaOnly(value: string | undefined) {
@@ -41,7 +42,10 @@ const organizationPage = new RegExp(`^/admin/rede/${uuid}$`);
 const organizationApi = new RegExp(`^/api/admin/organizations/${uuid}$`);
 const assignmentApi = new RegExp(`^/api/admin/role-assignments/${uuid}$`);
 
-export function adminBetaPathAllowed(rawPath: string, method = "GET", approvedEmail = false, commercialEnabled = false) {
+export const H47_RESOURCE_PATTERN = `/vitrine/estado/(?:cartao|documento)/${uuid}`;
+const showcaseResource = new RegExp(`^${H47_RESOURCE_PATTERN}$`);
+
+export function adminBetaPathAllowed(rawPath: string, method = "GET", approvedEmail = false, commercialEnabled = false, syntheticEnabled = false) {
   let path: string;
   try { path = decodeURIComponent(rawPath); } catch { return false; }
   if (/[\\%\u0000-\u0020]/.test(path) || path.includes("//") || path.split("/").some(p => p === "." || p === "..")) return false;
@@ -51,6 +55,10 @@ export function adminBetaPathAllowed(rawPath: string, method = "GET", approvedEm
     if (/^\/_next\/static\/[\w/@.()[\]-]+\.(?:js|css|woff2?|ttf|png|jpe?g|webp|avif|svg|ico)$/.test(path)) return true;
     if (/^\/(?:fonts|images|brand|beta1|banners|assets|illustrations)\/[\w/().-]+\.(?:woff2?|ttf|png|jpe?g|webp|svg|ico)$/.test(path)) return true;
     if (["/favicon.ico", "/icon.png", "/apple-icon.png"].includes(path)) return true;
+  }
+  if (commercialEnabled && syntheticEnabled) {
+    if (path === showcaseStatePath) return ["GET", "POST"].includes(method);
+    if (showcaseResource.test(path)) return method === "GET";
   }
   if (commercialEnabled && betaCommercialPathAllowed(path, method)) return true;
   if (ADMIN_BETA_API[path]?.includes(method)) return true;

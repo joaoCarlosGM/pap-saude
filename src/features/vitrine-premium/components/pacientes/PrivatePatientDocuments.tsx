@@ -23,6 +23,8 @@ export default function PrivatePatientDocuments({patientId}: {patientId:string})
   const canAuthorize = usePrivateReviewAvailable()
   const service = useCardService()
   const listDocuments = service?.documents
+  const uploadDocument = service?.upload
+  const archiveDocument = service?.archive
   const [documents,setDocuments] = useState<ReviewAttachment[]>([])
   const [selected,setSelected] = useState<ReviewAttachment|null>(null)
   const [preview,setPreview] = useState<ReviewCard|null>(null)
@@ -75,7 +77,7 @@ export default function PrivatePatientDocuments({patientId}: {patientId:string})
     <section className="grid min-w-0 gap-3" aria-label="Documentos anexados">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-semibold text-slate-900">Documentos anexados</h2>
-        {service && <Button type="button" className="min-h-11" onClick={() => setAdding(true)}>Adicionar documento</Button>}
+        {uploadDocument && listDocuments && <Button type="button" className="min-h-11" onClick={() => setAdding(true)}>Adicionar documento</Button>}
       </div>
       {error && <p role="alert" className="text-sm text-rose-600">{error}</p>}
       {!attachments.length && <p className="text-sm text-slate-600">Nenhum PDF privado anexado a esta paciente.</p>}
@@ -94,9 +96,9 @@ export default function PrivatePatientDocuments({patientId}: {patientId:string})
         </div>}
       </article>)}
     </section>
-    {adding && service && <AddDocument documents={attachments} onClose={() => setAdding(false)} onSave={async ({file,category,version,operation}) => {
-      await service.upload(patientId,file,category,operation,version || undefined)
-      setDocuments(await service.documents(patientId))
+    {adding && uploadDocument && listDocuments && <AddDocument documents={attachments} onClose={() => setAdding(false)} onSave={async ({file,category,version,operation}) => {
+      await uploadDocument(patientId,file,category,operation,version || undefined)
+      setDocuments(await listDocuments(patientId))
       publishNotice({id:'attachment-'+operation, category:'Documentos', title:'Documento anexado',
         summary:'Um PDF sintético está disponível em Documentos.',date:new Date().toISOString(),href:'/vitrine/pacientes/'+patientId+'?aba=documentos'})
       setAdding(false)
@@ -104,15 +106,15 @@ export default function PrivatePatientDocuments({patientId}: {patientId:string})
     {selected && service && <Modal open onClose={() => setSelected(null)} title="Documento sintético privado" maxWidth="xl">
       <OriginalPdfViewer document={{...selected,filename:selected.name,version:String(selected.version)}}/>
     </Modal>}
-    {archive && service && <Modal open onClose={() => {if (!archiving) setArchive(null)}} title="Arquivar documento sintético?" maxWidth="sm">
+    {archive && archiveDocument && listDocuments && <Modal open onClose={() => {if (!archiving) setArchive(null)}} title="Arquivar documento sintético?" maxWidth="sm">
       <p className="mb-3 text-sm">O histórico será preservado e a abertura do PDF ficará bloqueada.</p>
       {error && <p role="alert" className="mb-2 text-sm text-rose-600">{error}</p>}
       <Button disabled={archiving} onClick={async () => {
         setArchiving(true)
         setError('')
         try {
-          await service.archive(patientId,archive.id)
-          setDocuments(await service.documents(patientId))
+          await archiveDocument(patientId,archive.id)
+          setDocuments(await listDocuments(patientId))
           setArchive(null)
         } catch {setError('Arquivamento sem confirmação.')}
         finally {setArchiving(false)}

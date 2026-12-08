@@ -54,3 +54,50 @@ if (h47LocalOrigin) {
   }
  });
 }
+
+if (process.env.PAP_H47_TEST === '1') {
+ test('H47 canonical workspace persists PAP-Gest and denies access across Commercial identities', async ({ page,context,browser,baseURL }) => {
+  const owner = await commercialIdentity();
+  const other = await commercialIdentity();
+  await context.addCookies([{ name:'pap_session',value:owner.token,url:baseURL! }]);
+  await page.goto('/vitrine/pacientes');
+  await welcome(page,true);
+  await page.getByRole('button',{name:'Cadastrar nova gestante'}).click();
+  await page.getByLabel('Nome sintético').fill('Gestante Sintética H47');
+  await page.getByLabel('Documento fictício98…').fill('98000000000');
+  await page.getByLabel('Confirmo que são dados inteiramente sintéticos.').check();
+  await page.getByRole('button',{name:'Salvar gestante sintética'}).click();
+  await expect(page.getByText('PAP-Gest emitida.',{exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'Abrir prontuário e Documentos'}).click();
+  await page.getByRole('button',{name:'Visualizar PAP-Gest',exact:true}).click();
+  await page.getByRole('button',{name:'Verso',exact:true}).click();
+  await expect(page.getByAltText('Verso da PAP-Gest')).toBeVisible();
+  const pdf = await page.getByRole('link',{name:'Baixar PDF',exact:true}).getAttribute('href');
+  expect(pdf).toMatch(/^\/vitrine\/estado\/cartao\//);
+  const ownDownload = await context.request.get(pdf!);
+  expect(ownDownload.status()).toBe(200);
+  const syntheticPdf = await ownDownload.body();
+  expect(syntheticPdf.subarray(0,5).toString()).toBe('%PDF-');
+  const independent = await browser.newContext({extraHTTPHeaders:{
+    'x-pap-beta-proxy-token':process.env.PAP_COMMERCIAL_TEST_PROXY!,
+    'x-pap-test-client-ip':'2001:db8::c3',
+  }});
+  try {
+   await independent.addCookies([{ name:'pap_session',value:other.token,url:baseURL! }]);
+   expect((await independent.request.get(new URL(pdf!,baseURL).toString())).status()).toBe(404);
+  } finally { await independent.close(); }
+  await page.reload();
+  await expect(page.getByRole('heading',{name:'Gestante Sintética H47',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Adicionar documento',exact:true}).click();
+  await page.getByLabel('PDF sintético da paciente').setInputFiles({
+   name:'Cartao sintetico.pdf', mimeType:'application/pdf', buffer:syntheticPdf,
+  });
+  await page.getByLabel('Confirmo que o PDF não contém identificação pessoal ou dados clínicos reais.').check();
+  await page.getByRole('button',{name:'Enviar PDF privado',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Cartao sintetico.pdf',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Revogar',exact:true}).click();
+  await page.getByRole('button',{name:'Confirmar revogação',exact:true}).click();
+  await expect(page.getByText('PAP-Gest revogada.',{exact:true})).toBeVisible();
+  expect((await context.request.get(pdf!)).status()).toBe(404);
+ });
+}

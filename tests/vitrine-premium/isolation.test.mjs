@@ -36,7 +36,12 @@ test('accessibility styles stay inside synthetic surfaces and cannot import exte
 })
 test('Premium runtime dependency graph never imports operational code, database or clinical APIs',()=>{
  for(const path of files(root)){
-  const text=readFileSync(path,'utf8');assert.ok(!/\bfetch\s*\(|\/api\/|@\/server\/|@\/lib\/clinical|prisma|postgresql:\/\//i.test(text),path)
+  const text=readFileSync(path,'utf8');
+  // H47 has a finite same-origin adapter; the historical operational boundary still applies.
+  const inspected = path === root+'components/demo/DemoProvider.tsx'
+   ? text.replaceAll(/\bfetch\(showcaseStatePath, \{/g, '{') : text;
+  assert.ok(!/\bfetch\s*\(|\/api\/|@\/server\/|@\/lib\/clinical|prisma|postgresql:\/\//i.test(inspected),path)
+  if(path === root+'lib/demo/persistence.ts') assert.ok(text.includes("showcaseStatePath = '/vitrine/estado'"));
   for(const match of text.matchAll(/(?:from\s*|import\s*)['"](@\/[^'"]+)/g))assert.ok(match[1].startsWith('@/features/vitrine-premium/')||['@/components/premium/HelpCard','@/components/premium/RouteHero','@/components/premium/premium.css','@/components/courses/CourseCatalog','@/components/courses/LessonBlockRenderer','@/lib/courses/schema','@/lib/courses/types'].includes(match[1]),`${path}: ${match[1]}`)
  }
 })
@@ -78,7 +83,10 @@ test('Beta1 preserves authentication, clinical contracts, KPIs and all historica
  const clean=text=>text.replace(/^.*(?:PERMISSIONS\.COURSE_|COURSE_\w+:|ORGANIZATION_MUNICIPALITY_CREATE|\/\/ Narrow delegated inclusion|\/\/ LMS:).*$/gm,'').replace(/\s+/g,' ').trim();
  for(const path of ['src/server/iam/permissions.ts','src/server/iam/system-role-catalog.ts'])assert.equal(clean(readFileSync(path,'utf8')),clean(before(path)),`existing IAM catalog ${path}`);
  const invitation='src/server/access-invitations/access-invitation.service.ts';assert.equal(readFileSync(invitation,'utf8').replace('!notice.invitation || ',''),before(invitation));
- const allowed=new Set(['src/server/email/templates.ts','src/server/iam/permissions.ts','src/server/iam/system-role-catalog.ts','src/server/notifications/notification.service.ts',invitation,'src/server/account/workspace-identity.service.ts','src/server/admin-beta/delegated-institutions.service.ts',navigationPath]);
+ const allowed=new Set(['src/server/email/templates.ts','src/server/iam/permissions.ts','src/server/iam/system-role-catalog.ts','src/server/notifications/notification.service.ts',invitation,'src/server/account/workspace-identity.service.ts','src/server/admin-beta/delegated-institutions.service.ts',navigationPath,
+   'src/server/demo/showcase-state.ts','src/server/demo/showcase-card-model.ts','src/server/demo/showcase-cards.ts',
+   'src/server/demo/showcase-chart.ts','src/server/demo/showcase-documents.ts',
+ ]);
  const changed=execFileSync('git',['diff','--name-only',base,'--','src/server'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
  for(const path of changed)assert.ok(path.startsWith('src/server/courses/')||allowed.has(path),path);
  const syntheticCore=execFileSync('git',['ls-tree','-r','--name-only',base,'--',root+'lib/demo',root+'types'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);

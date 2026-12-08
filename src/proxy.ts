@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
   const trusted = /^[A-Za-z0-9_-]{32,128}$/.test(expected) && /^[A-Za-z0-9_-]{32,128}$/.test(received) && received.length === expected.length && timingSafeEqual(Buffer.from(received), Buffer.from(expected));
   const internalOverride = ["x-middleware-subrequest", "x-middleware-rewrite", "x-middleware-override-headers", "x-invoke-path", "x-invoke-query", "x-matched-path", "next-action"].some(header => request.headers.has(header));
   const approvedEmail = process.env.PAP_BETA_EMAIL_APPROVED === "1" && process.env.PAP_EMAIL_PROVIDER === "resend" && process.env.PAP_EMAIL_EXTERNAL_ENABLED === "1";
-  if ((!health && !trusted) || !adminBetaPathAllowed(path, request.method, approvedEmail, betaCommercialEnabled(process.env.PAP_BETA_COMMERCIAL_ENABLED)) || internalOverride) {
+  if ((!health && !trusted) || !adminBetaPathAllowed(path, request.method, approvedEmail, betaCommercialEnabled(process.env.PAP_BETA_COMMERCIAL_ENABLED), process.env.PAP_H47_SYNTHETIC_ENABLED === "1") || internalOverride) {
     return NextResponse.json({ error: "ADMIN_BETA_ROUTE_DISABLED" }, { status: 404, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer" } });
   }
   if (path === "/") return NextResponse.redirect(new URL("/login", request.url));

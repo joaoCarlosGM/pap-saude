@@ -21,11 +21,11 @@ export function LongitudinalProvider({patientId, children}: {patientId: string; 
   const [failed, setFailed] = useState(false)
   const [reloadKey, setReloadKey] = useState(0)
   useEffect(() => {
-    if (!chart || !getDocuments) return
+    if (!chart) return
     let active = true
     void Promise.all([
       chart.read(patientId),
-      getDocuments(patientId).catch(() => []),
+      getDocuments?.(patientId).catch(() => []) ?? [],
     ]).then(([snapshot, documents]) => {
       if (active) {setLoaded({snapshot, documents}); setFailed(false)}
     }).catch(() => {if (active) {setLoaded(undefined); setFailed(true)}})

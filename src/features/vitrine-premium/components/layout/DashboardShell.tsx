@@ -67,6 +67,6 @@ function Workspace({children}:{children:React.ReactNode}) {
     <DemoOnboarding/>
   </div>
 }
-export default function DashboardShell({children}:{children:React.ReactNode}) {
-  return <DemoProvider><CourseMemory><Workspace>{children}</Workspace></CourseMemory></DemoProvider>
+export default function DashboardShell({children,snapshot}:{children:React.ReactNode;snapshot?:import('../../lib/demo/persistence').ShowcaseSnapshot}) {
+  return <DemoProvider snapshot={snapshot}><CourseMemory><Workspace>{children}</Workspace></CourseMemory></DemoProvider>
 }

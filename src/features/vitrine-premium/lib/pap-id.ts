@@ -1,5 +1,5 @@
 import {z} from 'zod'
-import {reviewIdentitySchema} from './review-registry'
+import {reviewIdentitySchema,reviewPatientInput} from './review-registry'
 import type {DemoState} from './demo/data'
 import {seedPatients} from './demo/fixtures'
 import type {Patient} from '../types/paciente'
@@ -7,7 +7,14 @@ export const DEMO_CARD_PREFIX='PAP-ID-DEMO-1.'
 const generatedIdentity=z.object({subject:z.uuid(),name:z.string().regex(/^Gestante Sintética [A-F0-9]{6}$/),birthDate:z.literal('1998-08-14'),document:z.string().regex(/^98\d{9}$/),rg:z.object({number:z.string().regex(/^DEMO-[A-F0-9]{6}$/),uf:z.literal('PA'),issuer:z.literal('DEMO')}).strict().optional()}).strict()
 // The sole exception is the closed, already synthetic fixture catalog, never arbitrary people.
 const existingIdentity=z.object({subject:z.uuid(),patientId:z.string(),name:z.string(),birthDate:z.iso.date(),document:z.string().regex(/^\d{11}$/),rg:z.object({number:z.string().regex(/^DEMO-[A-F0-9]{6}$/),uf:z.literal('PA'),issuer:z.literal('DEMO')}).strict().optional()}).strict().refine(p=>seedPatients.some(row=>row.id===p.patientId&&row.nome===p.name&&row.dataNascimento===p.birthDate&&row.cpf.replace(/\D/g,'')===p.document),'Only known synthetic fixtures')
-export const syntheticIdentitySchema=z.union([generatedIdentity,existingIdentity,reviewIdentitySchema])
+const showcaseIdentity = z.strictObject({
+ kind: z.literal('PAP_ID_SHOWCASE_PERSON_V1'), subject: z.uuid(),
+ patientId: z.string().regex(/^demo-patient-[1-9][0-9]{0,5}$/),
+ name: reviewPatientInput.shape.name, birthDate: reviewPatientInput.shape.birthDate,
+ document: reviewPatientInput.shape.document,
+ rg: z.strictObject({ number: z.string().regex(/^DEMO-[A-F0-9]{6}$/), uf: z.literal('PA'), issuer: z.literal('DEMO') }),
+})
+export const syntheticIdentitySchema=z.union([generatedIdentity,existingIdentity,reviewIdentitySchema,showcaseIdentity])
 export const demoLedgerSchema=z.object({kind:z.literal('PAP_ID_DEMO_V1'),revision:z.number().int().positive(),patient:syntheticIdentitySchema,cards:z.array(z.object({hash:z.string().regex(/^[a-f0-9]{64}$/),expiresAt:z.iso.datetime(),revoked:z.boolean()}).strict()).min(1).max(50)}).strict()
 export type SyntheticIdentity=z.infer<typeof syntheticIdentitySchema>
 export type DemoLedger=z.infer<typeof demoLedgerSchema>

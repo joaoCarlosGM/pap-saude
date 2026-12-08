@@ -1,6 +1,7 @@
 import {redirect} from "next/navigation";
 import type { Metadata } from "next";
 import { requireCommercialPageSession } from "@/server/demo/commercial-page-session";
+import { showcasePersistenceEnabled, showcaseState } from "@/server/demo/showcase-state";
 import PremiumShell from "@/features/vitrine-premium/components/layout/DashboardShell";
 export const metadata: Metadata = { title: "Vitrine demonstrativa · PAP Saúde", robots: { index: false, follow: false }, referrer: "no-referrer" };
 export const dynamic = "force-dynamic";
@@ -9,5 +10,6 @@ export default async function Layout({ children }: {
 }) {
     const actor = await requireCommercialPageSession();
     if (actor.mfaRequired) redirect("/primeiros-passos");
-    return <PremiumShell>{children}</PremiumShell>;
+    const snapshot = showcasePersistenceEnabled() ? await showcaseState(actor.userId) : undefined;
+    return <PremiumShell snapshot={snapshot}>{children}</PremiumShell>;
 }

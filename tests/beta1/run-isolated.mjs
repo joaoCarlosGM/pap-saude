@@ -11,7 +11,7 @@ const selected=process.argv[2];if(process.argv.length!==3||!Object.hasOwn(groups
 if(selected==='unit'){const result=spawnSync('node_modules/.bin/tsx',['--test','--test-concurrency=1',...groups.unit],{stdio:'inherit',env:process.env});process.exit(result.status??1);}
 const dbName='pap_beta1_test';
 const dir=mkdtempSync(join(tmpdir(),'pap-beta1-tests-')),owner=randomUUID(),name=`pap-beta1-tests-${owner}`;
-const password=randomBytes(24).toString('hex');let cid;
+const password=randomBytes(24).toString('hex');let cid,showcaseContainer,showcaseWeb,showcaseNetwork;
 function docker(args,input){return execFileSync('docker',args,{input,encoding:'utf8',stdio:['pipe','pipe','pipe']}).trim();}
 assertDockerEndpoint(process.env.DOCKER_HOST||JSON.parse(docker(['context','inspect']))[0].Endpoints.docker.Host);
 function runtimeAcl(){
@@ -62,13 +62,85 @@ try{
    const browserEnv={...env,PAP_BETA1_RUNTIME_DATABASE_URL:runtimeUrl.toString(),PAP_FIRST_ACCESS_E2E:'1',PAP_BETA1_ARTIFACTS:dir,PLAYWRIGHT_CHROMIUM_EXECUTABLE:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||'',NODE_ENV:'development'};
    if(selected==='commercial-browser'){
     // Test the actual production server: dev HMR manifests are intentionally not public in Beta.
-    readFileSync('.next/BUILD_ID','utf8');cpSync('public','.next/standalone/public',{recursive:true});cpSync('.next/static','.next/standalone/.next/static',{recursive:true});
+    if (!process.env.PAP_H47_WEB_IMAGE) {
+     readFileSync('.next/BUILD_ID','utf8');cpSync('public','.next/standalone/public',{recursive:true});cpSync('.next/static','.next/standalone/.next/static',{recursive:true});
+    }
     const listener=createServer();await new Promise((resolve,reject)=>{listener.once('error',reject);listener.listen(0,'127.0.0.1',resolve);});const testPort=listener.address().port;await new Promise((resolve,reject)=>listener.close(e=>e?reject(e):resolve()));
-    log(selected,['node_modules/.bin/playwright','test','--config','tests/commercial-beta/playwright.config.ts',...(process.env.PAP_COMMERCIAL_GREP?['--grep',process.env.PAP_COMMERCIAL_GREP]:[])],{...browserEnv,PAP_COMMERCIAL_TEST_PORT:String(testPort),PAP_COMMERCIAL_TEST_PROXY:randomBytes(32).toString('base64url'),PAP_COMMERCIAL_RUNTIME_DATABASE_URL:runtimeUrl.toString(),PAP_COMMERCIAL_ARTIFACTS:dir,AUTH_ALLOWED_ORIGINS:`http://127.0.0.1:3110,http://127.0.0.1:${testPort}`});
+    let syntheticEnv = {};
+    if (process.env.PAP_H47_TEST === '1') {
+      const syntheticPassword = randomBytes(24).toString('hex');
+      showcaseContainer = execFileSync('docker', ['run','--rm','-d','--name',name+'-h47','--label','pap.disposable=beta1-disposable',
+        '--label',`pap.owner=${owner}`,'--tmpfs','/var/lib/postgresql/data:rw,size=536870912','-p','127.0.0.1::5432',
+        '-e','POSTGRES_USER=pap_h47_owner','-e','POSTGRES_DB=pap_h47_showcase','-e','POSTGRES_PASSWORD','postgres:16-alpine'],
+      {env:{...process.env,POSTGRES_PASSWORD:randomBytes(24).toString('hex')},encoding:'utf8',stdio:['pipe','pipe','pipe']}).trim();
+      let ready = false;
+      for (let attempt = 0; attempt < 40 && !ready; attempt++) {
+        try { docker(['exec',showcaseContainer,'pg_isready','-h','127.0.0.1','-d','pap_h47_showcase']); ready = true; }
+        catch { await new Promise(resolve => setTimeout(resolve, 500)); }
+      }
+      if (!ready) throw Error('Owned H47 showcase PostgreSQL not ready');
+      const psql = sql => docker(['exec','-i',showcaseContainer,'psql','-X','-U','pap_h47_owner','-d','pap_h47_showcase','-v','ON_ERROR_STOP=1'],sql);
+      psql(`CREATE ROLE pap_h47_runtime LOGIN PASSWORD '${syntheticPassword}';`);
+      psql(readFileSync('deploy/h47/synthetic-schema.sql','utf8'));
+      const syntheticPort = JSON.parse(docker(['inspect','--format','{{json .NetworkSettings.Ports}}',showcaseContainer]))['5432/tcp'][0].HostPort;
+      syntheticEnv = {
+        PAP_H47_SYNTHETIC_ENABLED: '1',
+        PAP_H47_DATABASE_URL: `postgresql://pap_h47_runtime:${syntheticPassword}@127.0.0.1:${syntheticPort}/pap_h47_showcase`,
+      };
+    }
+    const proxyKey = randomBytes(32).toString('base64url');
+    if (process.env.PAP_H47_WEB_IMAGE) {
+      if (!showcaseContainer) throw Error('H47 image requires two isolated databases');
+      const webImage = process.env.PAP_H47_WEB_IMAGE;
+      const sha = execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+      if (!(webImage === 'pap-admin-beta-web:'+sha ||
+        /^ghcr\.io\/joaocarlosgm\/pap-saude-admin-beta@sha256:[a-f0-9]{64}$/.test(webImage))) throw Error('H47 immutable image required');
+      const labels = JSON.parse(docker(['image','inspect','--format','{{json .Config.Labels}}',webImage]));
+      if (labels['org.opencontainers.image.revision'] !== sha ||
+          labels['org.opencontainers.image.source'] !== 'https://github.com/joaoCarlosGM/pap-saude') throw Error('H47 image identity mismatch');
+      showcaseNetwork = docker(['network','create','--internal','--label',`pap.owner=${owner}`,name+'-h47']);
+      docker(['network','connect','--alias','auth-db',showcaseNetwork,cid]);
+      docker(['network','connect','--alias','showcase-db',showcaseNetwork,showcaseContainer]);
+      const auth = new URL(runtimeUrl); auth.hostname = 'auth-db'; auth.port = '5432';
+      const synthetic = new URL(syntheticEnv.PAP_H47_DATABASE_URL); synthetic.hostname = 'showcase-db'; synthetic.port = '5432';
+      const testOrigin = 'http://127.0.0.1:'+testPort;
+      const webEnv = {
+        DATABASE_URL: auth.toString(), PAP_H47_DATABASE_URL: synthetic.toString(),
+        PAP_ADMIN_BETA_ONLY: '1', PAP_BETA_COMMERCIAL_ENABLED: '1', PAP_H47_SYNTHETIC_ENABLED: '1',
+        PAP_ADMIN_BETA_PROXY_TOKEN: proxyKey, AUTH_TRUSTED_CLIENT_IP_HEADER: 'x-pap-test-client-ip',
+        PAP_PUBLIC_URL: testOrigin, AUTH_ALLOWED_ORIGINS: testOrigin+',http://127.0.0.1:3110',
+        MFA_SECRET_ENCRYPTION_KEY: browserEnv.MFA_SECRET_ENCRYPTION_KEY,
+        MFA_SECRET_ENCRYPTION_KEY_ID: browserEnv.MFA_SECRET_ENCRYPTION_KEY_ID,
+        PAP_EMAIL_PROVIDER:'disabled', PAP_EMAIL_EXTERNAL_ENABLED:'0',
+      };
+      showcaseWeb = execFileSync('docker',['run','--rm','-d','--network',showcaseNetwork,'--label',`pap.owner=${owner}`,
+        '--label','pap.disposable=beta1-disposable','--cap-drop','ALL','--security-opt','no-new-privileges','--read-only',
+        '--tmpfs','/tmp:rw,size=67108864,uid=1001,gid=1001','-p','127.0.0.1:'+testPort+':3000',
+        ...Object.keys(webEnv).flatMap(key=>['-e',key]),webImage],
+      {env:{...process.env,...webEnv},encoding:'utf8',stdio:['pipe','pipe','pipe']}).trim();
+      let ready = false;
+      for (let attempt=0;attempt<60&&!ready;attempt++) {
+        try { ready = (await fetch(testOrigin+'/api/health',{signal:AbortSignal.timeout(1000)})).ok; } catch {}
+        if (!ready) await new Promise(resolve=>setTimeout(resolve,1000));
+      }
+      if (!ready) throw Error('Owned H47 candidate did not report health');
+    }
+    log(selected,['node_modules/.bin/playwright','test','--config','tests/commercial-beta/playwright.config.ts',...(process.env.PAP_COMMERCIAL_GREP?['--grep',process.env.PAP_COMMERCIAL_GREP]:[])],{...browserEnv,...syntheticEnv,PAP_COMMERCIAL_TEST_PORT:String(testPort),PAP_COMMERCIAL_TEST_PROXY:proxyKey,PAP_COMMERCIAL_RUNTIME_DATABASE_URL:runtimeUrl.toString(),PAP_COMMERCIAL_ARTIFACTS:dir,AUTH_ALLOWED_ORIGINS:`http://127.0.0.1:3110,http://127.0.0.1:${testPort}`});
    }else log(selected,['node_modules/.bin/playwright','test','--config','tests/beta1/playwright.config.ts',...(process.env.PAP_BETA1_GREP?['--grep',process.env.PAP_BETA1_GREP]:[])],browserEnv);
  }else if(selected==='build')log('production-build',['npm','run','build'],{...env,NODE_ENV:'production'});else log(selected,['node_modules/.bin/tsx','--test','--test-concurrency=1',...(process.env.PAP_BETA1_NODE_GREP?['--test-name-pattern',process.env.PAP_BETA1_NODE_GREP]:[]),...groups[selected]],env);
  console.log(`PASS ${selected}; private evidence ${dir}`);
  }
 }finally{
- if(cid){const info=JSON.parse(docker(['inspect',cid]))[0];if(info.Config.Labels['pap.owner']!==owner||info.Config.Labels['pap.disposable']!=='beta1-disposable')throw Error('Cleanup ownership mismatch');docker(['rm','-f',cid]);}
+ for (const container of [showcaseWeb, showcaseContainer, cid]) {
+   if (!container) continue;
+   const info = JSON.parse(docker(['inspect',container]))[0];
+   if (info.Config.Labels['pap.owner']!==owner || info.Config.Labels['pap.disposable']!=='beta1-disposable') throw Error('Cleanup ownership mismatch');
+   docker(container === cid && selected === 'upgrade' ? ['rm','-f',container] : ['stop',container]);
+ }
+ if (showcaseNetwork) {
+  const network = JSON.parse(docker(['network','inspect',showcaseNetwork]))[0];
+  if (network.Labels['pap.owner'] !== owner) throw Error('Cleanup network ownership mismatch');
+  docker(['network','rm',showcaseNetwork]);
+ }
+
 }

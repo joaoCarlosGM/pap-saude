@@ -46,14 +46,26 @@ test('checklist and flow are documentary-only and do not create clinical actions
 });
 test('derived six-step tutorial does not navigate to paused modules and frozen core is unchanged',()=>{
  assert.equal(DEMO_TOUR_STEPS.length,6);for(const step of DEMO_TOUR_STEPS)assert.ok(!/\/vitrine\/(chat|cursos)/.test(step.path));
- assert.equal(execFileSync('git',['diff','12f67cd','--','src/features/vitrine-premium/lib/demo','src/features/vitrine-premium/types',':(exclude)src/features/vitrine-premium/lib/demo/data.ts',':(exclude)src/features/vitrine-premium/types/registration.ts',':(exclude)src/features/vitrine-premium/types/paciente.ts'],{encoding:'utf8'}),'');
+ assert.equal(execFileSync('git',['diff','12f67cd','--','src/features/vitrine-premium/lib/demo','src/features/vitrine-premium/types',':(exclude)src/features/vitrine-premium/lib/demo/data.ts',':(exclude)src/features/vitrine-premium/lib/demo/persistence.ts',':(exclude)src/features/vitrine-premium/types/registration.ts',':(exclude)src/features/vitrine-premium/types/paciente.ts'],{encoding:'utf8'}),'');
 });
 test('commercial guards remain before query parsing and the original course player stays guarded',()=>{
  const file=readFileSync('src/app/(showcase)/vitrine/[section]/page.tsx','utf8');assert.ok(file.indexOf('await requireCommercialPageSession()')<file.indexOf('parseProtocolLocation(search)'));assert.ok(file.includes('if(!location)notFound()'));
  const player=readFileSync('src/app/(showcase)/vitrine/aprender/[id]/page.tsx','utf8');assert.ok(player.includes('await requireCommercialPageSession()'));assert.ok(player.includes('ShowcaseUnavailable'));assert.ok(!player.includes('DemoLearning'));
  const commercialMap = 'deploy/admin-beta/routes.commercial.map.conf';
- for (const p of ['src/server','src/app/api','prisma','deploy','src/proxy.ts','src/lib/admin-beta-policy.ts','src/app/(app)']) {
-   assert.equal(execFileSync('git',['diff','12f67cd','--',p,`:(exclude)${commercialMap}`],{encoding:'utf8'}),'',p);
+ const syntheticAdditions = [
+   'deploy/h47/routes.map.conf','deploy/h47/synthetic-schema.sql',
+   'src/server/demo/showcase-state.ts','src/server/demo/showcase-card-model.ts','src/server/demo/showcase-cards.ts',
+   'src/server/demo/showcase-chart.ts','src/server/demo/showcase-documents.ts',
+ ];
+ const policyChanges = ['src/proxy.ts','src/lib/admin-beta-policy.ts'];
+ for (const p of ['src/server','src/app/api','prisma','deploy','src/app/(app)']) {
+   assert.equal(execFileSync('git',['diff','12f67cd','--',p,`:(exclude)${commercialMap}`,
+     ...syntheticAdditions.map(path => `:(exclude)${path}`)],{encoding:'utf8'}),'',p);
+ }
+ const policyDiff = execFileSync('git',['diff','12f67cd','--',...policyChanges],{encoding:'utf8'});
+ for (const line of policyDiff.split('\n').filter(line => line.startsWith('-') && !line.startsWith('---'))) {
+   assert.ok(line.startsWith('-export function adminBetaPathAllowed(') ||
+     line.includes('!adminBetaPathAllowed(path, request.method'),line);
  }
  const frozenMap = execFileSync('git',['show',`12f67cd:${commercialMap}`],{encoding:'utf8'});
  const attendance = '    "HEAD:/vitrine/atendimentos" 1;\n';

@@ -64,7 +64,7 @@ const initialRegistration: RegistrationData = {
 }
 
 export default function RegistrationWizard({heading}:{heading:ReactNode}) {
-  const {save,patients}=useDemo()
+  const {save,patients,durable}=useDemo()
   const errorRef=useRef<HTMLDivElement>(null)
   const stepRef=useRef<HTMLDivElement>(null)
   const [errors,setErrors]=useState<string[]>([])
@@ -140,7 +140,7 @@ export default function RegistrationWizard({heading}:{heading:ReactNode}) {
       <CardContent className="p-4 sm:p-6 lg:p-8">
         {errors.length>0 && <div ref={errorRef} tabIndex={-1} role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{errors.map(e=><p key={e}>{e}</p>)}</div>}
         {saved && <p role="status" className="mb-4 text-sm text-emerald-700">
-          Registro demonstrativo salvo {saved==='private'?'no laboratório privado.':'na memória desta aba.'} {savedPatient && <Link prefetch={false} className="underline" href={"/vitrine/pacientes/"+savedPatient.id}>Abrir ficha da paciente</Link>}
+          Registro demonstrativo salvo {durable ? 'no espaço sintético.' : saved==='private'?'no laboratório privado.':'na memória desta aba.'} {savedPatient && <Link prefetch={false} className="underline" href={"/vitrine/pacientes/"+savedPatient.id}>Abrir ficha da paciente</Link>}
         </p>}
         {conceptStep ? <div className="mb-4 grid items-center gap-4 min-[1100px]:grid-cols-[auto_minmax(0,1fr)] min-[1100px]:gap-8">
           {heading}<Stepper currentStep={currentStep} compact/>
