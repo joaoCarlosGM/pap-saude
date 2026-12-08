@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 [[ $# = 3 ]] || { echo "Usage: $0 owned-loopback-port identity-file known-hosts-file" >&2; exit 2; }
-[[ $1 =~ ^[0-9]{4,5}$ ]] && (( 10#$1 >= 1024 && 10#$1 <= 65535 ))
+if [[ ! $1 =~ ^[0-9]{4,5}$ ]] || (( 10#$1 < 1024 || 10#$1 > 65535 )); then
+  echo "Use an unprivileged port on the disposable loopback target." >&2
+  exit 2
+fi
 [[ -f $2 && -f $3 && ! -L $2 && ! -L $3 ]]
 identity=$(realpath -- "$2")
 known_hosts=$(realpath -- "$3")

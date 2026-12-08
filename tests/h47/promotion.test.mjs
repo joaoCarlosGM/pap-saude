@@ -36,3 +36,27 @@ test('when the candidate cannot start, promotion rolls back to the exact prior i
   assert.deepEqual(runner.calls,['pull:new','pull:old','backup','migrate:new','switch:new','switch:old','smoke']);
   await assert.rejects(promote({previous,candidate,operations:operations(['switch:new','switch:old'])}),/H47_ROLLBACK_FAILED/);
 });
+
+test('SSH rehearsal is restricted to a pinned loopback destination without forwarding', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const directory = mkdtempSync(join(tmpdir(),'h47-ssh-arguments-'));
+  try {
+    const identity = join(directory,'identity'), hosts = join(directory,'known_hosts');
+    writeFileSync(identity,'synthetic', {mode:0o600});
+    writeFileSync(hosts,'synthetic', {mode:0o600});
+    writeFileSync(join(directory,'ssh'), '#!/usr/bin/env node\nconsole.log(JSON.stringify(process.argv.slice(2)));\n', {mode:0o700});
+    const invoke = port => execFileSync('bash',['scripts/h47/ssh-rehearse.sh',port,identity,hosts],
+      {encoding:'utf8',env:{...process.env,PATH:directory+':'+process.env.PATH},stdio:['ignore','pipe','pipe']});
+    const args = JSON.parse(invoke('22222'));
+    assert.deepEqual(args.slice(-2),['pap-h47-rehearsal@127.0.0.1','pap-h47-rehearse']);
+    for(const option of ['StrictHostKeyChecking=yes','BatchMode=yes','IdentitiesOnly=yes','ClearAllForwardings=yes','ForwardAgent=no']) {
+      assert.ok(args.includes(option));
+    }
+    assert.ok(args.includes('UserKnownHostsFile='+hosts));
+    assert.throws(()=>invoke('443'));
+    assert.throws(()=>invoke('production.example'));
+  } finally { rmSync(directory,{recursive:true,force:true}); }
+});
