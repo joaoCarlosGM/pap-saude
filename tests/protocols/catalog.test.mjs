@@ -51,7 +51,15 @@ test('derived six-step tutorial does not navigate to paused modules and frozen c
 test('commercial guards remain before query parsing and the original course player stays guarded',()=>{
  const file=readFileSync('src/app/(showcase)/vitrine/[section]/page.tsx','utf8');assert.ok(file.indexOf('await requireCommercialPageSession()')<file.indexOf('parseProtocolLocation(search)'));assert.ok(file.includes('if(!location)notFound()'));
  const player=readFileSync('src/app/(showcase)/vitrine/aprender/[id]/page.tsx','utf8');assert.ok(player.includes('await requireCommercialPageSession()'));assert.ok(player.includes('ShowcaseUnavailable'));assert.ok(!player.includes('DemoLearning'));
- for(const p of ['src/server','src/app/api','prisma','deploy','src/proxy.ts','src/lib/admin-beta-policy.ts','src/app/(app)'])assert.equal(execFileSync('git',['diff','12f67cd','--',p],{encoding:'utf8'}),'',p);
+ const commercialMap = 'deploy/admin-beta/routes.commercial.map.conf';
+ for (const p of ['src/server','src/app/api','prisma','deploy','src/proxy.ts','src/lib/admin-beta-policy.ts','src/app/(app)']) {
+   assert.equal(execFileSync('git',['diff','12f67cd','--',p,`:(exclude)${commercialMap}`],{encoding:'utf8'}),'',p);
+ }
+ const frozenMap = execFileSync('git',['show',`12f67cd:${commercialMap}`],{encoding:'utf8'});
+ const attendance = '    "HEAD:/vitrine/atendimentos" 1;\n';
+ assert.equal(frozenMap.split(attendance).length,2);
+ const approvedAgenda = '    "GET:/vitrine/agenda" 1;\n    "HEAD:/vitrine/agenda" 1;\n';
+ assert.equal(readFileSync(commercialMap,'utf8'),frozenMap.replace(attendance,attendance + approvedAgenda));
 });
 
 test('original-document page deep links are bounded integers and remain exclusive to that tab',()=>{
