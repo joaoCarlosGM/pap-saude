@@ -48,6 +48,15 @@ if (h47LocalOrigin) {
   try {
    const local = await capturePresentation(await isolated.newPage(), h47LocalOrigin, output, 'local');
    const commercial = await capturePresentation(page, baseURL!, output, 'commercial');
+   for (const [testPage, origin] of [[page,baseURL!],[await isolated.newPage(),h47LocalOrigin]] as const) {
+    await testPage.goto(origin + '/vitrine/registro');
+    if (testPage !== page) await welcome(testPage,true);
+    await incompleteDraft(testPage,'Pessoa Sintética Paridade');
+    await expect(testPage.locator('[data-meows-status]')).toHaveAttribute('data-meows-status','INCOMPLETO');
+    await expect(testPage.locator('[data-meows-score]')).toHaveAttribute('data-meows-score','—');
+    await testPage.getByRole('button',{name:'Salvar Registro',exact:true}).click();
+    await expect(testPage.getByRole('button',{name:'Registro demonstrativo salvo',exact:true})).toBeDisabled();
+   }
    comparePresentation(local, commercial);
   } finally {
    await isolated.close();
@@ -93,11 +102,34 @@ if (process.env.PAP_H47_TEST === '1') {
    name:'Cartao sintetico.pdf', mimeType:'application/pdf', buffer:syntheticPdf,
   });
   await page.getByLabel('Confirmo que o PDF não contém identificação pessoal ou dados clínicos reais.').check();
+  const upload = page.waitForResponse(response =>
+   response.url().endsWith('/vitrine/estado') && response.request().headers()['content-type'] === 'application/pdf');
   await page.getByRole('button',{name:'Enviar PDF privado',exact:true}).click();
+  expect((await upload).status()).toBe(200);
   await expect(page.getByRole('heading',{name:'Cartao sintetico.pdf',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Revogar',exact:true}).click();
   await page.getByRole('button',{name:'Confirmar revogação',exact:true}).click();
   await expect(page.getByText('PAP-Gest revogada.',{exact:true})).toBeVisible();
   expect((await context.request.get(pdf!)).status()).toBe(404);
+ });
+}
+
+if (process.env.PAP_H47_TEST === '1') {
+ test('H47 canonical presentation is identical in independent synthetic workspaces', async ({ browser, page, context, baseURL }) => {
+  test.setTimeout(240_000);
+  const first = await commercialIdentity(), second = await commercialIdentity();
+  await context.addCookies([{ name:'pap_session',value:first.token,url:baseURL! }]);
+  const independent = await browser.newContext({ extraHTTPHeaders: {
+   'x-pap-beta-proxy-token':process.env.PAP_COMMERCIAL_TEST_PROXY!,
+   'x-pap-test-client-ip':'2001:db8::c3',
+  } });
+  try {
+   await independent.addCookies([{ name:'pap_session',value:second.token,url:baseURL! }]);
+   const {capturePresentation,comparePresentation} = await import('./h47-parity');
+   const output = process.env.PAP_COMMERCIAL_ARTIFACTS!;
+   const left = await capturePresentation(page,baseURL!,output,'first');
+   const right = await capturePresentation(await independent.newPage(),baseURL!,output,'second');
+   comparePresentation(left,right);
+  } finally { await independent.close(); }
  });
 }

@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { PNG } from 'pngjs';
-import { welcome, incompleteDraft } from '../mission04-e/premium-ui';
+import { welcome } from '../mission04-e/premium-ui';
 
 const clock = new Date('2026-12-08T15:00:00Z');
 const modules = ['dashboard', 'registro', 'agenda', 'pacientes', 'protocolos', 'configuracoes'];
@@ -30,13 +30,6 @@ export async function capturePresentation(page: Page, origin: string, output: st
     }
   }
 
-  await page.goto(origin + '/vitrine/registro');
-  await welcome(page, false);
-  await incompleteDraft(page, 'Pessoa Sintética Paridade');
-  await expect(page.locator('[data-meows-status]')).toHaveAttribute('data-meows-status', 'INCOMPLETO');
-  await expect(page.locator('[data-meows-score]')).toHaveAttribute('data-meows-score', '—');
-  await page.getByRole('button', { name: 'Salvar Registro', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Registro demonstrativo salvo', exact: true })).toBeDisabled();
   return samples;
 }
 

@@ -13,14 +13,14 @@ const repositories = {
 };
 
 const sources = {
-  schema: ['prisma/schema.prisma', 'prisma/migrations', 'deploy/admin-beta/migration-manifest.json'],
+  schema: ['prisma/schema.prisma', 'prisma/migrations', 'deploy/admin-beta/migration-manifest.json', 'deploy/h47/synthetic-schema.sql'],
   fixtures: ['src/features/vitrine-premium/lib/demo/fixtures.ts', 'src/features/vitrine-premium/lib/scenario-appointments.ts'],
   assets: ['public', 'src/app/fonts'],
   environment: [
     'Dockerfile', 'deploy/admin-beta/Dockerfile.tools', 'deploy/admin-beta/compose.yml',
     'deploy/admin-beta/entrypoint.mjs', 'deploy/admin-beta/nginx.conf',
     'deploy/admin-beta/routes.commercial.map.conf', 'deploy/admin-beta/runtime-acl.psql',
-    'scripts/admin-beta/build-images.sh',
+    'scripts/admin-beta/build-images.sh', 'deploy/h47/routes.map.conf',
   ],
 };
 

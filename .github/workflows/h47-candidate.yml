@@ -1,0 +1,95 @@
+name: PAP H47 Candidate
+on:
+  push:
+    branches: [feature/beta1-h47-unified-release-governance]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the tested immutable candidate to GHCR
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pap-h47-candidate
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.repository == 'joaoCarlosGM/pap-saude' && github.ref == 'refs/heads/feature/beta1-h47-unified-release-governance'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Audits and historical contracts
+        env: {DATABASE_URL: 'postgresql://build_no_connect:unused@127.0.0.1:1/beta_build_only'}
+        run: |
+          npm audit
+          npm audit --prefix docker/migrator
+          npx prisma generate
+          npx next typegen
+          npx tsc --noEmit
+          npm run lint
+          npm run test:beta1:unit
+          node --test tests/h47/release-identity.test.mjs tests/h47/promotion.test.mjs tests/admin-beta-deployment/publish.test.mjs
+          npx tsx --test tests/h47/synthetic-boundaries.test.ts tests/h47/showcase-state.integration.test.ts tests/admin-beta-deployment/policy.test.ts tests/admin-beta-deployment/deployment.test.ts tests/commercial-beta/availability.test.ts tests/commercial-beta/rsc-metadata.test.ts
+          node --import ./tests/protocols/load.mjs --test tests/vitrine-premium/*.test.mjs tests/protocols/*.test.mjs tests/pap-id/*.test.mjs
+      - name: Migrations, ACL, restore and restart
+        run: node tests/beta1/run-isolated.mjs upgrade
+      - name: Build candidate once
+        run: bash scripts/admin-beta/build-images.sh "$GITHUB_SHA" --h46
+      - name: Chromium on the exact candidate web image
+        env:
+          PAP_H47_TEST: "1"
+          PAP_COMMERCIAL_GREP: H47 canonical
+        run: PAP_H47_WEB_IMAGE="pap-admin-beta-web:$GITHUB_SHA" node tests/beta1/run-isolated.mjs commercial-browser
+      - name: Scan web, migrator and tools
+        run: node scripts/admin-beta/scan-images.mjs "pap-admin-beta-web:$GITHUB_SHA" "pap-admin-beta-migrator:$GITHUB_SHA" "pap-admin-beta-tools:$GITHUB_SHA"
+      - name: Verify the protected baseline
+        run: git diff --exit-code -- Dockerfile .github/workflows/ci.yml docker-compose.yml package-lock.json prisma/migrations
+      - name: Log into registry after gates
+        if: inputs.publish
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish immutable candidate and seal evidence
+        if: inputs.publish
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          mkdir -p h47-artifact
+          node --input-type=module - <<'JS'
+          import { writeFileSync } from 'node:fs';
+          import { publishBetaImages } from './scripts/admin-beta/publish-images.mjs';
+          const entries = await publishBetaImages({...process.env, PAP_BETA_VALIDATED_SHA: process.env.GITHUB_SHA});
+          const images = { tools: entries[0], web: entries[1], migrator: entries[2] };
+          writeFileSync('h47-artifact/images.json', JSON.stringify(images));
+          writeFileSync('h47-artifact/evidence.json', JSON.stringify({
+            sha: process.env.GITHUB_SHA, run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT,
+            checks: ['audits','historical-contracts','migration-restore','candidate-browser','image-scans','integrity'],
+          },null,2)+'\n');
+          JS
+          node scripts/h47/release-identity.mjs create "$GITHUB_SHA" h47-artifact/evidence.json h47-artifact/images.json > h47-artifact/manifest.json
+          sha256sum h47-artifact/manifest.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Attest candidate manifest
+        if: inputs.publish
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be
+        with:
+          subject-path: h47-artifact/manifest.json
+      - name: Retain the attested manifest and evidence
+        if: inputs.publish
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h47-candidate-${{ github.sha }}
+          path: h47-artifact/
+          if-no-files-found: error

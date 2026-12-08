@@ -36,3 +36,20 @@ test('H47 accepts exactly the three fixed repositories addressed by immutable di
   assert.throws(() => releaseIdentity({ cwd, commit, images: { web: images.web }, evidence }));
   assert.throws(() => releaseIdentity({ cwd, commit: 'HEAD', images, evidence }));
 });
+
+test('H47 integration verifies both parents and the exact approved tree without updating a ref', async () => {
+  const { verifyMerge } = await import('../../scripts/h47/verify-merge.mjs');
+  const env = { ...process.env, GIT_AUTHOR_NAME:'Synthetic CI', GIT_AUTHOR_EMAIL:'release@synthetic.invalid',
+    GIT_COMMITTER_NAME:'Synthetic CI', GIT_COMMITTER_EMAIL:'release@synthetic.invalid' };
+  const git = args => execFileSync('git',args,{cwd,env,encoding:'utf8'}).trim();
+  const manifest = releaseIdentity({cwd,commit,images,evidence});
+  const older = git(['rev-parse',commit+'^']);
+  const merge = git(['commit-tree',manifest.tree,'-p',older,'-p',commit,'-m','Disposable hypothetical merge']);
+  const manifestBytes = Buffer.from(JSON.stringify(manifest));
+  const manifestDigest = 'sha256:' + createHash('sha256').update(manifestBytes).digest('hex');
+  const input = { cwd, manifestBytes, evidence, manifestDigest, candidate:commit, targetHead:older, merge };
+  assert.doesNotThrow(() => verifyMerge(input));
+  assert.throws(() => verifyMerge({...input,targetHead:commit}),/HEAD/);
+  const wrongTree = git(['commit-tree',older+'^{tree}','-p',older,'-p',commit,'-m','Tree mismatch']);
+  assert.throws(() => verifyMerge({...input,merge:wrongTree}),/approved tree/);
+});
