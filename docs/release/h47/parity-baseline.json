@@ -1,0 +1,230 @@
+{
+  "kind": "presentation-baseline",
+  "sourceCommit": "fab12231bfde5c5be3731f4086ca59702542e288",
+  "tree": "0faa33ede83cd99ca25ebf1dc7a252c5613d7221",
+  "clock": "2026-12-08T15:00:00.000Z",
+  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "theme": "light",
+  "reducedMotion": true,
+  "height": 900,
+  "requiredComparison": "exact pixel and visible text",
+  "status": "FAIL",
+  "pairs": [
+    {
+      "route": "dashboard",
+      "viewport": 390,
+      "width": 390,
+      "height": 839,
+      "visibleTextMatches": true,
+      "differentPixels": 31,
+      "images": {
+        "local": {
+          "file": "h47-local-dashboard-390.png",
+          "sha256": "1c93ffb874e63feeeaf4e33ba9c2513a5af4ed2b485a01350d484294e31004ea"
+        },
+        "commercial": {
+          "file": "h47-commercial-dashboard-390.png",
+          "sha256": "2c89483680e601c32a3ef7fc6ac3d66323b3866a8231f4fee6bfd6a9e9dd515b"
+        }
+      }
+    },
+    {
+      "route": "registro",
+      "viewport": 390,
+      "width": 390,
+      "height": 839,
+      "visibleTextMatches": true,
+      "differentPixels": 0,
+      "images": {
+        "local": {
+          "file": "h47-local-registro-390.png",
+          "sha256": "027681284ba3b54d59608610ea9e89dc5aba53174982e9a60e5d6ddcd23c24a5"
+        },
+        "commercial": {
+          "file": "h47-commercial-registro-390.png",
+          "sha256": "027681284ba3b54d59608610ea9e89dc5aba53174982e9a60e5d6ddcd23c24a5"
+        }
+      }
+    },
+    {
+      "route": "agenda",
+      "viewport": 390,
+      "width": 390,
+      "height": 839,
+      "visibleTextMatches": true,
+      "differentPixels": 0,
+      "images": {
+        "local": {
+          "file": "h47-local-agenda-390.png",
+          "sha256": "2a1e463af83f1a8bf121f2a714a7115c99c4d5747934f43892017b2c7760f347"
+        },
+        "commercial": {
+          "file": "h47-commercial-agenda-390.png",
+          "sha256": "2a1e463af83f1a8bf121f2a714a7115c99c4d5747934f43892017b2c7760f347"
+        }
+      }
+    },
+    {
+      "route": "pacientes",
+      "viewport": 390,
+      "width": 390,
+      "height": 839,
+      "visibleTextMatches": true,
+      "differentPixels": 0,
+      "images": {
+        "local": {
+          "file": "h47-local-pacientes-390.png",
+          "sha256": "38ea76b1c188a346afe136b25b18b98c07803672e03913170822245acc38d32d"
+        },
+        "commercial": {
+          "file": "h47-commercial-pacientes-390.png",
+          "sha256": "38ea76b1c188a346afe136b25b18b98c07803672e03913170822245acc38d32d"
+        }
+      }
+    },
+    {
+      "route": "protocolos",
+      "viewport": 390,
+      "width": 390,
+      "height": 839,
+      "visibleTextMatches": true,
+      "differentPixels": 0,
+      "images": {
+        "local": {
+          "file": "h47-local-protocolos-390.png",
+          "sha256": "fbbee572bc78344281dba1149863ceb0eb7e512a391717f698f3859e720c7853"
+        },
+        "commercial": {
+          "file": "h47-commercial-protocolos-390.png",
+          "sha256": "fbbee572bc78344281dba1149863ceb0eb7e512a391717f698f3859e720c7853"
+        }
+      }
+    },
+    {
+      "route": "configuracoes",
+      "viewport": 390,
+      "width": 390,
+      "height": 839,
+      "visibleTextMatches": false,
+      "differentPixels": 42211,
+      "images": {
+        "local": {
+          "file": "h47-local-configuracoes-390.png",
+          "sha256": "fb7d37d67a2057fd93a63434c70f8607c883bb7f58b607d21db6eba3aa060e61"
+        },
+        "commercial": {
+          "file": "h47-commercial-configuracoes-390.png",
+          "sha256": "d284bb981e971b84be9b5d93288506ba376647dc62e796b797c3ca089457a492"
+        }
+      }
+    },
+    {
+      "route": "dashboard",
+      "viewport": 1440,
+      "width": 1184,
+      "height": 900,
+      "visibleTextMatches": true,
+      "differentPixels": 31,
+      "images": {
+        "local": {
+          "file": "h47-local-dashboard-1440.png",
+          "sha256": "dfa402c8f33e5af7446abd049c2ac0d180f5fe4dbb13f6a50ecb1aacaef242f4"
+        },
+        "commercial": {
+          "file": "h47-commercial-dashboard-1440.png",
+          "sha256": "2e1618e13a5be5a352a93e0a7e917f222070db809f0c339c30bd4318fe76ad74"
+        }
+      }
+    },
+    {
+      "route": "registro",
+      "viewport": 1440,
+      "width": 1184,
+      "height": 900,
+      "visibleTextMatches": true,
+      "differentPixels": 0,
+      "images": {
+        "local": {
+          "file": "h47-local-registro-1440.png",
+          "sha256": "d66052806c892797751beb23159dcd656f27be53622e234db8c83a59ac78d239"
+        },
+        "commercial": {
+          "file": "h47-commercial-registro-1440.png",
+          "sha256": "d66052806c892797751beb23159dcd656f27be53622e234db8c83a59ac78d239"
+        }
+      }
+    },
+    {
+      "route": "agenda",
+      "viewport": 1440,
+      "width": 1184,
+      "height": 900,
+      "visibleTextMatches": true,
+      "differentPixels": 0,
+      "images": {
+        "local": {
+          "file": "h47-local-agenda-1440.png",
+          "sha256": "5d271a67a10074baebe6320d6520891f869113a99ddd073e0bdbb5bddc2d4da6"
+        },
+        "commercial": {
+          "file": "h47-commercial-agenda-1440.png",
+          "sha256": "5d271a67a10074baebe6320d6520891f869113a99ddd073e0bdbb5bddc2d4da6"
+        }
+      }
+    },
+    {
+      "route": "pacientes",
+      "viewport": 1440,
+      "width": 1184,
+      "height": 900,
+      "visibleTextMatches": true,
+      "differentPixels": 0,
+      "images": {
+        "local": {
+          "file": "h47-local-pacientes-1440.png",
+          "sha256": "cf064201a9a2f582eb64af59a53b427f6c9853cb94c520e4f5b9216e540c4f9c"
+        },
+        "commercial": {
+          "file": "h47-commercial-pacientes-1440.png",
+          "sha256": "cf064201a9a2f582eb64af59a53b427f6c9853cb94c520e4f5b9216e540c4f9c"
+        }
+      }
+    },
+    {
+      "route": "protocolos",
+      "viewport": 1440,
+      "width": 1184,
+      "height": 900,
+      "visibleTextMatches": true,
+      "differentPixels": 0,
+      "images": {
+        "local": {
+          "file": "h47-local-protocolos-1440.png",
+          "sha256": "388eef3e274894a0aa41148be4a5167a5dd153824c70a4d49875902e558b7ed0"
+        },
+        "commercial": {
+          "file": "h47-commercial-protocolos-1440.png",
+          "sha256": "388eef3e274894a0aa41148be4a5167a5dd153824c70a4d49875902e558b7ed0"
+        }
+      }
+    },
+    {
+      "route": "configuracoes",
+      "viewport": 1440,
+      "width": 1184,
+      "height": 900,
+      "visibleTextMatches": false,
+      "differentPixels": 84093,
+      "images": {
+        "local": {
+          "file": "h47-local-configuracoes-1440.png",
+          "sha256": "8edabf692ca0d88c508d1c2f60664ce0998db8101c0090f1a56e76c37082b403"
+        },
+        "commercial": {
+          "file": "h47-commercial-configuracoes-1440.png",
+          "sha256": "3f4d3f3c4d559eb0a8dbcef8c97e953dba41c9332f6c7bebe9bc21c0b37cf132"
+        }
+      }
+    }
+  ]
+}
