@@ -10,9 +10,9 @@ test('H47 routes remain closed unless both Commercial and the synthetic store ar
   const explicit = readFileSync('deploy/h47/routes.map.conf','utf8')
   assert.equal(explicit, nginxRouteMap(options))
   const actual = [
-    ['/vitrine/estado','GET'], ['/vitrine/estado','POST'],
-    ['/vitrine/estado/cartao/550e8400-e29b-41d4-a716-446655440000','GET'],
-    ['/vitrine/estado/documento/550e8400-e29b-41d4-a716-446655440000','GET'],
+    ['/api/showcase-state','GET'], ['/api/showcase-state','POST'],
+    ['/api/showcase-state/cartao/550e8400-e29b-41d4-a716-446655440000','GET'],
+    ['/api/showcase-state/documento/550e8400-e29b-41d4-a716-446655440000','GET'],
   ]
   for (const [path, method] of actual) {
     assert.ok(adminBetaPathAllowed(path,method,false,true,true))
@@ -20,8 +20,8 @@ test('H47 routes remain closed unless both Commercial and the synthetic store ar
     assert.ok(!adminBetaPathAllowed(path,method,false,false,true))
     assert.ok(!adminBetaPathAllowed(path,'DELETE',false,true,true))
   }
-  for (const path of ['/homologacao/carteirinhas','/vitrine/estado/unknown','/vitrine/estado/cartao/invalid',
-    '/vitrine/estado/documento/invalid','/api/vitrine/dashboard','/api/clinical/patients','/vitrine/estado/%252e%252e']) {
+  for (const path of ['/homologacao/carteirinhas','/api/showcase-state/unknown','/api/showcase-state/cartao/invalid',
+    '/api/showcase-state/documento/invalid','/api/vitrine/dashboard','/api/clinical/patients','/api/showcase-state/%252e%252e']) {
     for (const method of ['GET','POST']) assert.ok(!adminBetaPathAllowed(path,method,false,true,true), path)
   }
   for (const value of [undefined,'','0','true']) assert.equal(showcasePersistenceEnabled({

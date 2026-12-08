@@ -67,7 +67,7 @@ try{
     }
     const listener=createServer();await new Promise((resolve,reject)=>{listener.once('error',reject);listener.listen(0,'127.0.0.1',resolve);});const testPort=listener.address().port;await new Promise((resolve,reject)=>listener.close(e=>e?reject(e):resolve()));
     let syntheticEnv = {};
-    if (process.env.PAP_H47_TEST === '1') {
+    if (process.env.PAP_H47_TEST === '1' || process.env.PAP_H47_WEB_IMAGE) {
       const syntheticPassword = randomBytes(24).toString('hex');
       showcaseContainer = execFileSync('docker', ['run','--rm','-d','--name',name+'-h47','--label','pap.disposable=beta1-disposable',
         '--label',`pap.owner=${owner}`,'--tmpfs','/var/lib/postgresql/data:rw,size=536870912','-p','127.0.0.1::5432',
@@ -107,7 +107,8 @@ try{
       const webEnv = {
         HOSTNAME:'0.0.0.0', PORT:'3000',
         DATABASE_URL: auth.toString(), PAP_H47_DATABASE_URL: synthetic.toString(),
-        PAP_ADMIN_BETA_ONLY: '1', PAP_BETA_COMMERCIAL_ENABLED: '1', PAP_H47_SYNTHETIC_ENABLED: '1',
+        PAP_ADMIN_BETA_ONLY: '1', PAP_BETA_COMMERCIAL_ENABLED: '1',
+        PAP_H47_SYNTHETIC_ENABLED: process.env.PAP_H47_TEST === '1' ? '1' : '0',
         PAP_ADMIN_BETA_PROXY_TOKEN: proxyKey, AUTH_TRUSTED_CLIENT_IP_HEADER: 'x-pap-test-client-ip',
         PAP_PUBLIC_URL: testOrigin, AUTH_ALLOWED_ORIGINS: testOrigin+',http://127.0.0.1:3110',
         MFA_SECRET_ENCRYPTION_KEY: browserEnv.MFA_SECRET_ENCRYPTION_KEY,

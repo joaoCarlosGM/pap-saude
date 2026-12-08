@@ -42,7 +42,7 @@ const organizationPage = new RegExp(`^/admin/rede/${uuid}$`);
 const organizationApi = new RegExp(`^/api/admin/organizations/${uuid}$`);
 const assignmentApi = new RegExp(`^/api/admin/role-assignments/${uuid}$`);
 
-export const H47_RESOURCE_PATTERN = `/vitrine/estado/(?:cartao|documento)/${uuid}`;
+export const H47_RESOURCE_PATTERN = `/api/showcase-state/(?:cartao|documento)/${uuid}`;
 const showcaseResource = new RegExp(`^${H47_RESOURCE_PATTERN}$`);
 
 export function adminBetaPathAllowed(rawPath: string, method = "GET", approvedEmail = false, commercialEnabled = false, syntheticEnabled = false) {

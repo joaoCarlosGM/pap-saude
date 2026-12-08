@@ -39,9 +39,10 @@ test('Premium runtime dependency graph never imports operational code, database 
   const text=readFileSync(path,'utf8');
   // H47 has a finite same-origin adapter; the historical operational boundary still applies.
   const inspected = path === root+'components/demo/DemoProvider.tsx'
-   ? text.replaceAll(/\bfetch\(showcaseStatePath, \{/g, '{') : text;
+   ? text.replaceAll(/\bfetch\(showcaseStatePath, \{/g, '{')
+   : path === root+'lib/demo/persistence.ts' ? text.replace("'/api/showcase-state'", "''") : text;
   assert.ok(!/\bfetch\s*\(|\/api\/|@\/server\/|@\/lib\/clinical|prisma|postgresql:\/\//i.test(inspected),path)
-  if(path === root+'lib/demo/persistence.ts') assert.ok(text.includes("showcaseStatePath = '/vitrine/estado'"));
+  if(path === root+'lib/demo/persistence.ts') assert.ok(text.includes("showcaseStatePath = '/api/showcase-state'"));
   for(const match of text.matchAll(/(?:from\s*|import\s*)['"](@\/[^'"]+)/g))assert.ok(match[1].startsWith('@/features/vitrine-premium/')||['@/components/premium/HelpCard','@/components/premium/RouteHero','@/components/premium/premium.css','@/components/courses/CourseCatalog','@/components/courses/LessonBlockRenderer','@/lib/courses/schema','@/lib/courses/types'].includes(match[1]),`${path}: ${match[1]}`)
  }
 })

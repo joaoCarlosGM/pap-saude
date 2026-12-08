@@ -82,7 +82,7 @@ if (process.env.PAP_H47_TEST === '1') {
   await page.getByRole('button',{name:'Verso',exact:true}).click();
   await expect(page.getByAltText('Verso da PAP-Gest')).toBeVisible();
   const pdf = await page.getByRole('link',{name:'Baixar PDF',exact:true}).getAttribute('href');
-  expect(pdf).toMatch(/^\/vitrine\/estado\/cartao\//);
+  expect(pdf).toMatch(/^\/api\/showcase-state\/cartao\//);
   const ownDownload = await context.request.get(pdf!);
   expect(ownDownload.status()).toBe(200);
   const syntheticPdf = await ownDownload.body();
@@ -103,7 +103,7 @@ if (process.env.PAP_H47_TEST === '1') {
   });
   await page.getByLabel('Confirmo que o PDF não contém identificação pessoal ou dados clínicos reais.').check();
   const upload = page.waitForResponse(response =>
-   response.url().endsWith('/vitrine/estado') && response.request().headers()['content-type'] === 'application/pdf');
+   response.url().endsWith('/api/showcase-state') && response.request().headers()['content-type'] === 'application/pdf');
   await page.getByRole('button',{name:'Enviar PDF privado',exact:true}).click();
   expect((await upload).status()).toBe(200);
   await expect(page.getByRole('heading',{name:'Cartao sintetico.pdf',exact:true})).toBeVisible();

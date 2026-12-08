@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  outputFileTracingIncludes: { "/vitrine/estado": [
+  outputFileTracingIncludes: { "/api/showcase-state": [
     "./node_modules/pdfjs-dist/legacy/build/*.mjs",
     "./node_modules/@napi-rs/canvas*/**/*",
   ] },

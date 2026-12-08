@@ -1,5 +1,5 @@
 'use client'
-import { createContext, useContext, useState, useRef, useEffect, type Dispatch, type SetStateAction } from 'react'
+import { createContext, useContext, useState, useRef, useEffect, useCallback, type Dispatch, type SetStateAction } from 'react'
 import { dashboardFrom, initialDemo, patientViews, saveDemo, type DemoState } from '@/features/vitrine-premium/lib/demo/data'
 import { editDemoProfile, type DemoProfile } from '@/features/vitrine-premium/lib/demo/profile'
 import {normalizeIdentifier} from '../../lib/demo/validation'
@@ -52,23 +52,22 @@ function initialShowcaseState() {
   return {...state, profile: editDemoProfile(state.profile, {name: 'Ana Paula Ferreira'})}
 }
 
-export function DemoProvider({ children, snapshot }: { children: React.ReactNode; snapshot?: ShowcaseSnapshot }) {
-  const registry=useCardService()
+function usePersistentShowcase(snapshot?: ShowcaseSnapshot) {
   const [state, setState] = useState(() => snapshot?.state ?? initialShowcaseState())
   const persisted = useRef(snapshot)
 
   const [registrySnapshot, setRegistrySnapshot] = useState(snapshot)
 
-  function acceptSnapshot(next: ShowcaseSnapshot) {
+  const acceptSnapshot = useCallback((next: ShowcaseSnapshot) => {
     if (!persisted.current || next.revision >= persisted.current.revision) {
       persisted.current = next
       setRegistrySnapshot(next)
       setState(next.state)
     }
     return persisted.current
-  }
+  }, [])
 
-  async function persist(change: ShowcaseChange) {
+  const persist = useCallback(async (change: ShowcaseChange) => {
     const current = persisted.current
     if (!current) throw Error('SYNTHETIC_WORKSPACE_UNAVAILABLE')
     const response = await fetch(showcaseStatePath, {
@@ -79,7 +78,13 @@ export function DemoProvider({ children, snapshot }: { children: React.ReactNode
     })
     if (!response.ok) throw Error('SYNTHETIC_CHANGE_NOT_CONFIRMED')
     return acceptSnapshot(await response.json())
-  }
+  }, [acceptSnapshot])
+  return { state, setState, registrySnapshot, acceptSnapshot, persist }
+}
+
+export function DemoProvider({ children, snapshot }: { children: React.ReactNode; snapshot?: ShowcaseSnapshot }) {
+  const registry=useCardService()
+  const { state, setState, registrySnapshot, acceptSnapshot, persist } = usePersistentShowcase(snapshot)
   const hydrate = (value:DemoState) => (registry?.people ?? []).reduce((current,identity) => {
     if (!('patientId' in identity)) return current
     const local = current.patients.find(patient => patient.id !== identity.patientId && normalizeIdentifier(patient.cpf) === identity.document)
@@ -159,11 +164,11 @@ export function DemoProvider({ children, snapshot }: { children: React.ReactNode
       return { patient, issuance: 'issued' }
     },
     async documents(patientId) {
-      return (persisted.current?.documents ?? []).filter(document => document.patientId === patientId)
+      return registrySnapshot.documents.filter(document => document.patientId === patientId)
     },
     async upload(patientId,file,category,operationId,groupId) {
-      const current = persisted.current
-      if (!current || file.size > 5242880) throw Error('INVALID_SYNTHETIC_DOCUMENT')
+      const current = registrySnapshot
+      if (file.size > 5242880) throw Error('INVALID_SYNTHETIC_DOCUMENT')
       const metadata = {patientId, category, operationId, groupId, generation: current.generation, name: file.name, syntheticConsent: true}
       const response = await fetch(showcaseStatePath, {
         method: 'POST', credentials: 'same-origin', body: file,
@@ -174,8 +179,8 @@ export function DemoProvider({ children, snapshot }: { children: React.ReactNode
     },
     async archive(patientId, id) { await persist({ kind: 'archive', patientId, id, operationId: crypto.randomUUID() }) },
     chart: {
-      async activity() { return persisted.current?.events ?? [] },
-      async read(patientId) { return { events: (persisted.current?.events ?? []).filter(event => event.patientId === patientId), documents: [] } },
+      async activity() { return registrySnapshot.events },
+      async read(patientId) { return { events: registrySnapshot.events.filter(event => event.patientId === patientId), documents: [] } },
       async write(patientId, command) {
         const updated = await persist({ kind: 'chart', patientId, command, operationId: command.operationId })
         const event = updated.events.find(entry => entry.id === command.operationId)

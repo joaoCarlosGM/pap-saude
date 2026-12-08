@@ -103,6 +103,17 @@ test('H47 persists and isolates synthetic activity, handles retries and resets a
     assert.equal(scheduled.events[0].data.kind,'agenda')
     assert.deepEqual(await showcaseState(alice,schedule),scheduled)
     assert.deepEqual((await showcaseState(bob)).events,[])
+    const exported = execFileSync('docker',['exec',container,'pg_dump','-U','pap_h47_owner','-d','pap_h47_showcase','--format=custom'],{
+      stdio:['ignore','pipe','pipe'],
+    })
+    docker(['exec',container,'createdb','-U','pap_h47_owner','pap_h47_showcase_restore'])
+    execFileSync('docker',['exec','-i',container,'pg_restore','-U','pap_h47_owner','-d','pap_h47_showcase_restore',
+      '--exit-on-error','--single-transaction'],{input:exported,stdio:['pipe','pipe','pipe']})
+    const fingerprint = (database:string) => docker(['exec',container,'psql','-X','-U','pap_h47_owner','-d',database,'-Atqc',
+      "SELECT md5((SELECT jsonb_agg(to_jsonb(w) ORDER BY scope) FROM h47_showcase.workspaces w)::text || "+
+      "(SELECT jsonb_agg(to_jsonb(d) ORDER BY scope,generation,id) FROM h47_showcase.documents d)::text)"])
+    assert.match(fingerprint('pap_h47_showcase'),/^[0-9a-f]{32}$/)
+    assert.equal(fingerprint('pap_h47_showcase_restore'),fingerprint('pap_h47_showcase'))
     const reset = { kind: 'reset', generation: initial.generation, operationId: randomUUID() }
     const resetState = await showcaseState(alice, reset)
     assert.deepEqual(resetState.state, initial.state)

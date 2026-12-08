@@ -5,7 +5,7 @@ import type { ReviewAttachment, ReviewCard, ReviewPatientInput } from '../review
 import type { ChartCommand, ChartEvent } from '../longitudinal'
 import type { SoapNote } from '../registration-record'
 
-export const showcaseStatePath = '/vitrine/estado'
+export const showcaseStatePath = '/api/showcase-state'
 
 export type ShowcaseSnapshot = {
   generation: string

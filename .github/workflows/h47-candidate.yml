@@ -52,6 +52,8 @@ jobs:
           PAP_H47_TEST: "1"
           PAP_COMMERCIAL_GREP: H47 canonical
         run: PAP_H47_WEB_IMAGE="pap-admin-beta-web:$GITHUB_SHA" node tests/beta1/run-isolated.mjs commercial-browser
+      - name: Historical Commercial browser gates on the same candidate
+        run: PAP_H47_WEB_IMAGE="pap-admin-beta-web:$GITHUB_SHA" node tests/beta1/run-isolated.mjs commercial-browser
       - name: Scan web, migrator and tools
         run: node scripts/admin-beta/scan-images.mjs "pap-admin-beta-web:$GITHUB_SHA" "pap-admin-beta-migrator:$GITHUB_SHA" "pap-admin-beta-tools:$GITHUB_SHA"
       - name: Verify the protected baseline

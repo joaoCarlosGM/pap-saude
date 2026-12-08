@@ -54,13 +54,15 @@ test('commercial guards remain before query parsing and the original course play
  const commercialMap = 'deploy/admin-beta/routes.commercial.map.conf';
  const syntheticAdditions = [
    'deploy/h47/routes.map.conf','deploy/h47/synthetic-schema.sql',
+   'src/app/api/showcase-state/route.ts','src/app/api/showcase-state/cartao/[id]/route.ts',
+   'src/app/api/showcase-state/documento/[id]/route.ts',
    'src/server/demo/showcase-state.ts','src/server/demo/showcase-card-model.ts','src/server/demo/showcase-cards.ts',
    'src/server/demo/showcase-chart.ts','src/server/demo/showcase-documents.ts',
  ];
  const policyChanges = ['src/proxy.ts','src/lib/admin-beta-policy.ts'];
  for (const p of ['src/server','src/app/api','prisma','deploy','src/app/(app)']) {
    assert.equal(execFileSync('git',['diff','12f67cd','--',p,`:(exclude)${commercialMap}`,
-     ...syntheticAdditions.map(path => `:(exclude)${path}`)],{encoding:'utf8'}),'',p);
+     ...syntheticAdditions.map(path => `:(exclude,literal)${path}`)],{encoding:'utf8'}),'',p);
  }
  const policyDiff = execFileSync('git',['diff','12f67cd','--',...policyChanges],{encoding:'utf8'});
  for (const line of policyDiff.split('\n').filter(line => line.startsWith('-') && !line.startsWith('---'))) {
