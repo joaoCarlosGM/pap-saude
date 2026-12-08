@@ -23,4 +23,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Never claim migration rollback reverses database changes. Require tested backup restoration / roll-forward and human GO/NO-GO before production release.
 - The active mission is selected by its branch-specific docs/codex/MISSAO-*.md; on codex/pap-admin-beta1 follow docs/codex/MISSAO-02-PAP-ADMIN-BETA1.md. Prior mission 01 is completed and serves as the baseline, not as the active task.
 
+- H47: read `docs/engineering/ENGINEERING-STANDARD.md` and `docs/codex/MISSAO-H47-UNIFIED-RELEASE.md` before editing. Preserve parity, immutable release identity, all existing safety restrictions and explicit deployment authorization. The H47 mission does not authorize production mutations or deletion of references.
+
 <!-- END:pap-saude-project-rules -->
