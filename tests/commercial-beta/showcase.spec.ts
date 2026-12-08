@@ -32,3 +32,25 @@ test('mobile Premium welcome and six-step tutorial stay within the finite showca
  for(let n=1;n<=6;n++){const panel=page.locator('[data-tour-step]');await expect(panel).toBeVisible();await expect(panel).toHaveAttribute('data-tour-ready','true');await expect(panel).toContainText(`Etapa ${n} de 6`);expect(new URL(page.url()).pathname.startsWith('/vitrine/')).toBe(true);await panel.getByRole('button',{name:n===6?'Concluir':'Próximo',exact:true}).click();}
  await expect(page.locator('[data-tour-step]')).toHaveCount(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:process.env.PAP_COMMERCIAL_ARTIFACTS!+'/showcase-375-dark.png',fullPage:true});
 });
+
+const h47LocalOrigin = process.env.PAP_H47_LOCAL_ORIGIN;
+if (h47LocalOrigin) {
+ test('H47 presentation parity between the private fixture and Commercial', async ({ browser, page, context, baseURL }) => {
+  test.setTimeout(240_000);
+  if (!/^http:\/\/127\.0\.0\.1:[0-9]+$/.test(h47LocalOrigin)) {
+   throw Error('H47 parity requires the isolated loopback fixture');
+  }
+  const output = process.env.PAP_COMMERCIAL_ARTIFACTS!;
+  const { capturePresentation, comparePresentation } = await import('./h47-parity');
+  const identity = await commercialIdentity();
+  await context.addCookies([{ name: 'pap_session', value: identity.token, url: baseURL! }]);
+  const isolated = await browser.newContext();
+  try {
+   const local = await capturePresentation(await isolated.newPage(), h47LocalOrigin, output, 'local');
+   const commercial = await capturePresentation(page, baseURL!, output, 'commercial');
+   comparePresentation(local, commercial);
+  } finally {
+   await isolated.close();
+  }
+ });
+}
