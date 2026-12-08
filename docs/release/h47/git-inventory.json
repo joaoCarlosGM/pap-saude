@@ -1,0 +1,943 @@
+{
+  "repository": "joaoCarlosGM/pap-saude",
+  "baseline": "13714c85d4f9004d71a1d3a4b90c13c88d47cbf8",
+  "date": "2026-12-08",
+  "refs": [
+    {
+      "ref": "refs/heads/INTELIGENCE",
+      "refObject": "00f45629f4c9e0ddd5239e44a92e13b8b54f14ea",
+      "commit": "00f45629f4c9e0ddd5239e44a92e13b8b54f14ea",
+      "mergeBases": [
+        "00f45629f4c9e0ddd5239e44a92e13b8b54f14ea"
+      ],
+      "h47Only": 332,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "2131 files changed, 3331 insertions(+), 253198 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/PROD",
+      "refObject": "00f45629f4c9e0ddd5239e44a92e13b8b54f14ea",
+      "commit": "00f45629f4c9e0ddd5239e44a92e13b8b54f14ea",
+      "mergeBases": [
+        "00f45629f4c9e0ddd5239e44a92e13b8b54f14ea"
+      ],
+      "h47Only": 332,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "2131 files changed, 3331 insertions(+), 253198 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/TEST",
+      "refObject": "00f45629f4c9e0ddd5239e44a92e13b8b54f14ea",
+      "commit": "00f45629f4c9e0ddd5239e44a92e13b8b54f14ea",
+      "mergeBases": [
+        "00f45629f4c9e0ddd5239e44a92e13b8b54f14ea"
+      ],
+      "h47Only": 332,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "2131 files changed, 3331 insertions(+), 253198 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/codex/f04-10-release-hardening",
+      "refObject": "c1ad6b6f1a4d8508fbcf26becfb9ac524878584e",
+      "commit": "c1ad6b6f1a4d8508fbcf26becfb9ac524878584e",
+      "mergeBases": [
+        "c1ad6b6f1a4d8508fbcf26becfb9ac524878584e"
+      ],
+      "h47Only": 236,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1734 files changed, 5437 insertions(+), 169681 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/codex/onboarding-primeiro-acesso-mfa",
+      "refObject": "b33098381e7b174c7f110e574c657ffd3c91a652",
+      "commit": "b33098381e7b174c7f110e574c657ffd3c91a652",
+      "mergeBases": [
+        "b33098381e7b174c7f110e574c657ffd3c91a652"
+      ],
+      "h47Only": 212,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1680 files changed, 4698 insertions(+), 159618 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/codex/p0-full-implementation",
+      "refObject": "7526cb95454017ede8a77113f91ce3b43e2dc7df",
+      "commit": "7526cb95454017ede8a77113f91ce3b43e2dc7df",
+      "mergeBases": [
+        "7526cb95454017ede8a77113f91ce3b43e2dc7df"
+      ],
+      "h47Only": 170,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1245 files changed, 1657 insertions(+), 44949 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/codex/p0-local-acceptance",
+      "refObject": "e3c0cbc18ffa98be64470a7153b1e798a00fbe14",
+      "commit": "e3c0cbc18ffa98be64470a7153b1e798a00fbe14",
+      "mergeBases": [
+        "e3c0cbc18ffa98be64470a7153b1e798a00fbe14"
+      ],
+      "h47Only": 188,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1345 files changed, 2592 insertions(+), 48677 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/codex/p0-remediation-review-20261026",
+      "refObject": "8b81b486e29f603f082ac63e159d5621ecc4ff84",
+      "commit": "8b81b486e29f603f082ac63e159d5621ecc4ff84",
+      "mergeBases": [
+        "8b81b486e29f603f082ac63e159d5621ecc4ff84"
+      ],
+      "h47Only": 189,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1349 files changed, 2666 insertions(+), 49102 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/codex/pap-admin-beta1",
+      "refObject": "ffb0d6a0564d39040dcf868cd22f2b34a31d2533",
+      "commit": "ffb0d6a0564d39040dcf868cd22f2b34a31d2533",
+      "mergeBases": [
+        "ffb0d6a0564d39040dcf868cd22f2b34a31d2533"
+      ],
+      "h47Only": 223,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1706 files changed, 4635 insertions(+), 164651 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/codex/pap-admin-local-dev",
+      "refObject": "21a5605eb251cf0aee4d4442b9deee8eb9e6bd84",
+      "commit": "21a5605eb251cf0aee4d4442b9deee8eb9e6bd84",
+      "mergeBases": [
+        "21a5605eb251cf0aee4d4442b9deee8eb9e6bd84"
+      ],
+      "h47Only": 218,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1704 files changed, 4764 insertions(+), 163448 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/develop",
+      "refObject": "8ed7c14e063c025a52722b959b08fe7c99cf0818",
+      "commit": "8ed7c14e063c025a52722b959b08fe7c99cf0818",
+      "mergeBases": [
+        "8ed7c14e063c025a52722b959b08fe7c99cf0818"
+      ],
+      "h47Only": 222,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1706 files changed, 4635 insertions(+), 164651 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/docs/missao-03-primeiro-acesso-mfa",
+      "refObject": "7897a4da0da16152c650888f2478eba46920d359",
+      "commit": "7897a4da0da16152c650888f2478eba46920d359",
+      "mergeBases": [
+        "8ed7c14e063c025a52722b959b08fe7c99cf0818"
+      ],
+      "h47Only": 222,
+      "refOnly": 1,
+      "relation": "divergent",
+      "exclusiveCommits": [
+        "7897a4da0da16152c650888f2478eba46920d359"
+      ],
+      "tipDiff": "1706 files changed, 4647 insertions(+), 164565 deletions(-)",
+      "exclusiveFiles": [
+        "A\tdocs/codex/MISSAO-03-ONBOARDING-PRIMEIRO-ACESSO-MFA.md"
+      ]
+    },
+    {
+      "ref": "refs/heads/feature/admin-beta-commercial-b1",
+      "refObject": "0e0a2d816729cd68bebdc6c1a0339b2c8a19b861",
+      "commit": "0e0a2d816729cd68bebdc6c1a0339b2c8a19b861",
+      "mergeBases": [
+        "0e0a2d816729cd68bebdc6c1a0339b2c8a19b861"
+      ],
+      "h47Only": 109,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "778 files changed, 3053 insertions(+), 21156 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/admin-beta-email-premium",
+      "refObject": "a92c82f8806942898fcdf0a25f3cb94aece245af",
+      "commit": "a92c82f8806942898fcdf0a25f3cb94aece245af",
+      "mergeBases": [
+        "ab363ad4b5e926045ffc8d46f5d45aba622a8d60"
+      ],
+      "h47Only": 116,
+      "refOnly": 1,
+      "relation": "divergent",
+      "exclusiveCommits": [
+        "a92c82f8806942898fcdf0a25f3cb94aece245af"
+      ],
+      "tipDiff": "815 files changed, 3096 insertions(+), 22579 deletions(-)",
+      "exclusiveFiles": [
+        "A\tpublic/assets/email/convite-profissional.png",
+        "M\tsrc/server/email/templates.ts",
+        "A\ttests/email-template-premium.test.ts"
+      ]
+    },
+    {
+      "ref": "refs/heads/feature/admin-beta-isolated-deployment",
+      "refObject": "0e0a2d816729cd68bebdc6c1a0339b2c8a19b861",
+      "commit": "0e0a2d816729cd68bebdc6c1a0339b2c8a19b861",
+      "mergeBases": [
+        "0e0a2d816729cd68bebdc6c1a0339b2c8a19b861"
+      ],
+      "h47Only": 109,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "778 files changed, 3053 insertions(+), 21156 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/beta1-final-local-acceptance-rc",
+      "refObject": "e1816eda38192720dd7051392a41b6a04f88dd97",
+      "commit": "e1816eda38192720dd7051392a41b6a04f88dd97",
+      "mergeBases": [
+        "e1816eda38192720dd7051392a41b6a04f88dd97"
+      ],
+      "h47Only": 73,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "548 files changed, 2639 insertions(+), 10501 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/beta1-h47-unified-release-governance",
+      "refObject": "13714c85d4f9004d71a1d3a4b90c13c88d47cbf8",
+      "commit": "13714c85d4f9004d71a1d3a4b90c13c88d47cbf8",
+      "mergeBases": [
+        "13714c85d4f9004d71a1d3a4b90c13c88d47cbf8"
+      ],
+      "h47Only": 0,
+      "refOnly": 0,
+      "relation": "same",
+      "exclusiveCommits": [],
+      "tipDiff": "",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/beta1-hospital-pilot-readiness-h45-rc",
+      "refObject": "1129ad72f48000bf4510e043834589386f730358",
+      "commit": "1129ad72f48000bf4510e043834589386f730358",
+      "mergeBases": [
+        "1129ad72f48000bf4510e043834589386f730358"
+      ],
+      "h47Only": 31,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "37 files changed, 1219 insertions(+), 638 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/beta1-immersive-ux-h38-h43-rc",
+      "refObject": "bbb55aa54fadf749a0d721319b096203b309b2b6",
+      "commit": "bbb55aa54fadf749a0d721319b096203b309b2b6",
+      "mergeBases": [
+        "bbb55aa54fadf749a0d721319b096203b309b2b6"
+      ],
+      "h47Only": 35,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "41 files changed, 1219 insertions(+), 804 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/beta1-longitudinal-record-h23-h28-rc",
+      "refObject": "fe87c57d20e24e9392e6d6274f077931228ecb31",
+      "commit": "fe87c57d20e24e9392e6d6274f077931228ecb31",
+      "mergeBases": [
+        "fe87c57d20e24e9392e6d6274f077931228ecb31"
+      ],
+      "h47Only": 58,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "432 files changed, 2408 insertions(+), 5142 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/beta1-pap-id-protocols-integrated-rc",
+      "refObject": "a953ca7368dda07715732f0978dd411d90cf164b",
+      "commit": "a953ca7368dda07715732f0978dd411d90cf164b",
+      "mergeBases": [
+        "a953ca7368dda07715732f0978dd411d90cf164b"
+      ],
+      "h47Only": 87,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "644 files changed, 2568 insertions(+), 16695 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/beta1-post-acceptance-ux-rc",
+      "refObject": "dd3782da4a9c43303f9fec4cc757be24f250b2ad",
+      "commit": "dd3782da4a9c43303f9fec4cc757be24f250b2ad",
+      "mergeBases": [
+        "dd3782da4a9c43303f9fec4cc757be24f250b2ad"
+      ],
+      "h47Only": 64,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "474 files changed, 2409 insertions(+), 7547 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/beta1-post-homologation-fixes",
+      "refObject": "00a4ebabaa38a896561aa91d00c1089412d76c73",
+      "commit": "00a4ebabaa38a896561aa91d00c1089412d76c73",
+      "mergeBases": [
+        "00a4ebabaa38a896561aa91d00c1089412d76c73"
+      ],
+      "h47Only": 85,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "614 files changed, 2608 insertions(+), 15363 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/beta1-protocols-priority-nav",
+      "refObject": "ed474092a6e60794ac65077ffc37852685aaa588",
+      "commit": "ed474092a6e60794ac65077ffc37852685aaa588",
+      "mergeBases": [
+        "ed474092a6e60794ac65077ffc37852685aaa588"
+      ],
+      "h47Only": 94,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "705 files changed, 2653 insertions(+), 19431 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/beta1-ux-final-h29-h37-rc",
+      "refObject": "cfc1a534ca83825eff77f444b4428c83465705bf",
+      "commit": "cfc1a534ca83825eff77f444b4428c83465705bf",
+      "mergeBases": [
+        "cfc1a534ca83825eff77f444b4428c83465705bf"
+      ],
+      "h47Only": 40,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "358 files changed, 1961 insertions(+), 2730 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/beta1-vitrine-release-h46",
+      "refObject": "27795b3e88d51b2858f5f9d91b2fe646489c3bcd",
+      "commit": "27795b3e88d51b2858f5f9d91b2fe646489c3bcd",
+      "mergeBases": [
+        "27795b3e88d51b2858f5f9d91b2fe646489c3bcd"
+      ],
+      "h47Only": 20,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "20 files changed, 98 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/foundation-01",
+      "refObject": "988ddceea58f3ba9355c7ded87e46ffbc0c87d66",
+      "commit": "988ddceea58f3ba9355c7ded87e46ffbc0c87d66",
+      "mergeBases": [
+        "988ddceea58f3ba9355c7ded87e46ffbc0c87d66"
+      ],
+      "h47Only": 320,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1991 files changed, 4095 insertions(+), 239644 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/foundation-02",
+      "refObject": "65e947f2ca2976f2c41933a25e85071e62374415",
+      "commit": "65e947f2ca2976f2c41933a25e85071e62374415",
+      "mergeBases": [
+        "65e947f2ca2976f2c41933a25e85071e62374415"
+      ],
+      "h47Only": 293,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1906 files changed, 3995 insertions(+), 215680 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/foundation-03-allergies-clinical-flags",
+      "refObject": "d6ecc9e15933dcfbc2bbe6e01596de19645d1964",
+      "commit": "d6ecc9e15933dcfbc2bbe6e01596de19645d1964",
+      "mergeBases": [
+        "d6ecc9e15933dcfbc2bbe6e01596de19645d1964"
+      ],
+      "h47Only": 278,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1845 files changed, 4102 insertions(+), 197471 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/foundation-03-clinical-core",
+      "refObject": "0bcd4c8858e32abec439dbbf091f6a3429c0e709",
+      "commit": "0bcd4c8858e32abec439dbbf091f6a3429c0e709",
+      "mergeBases": [
+        "0bcd4c8858e32abec439dbbf091f6a3429c0e709"
+      ],
+      "h47Only": 289,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1897 files changed, 4035 insertions(+), 211919 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/foundation-03-clinical-revision-authorization",
+      "refObject": "3cc7b6b8e51f6f1cf136f490b2830889153a9ff4",
+      "commit": "3cc7b6b8e51f6f1cf136f490b2830889153a9ff4",
+      "mergeBases": [
+        "3cc7b6b8e51f6f1cf136f490b2830889153a9ff4"
+      ],
+      "h47Only": 274,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1825 files changed, 4917 insertions(+), 191959 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/foundation-03-encounter",
+      "refObject": "1b035211fc7425b345ab62bdbf5331168e56e094",
+      "commit": "1b035211fc7425b345ab62bdbf5331168e56e094",
+      "mergeBases": [
+        "1b035211fc7425b345ab62bdbf5331168e56e094"
+      ],
+      "h47Only": 284,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1875 files changed, 4082 insertions(+), 205273 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/foundation-03-final-clinical-audit",
+      "refObject": "3bc489bc89db22ca333bf1a81c7450b339c9eadd",
+      "commit": "3bc489bc89db22ca333bf1a81c7450b339c9eadd",
+      "mergeBases": [
+        "3bc489bc89db22ca333bf1a81c7450b339c9eadd"
+      ],
+      "h47Only": 270,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1814 files changed, 3804 insertions(+), 187673 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/foundation-03-meows-engine",
+      "refObject": "2914e3f9d514ccad90f61c6264a2f9deb495044e",
+      "commit": "2914e3f9d514ccad90f61c6264a2f9deb495044e",
+      "mergeBases": [
+        "2914e3f9d514ccad90f61c6264a2f9deb495044e"
+      ],
+      "h47Only": 276,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1834 files changed, 4105 insertions(+), 194232 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/foundation-03-obstetric-data",
+      "refObject": "edfa6f2fff30de85a0822028b206fe6a7f72a1b7",
+      "commit": "edfa6f2fff30de85a0822028b206fe6a7f72a1b7",
+      "mergeBases": [
+        "edfa6f2fff30de85a0822028b206fe6a7f72a1b7"
+      ],
+      "h47Only": 280,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1861 files changed, 4100 insertions(+), 200590 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/foundation-03-pregnancy",
+      "refObject": "62b64fd027161e401ae490d6e279b9ffdeeaeaa1",
+      "commit": "62b64fd027161e401ae490d6e279b9ffdeeaeaa1",
+      "mergeBases": [
+        "62b64fd027161e401ae490d6e279b9ffdeeaeaa1"
+      ],
+      "h47Only": 286,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1886 files changed, 4047 insertions(+), 208462 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/foundation-03-vital-signs",
+      "refObject": "2b434b79084b7d6edbd6b1182ac3b34e00cf379d",
+      "commit": "2b434b79084b7d6edbd6b1182ac3b34e00cf379d",
+      "mergeBases": [
+        "1744435252558e9a2c4982dfe1078443c255cc28"
+      ],
+      "h47Only": 282,
+      "refOnly": 1,
+      "relation": "divergent",
+      "exclusiveCommits": [
+        "2b434b79084b7d6edbd6b1182ac3b34e00cf379d"
+      ],
+      "tipDiff": "1869 files changed, 4092 insertions(+), 202912 deletions(-)",
+      "exclusiveFiles": [
+        "M\tREADME.md"
+      ]
+    },
+    {
+      "ref": "refs/heads/feature/foundation-04-admin-core",
+      "refObject": "217f31c3269cee5625bbd6d7231205adce960e04",
+      "commit": "217f31c3269cee5625bbd6d7231205adce960e04",
+      "mergeBases": [
+        "217f31c3269cee5625bbd6d7231205adce960e04"
+      ],
+      "h47Only": 251,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1754 files changed, 5603 insertions(+), 171328 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/p0-premium-operational-local",
+      "refObject": "b56119b9beee984f4446c6aaf4bfb3675f213f11",
+      "commit": "b56119b9beee984f4446c6aaf4bfb3675f213f11",
+      "mergeBases": [
+        "a34cd7adf62ec1aabda7a3d15ed24415f2a4c4d3"
+      ],
+      "h47Only": 165,
+      "refOnly": 3,
+      "relation": "divergent",
+      "exclusiveCommits": [
+        "b56119b9beee984f4446c6aaf4bfb3675f213f11",
+        "f7087c17e85bde6e46ae846ce76d0dc80bbef6d5",
+        "95f155e56884251be8a4c81a0a5ddf62b436db53"
+      ],
+      "tipDiff": "1140 files changed, 3777 insertions(+), 34589 deletions(-)",
+      "exclusiveFiles": [
+        "A\tdocs/p0-full-local/01-ARQUITETURA-ENTREGA.md",
+        "A\tdocs/p0-full-local/02-ACEITE-PONTAS.md",
+        "A\tdocs/p0-full-local/03-RUNBOOK-LOCAL.md"
+      ]
+    },
+    {
+      "ref": "refs/heads/feature/p0-premium-unified-rc",
+      "refObject": "ea6b5f969701c8c44c278aec56019a0211b3cc60",
+      "commit": "ea6b5f969701c8c44c278aec56019a0211b3cc60",
+      "mergeBases": [
+        "ea6b5f969701c8c44c278aec56019a0211b3cc60"
+      ],
+      "h47Only": 126,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "836 files changed, 3108 insertions(+), 24397 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/p0-vitrine-premium2-integration",
+      "refObject": "a34cd7adf62ec1aabda7a3d15ed24415f2a4c4d3",
+      "commit": "a34cd7adf62ec1aabda7a3d15ed24415f2a4c4d3",
+      "mergeBases": [
+        "a34cd7adf62ec1aabda7a3d15ed24415f2a4c4d3"
+      ],
+      "h47Only": 165,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1137 files changed, 3498 insertions(+), 34589 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/feature/pap-id-v1-registro-ux-spec",
+      "refObject": "ae2a5b941a3cb69fd67da1cd0c2648074c55cb27",
+      "commit": "ae2a5b941a3cb69fd67da1cd0c2648074c55cb27",
+      "mergeBases": [
+        "0e0a2d816729cd68bebdc6c1a0339b2c8a19b861"
+      ],
+      "h47Only": 109,
+      "refOnly": 2,
+      "relation": "divergent",
+      "exclusiveCommits": [
+        "ae2a5b941a3cb69fd67da1cd0c2648074c55cb27",
+        "5ddc31cb8bdd7dfdb7a9cc87cd18460ac25c0e12"
+      ],
+      "tipDiff": "771 files changed, 3059 insertions(+), 20912 deletions(-)",
+      "exclusiveFiles": [
+        "A\tdocs/design/pap-id-v1/00-referencia-original.md",
+        "A\tdocs/design/pap-id-v1/01-identificacao-cpf-qr.md",
+        "A\tdocs/design/pap-id-v1/02-validacao-documental.md",
+        "A\tdocs/design/pap-id-v1/03-nao-encontrada.md",
+        "A\tdocs/design/pap-id-v1/04-validada-acoes.md",
+        "A\tdocs/design/pap-id-v1/05-resumo-clinico-expandido.md",
+        "A\tdocs/design/pap-id-v1/README.md",
+        "A\tdocs/design/pap-id-v1/images/00-referencia-original.png",
+        "A\tdocs/design/pap-id-v1/images/01-identificacao-cpf-qr.png",
+        "A\tdocs/design/pap-id-v1/images/02-validacao-documental.png",
+        "A\tdocs/design/pap-id-v1/images/03-nao-encontrada.png",
+        "A\tdocs/design/pap-id-v1/images/04-validada-acoes.png",
+        "A\tdocs/design/pap-id-v1/images/05-resumo-clinico-expandido.png"
+      ]
+    },
+    {
+      "ref": "refs/heads/feature/prod-vitrine-ui-refresh",
+      "refObject": "64fc7a9317159436c36c801051ed2065d29547af",
+      "commit": "64fc7a9317159436c36c801051ed2065d29547af",
+      "mergeBases": [
+        "c72b10878ea574303a75583a84651bcef324ab92"
+      ],
+      "h47Only": 322,
+      "refOnly": 19,
+      "relation": "divergent",
+      "exclusiveCommits": [
+        "64fc7a9317159436c36c801051ed2065d29547af",
+        "66c12c01dc15fad4cd948264df9f7b4608949559",
+        "41d55534615de612164fef7df398724e80678e2b",
+        "50dddba43edecc8e669051aadb1129aca5537fb6",
+        "1b1d36084a6f05fcc4d588cdc6b7c80dd55e8167",
+        "c8bddfe9725499da69a279013a7701335cdf183e",
+        "fd2627f60392f9943312e3226765a5363eb38b82",
+        "7f4079109d985d544129adb19aa8b505680de3f1",
+        "87bf310ae27277010e469f927aea11fc8b699a17",
+        "66dddc56060f655b23692022cd7cae6bc26adedd",
+        "aef219c97f3dc73640c4ceb508b1c2eb6b2180d5",
+        "c23195402b1f271867c6a10f2fc1a7a78194244a",
+        "7c10b77fa162a0106af3fe51bfaacb36236a8d7c",
+        "aa42ee64d2464562cd69e0a9d5b1db3459851e1e",
+        "5d6708838d1123f4f2f6c3c4e3b84ba14f264a8b",
+        "340b0dd7cb17a78d1fe4331b6ebeaff4af3d3b3e",
+        "ccfab3eb20b2f999f8d2c1b61893d53e8702bfc2",
+        "40896212cb01e35fb6b204f6226b8d28ba1f6d1b",
+        "043a31ec891f413ff90317a02f11b3c4fc729cc9"
+      ],
+      "tipDiff": "2148 files changed, 10249 insertions(+), 244374 deletions(-)",
+      "exclusiveFiles": [
+        "A\tdocs/vitrine/CHECKPOINT.md",
+        "A\tdocs/vitrine/INVENTARIO.json",
+        "A\tdocs/vitrine/MISSAO.md",
+        "A\tdocs/vitrine/PAP-MEOWS-DEMO.md",
+        "A\tdocs/vitrine/PR.md",
+        "A\tdocs/vitrine/PREMIUM-2-CHECKPOINT.md",
+        "A\tdocs/vitrine/PREMIUM-2-FINAL-EVIDENCE.json",
+        "A\tdocs/vitrine/PREMIUM-2-FINAL-INVENTARIO.json",
+        "A\tdocs/vitrine/PREMIUM-2-INTEGRACAO-P0.md",
+        "A\tdocs/vitrine/PREMIUM-2-MISSAO.md",
+        "A\tdocs/vitrine/PREMIUM-2-NAVEGACAO.md",
+        "A\tdocs/vitrine/PREMIUM-2-NAVIGATION-EVIDENCE.json",
+        "A\tdocs/vitrine/PREMIUM-2-RELATORIO-FINAL.md",
+        "A\tdocs/vitrine/RELATORIO.md",
+        "A\tdocs/vitrine/VISUAL.md",
+        "A\tdocs/vitrine/evidence/after-atendimentos-1440.png",
+        "A\tdocs/vitrine/evidence/after-atendimentos-390.png",
+        "A\tdocs/vitrine/evidence/after-chat-1440.png",
+        "A\tdocs/vitrine/evidence/after-chat-390.png",
+        "A\tdocs/vitrine/evidence/after-dashboard-1440.png",
+        "A\tdocs/vitrine/evidence/after-dashboard-390.png",
+        "A\tdocs/vitrine/evidence/after-history-1440.png",
+        "A\tdocs/vitrine/evidence/after-history-390.png",
+        "A\tdocs/vitrine/evidence/after-pacientes-1440.png",
+        "A\tdocs/vitrine/evidence/after-pacientes-390.png",
+        "A\tdocs/vitrine/evidence/after-pacientes-maria-gracas-1440.png",
+        "A\tdocs/vitrine/evidence/after-pacientes-maria-gracas-390.png",
+        "A\tdocs/vitrine/evidence/after-registro-1440.png",
+        "A\tdocs/vitrine/evidence/after-registro-390.png",
+        "A\tdocs/vitrine/evidence/after-result-1440.png",
+        "A\tdocs/vitrine/evidence/after-result-390.png",
+        "A\tdocs/vitrine/evidence/before-atendimentos-1440.png",
+        "A\tdocs/vitrine/evidence/before-atendimentos-390.png",
+        "A\tdocs/vitrine/evidence/before-chat-1440.png",
+        "A\tdocs/vitrine/evidence/before-chat-390.png",
+        "A\tdocs/vitrine/evidence/before-dashboard-1440.png",
+        "A\tdocs/vitrine/evidence/before-dashboard-390.png",
+        "A\tdocs/vitrine/evidence/before-ficha-1440.png",
+        "A\tdocs/vitrine/evidence/before-ficha-390.png",
+        "A\tdocs/vitrine/evidence/before-pacientes-1440.png",
+        "A\tdocs/vitrine/evidence/before-pacientes-390.png",
+        "A\tdocs/vitrine/evidence/before-registro-1440.png",
+        "A\tdocs/vitrine/evidence/before-registro-390.png",
+        "A\tdocs/vitrine/evidence/validation.json",
+        "A\tdocs/vitrine/premium2-evidence/atendimentos-1440.png",
+        "A\tdocs/vitrine/premium2-evidence/atendimentos-320.png",
+        "A\tdocs/vitrine/premium2-evidence/atendimentos-375.png",
+        "A\tdocs/vitrine/premium2-evidence/atendimentos-390.png",
+        "A\tdocs/vitrine/premium2-evidence/atendimentos-430.png",
+        "A\tdocs/vitrine/premium2-evidence/atendimentos-768.png",
+        "A\tdocs/vitrine/premium2-evidence/chat-1440.png",
+        "A\tdocs/vitrine/premium2-evidence/chat-320.png",
+        "A\tdocs/vitrine/premium2-evidence/chat-375.png",
+        "A\tdocs/vitrine/premium2-evidence/chat-390.png",
+        "A\tdocs/vitrine/premium2-evidence/chat-430.png",
+        "A\tdocs/vitrine/premium2-evidence/chat-768.png",
+        "A\tdocs/vitrine/premium2-evidence/configuracoes-1440.png",
+        "A\tdocs/vitrine/premium2-evidence/configuracoes-320.png",
+        "A\tdocs/vitrine/premium2-evidence/configuracoes-375.png",
+        "A\tdocs/vitrine/premium2-evidence/configuracoes-390.png",
+        "A\tdocs/vitrine/premium2-evidence/configuracoes-430.png",
+        "A\tdocs/vitrine/premium2-evidence/configuracoes-768.png",
+        "A\tdocs/vitrine/premium2-evidence/dashboard-1440.png",
+        "A\tdocs/vitrine/premium2-evidence/dashboard-320.png",
+        "A\tdocs/vitrine/premium2-evidence/dashboard-375.png",
+        "A\tdocs/vitrine/premium2-evidence/dashboard-390.png",
+        "A\tdocs/vitrine/premium2-evidence/dashboard-430.png",
+        "A\tdocs/vitrine/premium2-evidence/dashboard-768.png",
+        "A\tdocs/vitrine/premium2-evidence/matrix.json",
+        "A\tdocs/vitrine/premium2-evidence/meows-result-1440.png",
+        "A\tdocs/vitrine/premium2-evidence/meows-result-320.png",
+        "A\tdocs/vitrine/premium2-evidence/meows-result-375.png",
+        "A\tdocs/vitrine/premium2-evidence/meows-result-390.png",
+        "A\tdocs/vitrine/premium2-evidence/meows-result-430.png",
+        "A\tdocs/vitrine/premium2-evidence/meows-result-768.png",
+        "A\tdocs/vitrine/premium2-evidence/pacientes-1440.png",
+        "A\tdocs/vitrine/premium2-evidence/pacientes-320.png",
+        "A\tdocs/vitrine/premium2-evidence/pacientes-375.png",
+        "A\tdocs/vitrine/premium2-evidence/pacientes-390.png",
+        "A\tdocs/vitrine/premium2-evidence/pacientes-430.png",
+        "A\tdocs/vitrine/premium2-evidence/pacientes-768.png",
+        "A\tdocs/vitrine/premium2-evidence/registro-1440.png",
+        "A\tdocs/vitrine/premium2-evidence/registro-320.png",
+        "A\tdocs/vitrine/premium2-evidence/registro-375.png",
+        "A\tdocs/vitrine/premium2-evidence/registro-390.png",
+        "A\tdocs/vitrine/premium2-evidence/registro-430.png",
+        "A\tdocs/vitrine/premium2-evidence/registro-768.png",
+        "A\tdocs/vitrine/premium2-evidence/tutorial-1440.png",
+        "A\tdocs/vitrine/premium2-evidence/tutorial-320.png",
+        "A\tdocs/vitrine/premium2-evidence/tutorial-375.png",
+        "A\tdocs/vitrine/premium2-evidence/tutorial-390.png",
+        "A\tdocs/vitrine/premium2-evidence/tutorial-430.png",
+        "A\tdocs/vitrine/premium2-evidence/tutorial-768.png",
+        "A\tdocs/vitrine/premium2-evidence/welcome-1440.png",
+        "A\tdocs/vitrine/premium2-evidence/welcome-320.png",
+        "A\tdocs/vitrine/premium2-evidence/welcome-375.png",
+        "A\tdocs/vitrine/premium2-evidence/welcome-390.png",
+        "A\tdocs/vitrine/premium2-evidence/welcome-430.png",
+        "A\tdocs/vitrine/premium2-evidence/welcome-768.png",
+        "M\tpackage.json",
+        "M\tsrc/app/(dashboard)/atendimentos/page.tsx",
+        "M\tsrc/app/(dashboard)/dashboard/page.tsx",
+        "M\tsrc/app/(dashboard)/pacientes/[id]/page.tsx",
+        "M\tsrc/app/(dashboard)/pacientes/page.tsx",
+        "M\tsrc/app/layout.tsx",
+        "M\tsrc/components/atendimentos/AtendimentoDetailsModal.tsx",
+        "M\tsrc/components/atendimentos/AtendimentoFilters.tsx",
+        "M\tsrc/components/atendimentos/AtendimentoTable.tsx",
+        "A\tsrc/components/chat/AnimatedChatIcon.tsx",
+        "M\tsrc/components/chat/ChatEmptyState.tsx",
+        "M\tsrc/components/chat/ChatHeader.tsx",
+        "M\tsrc/components/chat/ChatLayout.tsx",
+        "A\tsrc/components/chat/animated-chat-icon.module.css",
+        "M\tsrc/components/configuracoes/NotificationsSettings.tsx",
+        "M\tsrc/components/configuracoes/PreferencesSettings.tsx",
+        "M\tsrc/components/configuracoes/ProfileSettings.tsx",
+        "M\tsrc/components/configuracoes/SecuritySettings.tsx",
+        "M\tsrc/components/configuracoes/SettingSwitch.tsx",
+        "M\tsrc/components/configuracoes/SettingsLayout.tsx",
+        "M\tsrc/components/cursos/CourseCard.tsx",
+        "M\tsrc/components/cursos/CourseDetailsModal.tsx",
+        "M\tsrc/components/dashboard/AttendanceChart.tsx",
+        "M\tsrc/components/dashboard/DashboardKpi.tsx",
+        "M\tsrc/components/dashboard/RecentAttendances.tsx",
+        "M\tsrc/components/dashboard/RiskDistribution.tsx",
+        "A\tsrc/components/demo/AssessmentDetails.tsx",
+        "A\tsrc/components/demo/DemoAttendancesView.tsx",
+        "A\tsrc/components/demo/DemoDashboardView.tsx",
+        "A\tsrc/components/demo/DemoDialogs.tsx",
+        "A\tsrc/components/demo/DemoOnboarding.tsx",
+        "A\tsrc/components/demo/DemoPatientsView.tsx",
+        "A\tsrc/components/demo/DemoProvider.tsx",
+        "M\tsrc/components/ferramentas/GestationalCalculatorModal.tsx",
+        "M\tsrc/components/ferramentas/ToolCard.tsx",
+        "M\tsrc/components/layout/DashboardShell.tsx",
+        "M\tsrc/components/layout/Sidebar.tsx",
+        "M\tsrc/components/layout/Topbar.tsx",
+        "A\tsrc/components/layout/sidebar.module.css",
+        "A\tsrc/components/motion/AnimatedMetric.tsx",
+        "A\tsrc/components/motion/PageMotion.tsx",
+        "A\tsrc/components/motion/demo-motion.module.css",
+        "A\tsrc/components/motion/useReducedMotion.ts",
+        "A\tsrc/components/onboarding/GuidedTour.tsx",
+        "A\tsrc/components/onboarding/guided-tour.module.css",
+        "M\tsrc/components/pacientes/AnimatedLineChart.tsx",
+        "A\tsrc/components/pacientes/DemoPatientView.tsx",
+        "M\tsrc/components/pacientes/PatientCard.tsx",
+        "M\tsrc/components/pacientes/PatientDocuments.tsx",
+        "M\tsrc/components/pacientes/PatientEvolution.tsx",
+        "M\tsrc/components/pacientes/PatientExams.tsx",
+        "M\tsrc/components/pacientes/PatientHeader.tsx",
+        "M\tsrc/components/pacientes/PatientMedications.tsx",
+        "M\tsrc/components/pacientes/PatientPreviousNotes.tsx",
+        "M\tsrc/components/pacientes/PatientSummary.tsx",
+        "M\tsrc/components/pacientes/PatientVaccines.tsx",
+        "M\tsrc/components/protocolos/AddProtocolModal.tsx",
+        "M\tsrc/components/protocolos/ProtocolCard.tsx",
+        "M\tsrc/components/protocolos/ProtocolList.tsx",
+        "M\tsrc/components/protocolos/ProtocolPreviewModal.tsx",
+        "A\tsrc/components/registro/ClinicalHistory.tsx",
+        "M\tsrc/components/registro/RegistrationWizard.tsx",
+        "M\tsrc/components/registro/Stepper.tsx",
+        "M\tsrc/components/registro/steps/IdentificationStep.tsx",
+        "M\tsrc/components/registro/steps/ObstetricStep.tsx",
+        "M\tsrc/components/registro/steps/PregnancyStep.tsx",
+        "M\tsrc/components/registro/steps/ResultStep.tsx",
+        "M\tsrc/components/registro/steps/VitalSignsStep.tsx",
+        "M\tsrc/components/ui/Modal.tsx",
+        "A\tsrc/lib/demo/assessment-presentation.ts",
+        "A\tsrc/lib/demo/data.ts",
+        "A\tsrc/lib/demo/fixtures.ts",
+        "A\tsrc/lib/demo/meows.ts",
+        "A\tsrc/lib/demo/motion.ts",
+        "A\tsrc/lib/demo/profile.ts",
+        "A\tsrc/lib/demo/tour.ts",
+        "A\tsrc/lib/demo/validation.ts",
+        "A\tsrc/lib/demo/welcome-session.ts",
+        "M\tsrc/lib/meows.ts",
+        "M\tsrc/lib/mock-atendimentos.ts",
+        "M\tsrc/lib/mock-dashboard.ts",
+        "M\tsrc/lib/mock-pacientes.ts",
+        "A\tsrc/lib/onboarding/tour.ts",
+        "M\tsrc/types/atendimento.ts",
+        "M\tsrc/types/dashboard.ts",
+        "A\tsrc/types/meows.ts",
+        "M\tsrc/types/paciente.ts",
+        "M\tsrc/types/registration.ts",
+        "A\tsrc/types/tour.ts",
+        "A\ttests/demo/browser.mjs",
+        "A\ttests/demo/components.test.mjs",
+        "A\ttests/demo/data.test.mjs",
+        "A\ttests/demo/load.mjs",
+        "A\ttests/demo/meows-integration.test.mjs",
+        "A\ttests/demo/meows.test.mjs",
+        "A\ttests/demo/motion.test.mjs",
+        "A\ttests/demo/premium-visual.browser.mjs",
+        "A\ttests/demo/premium.browser.mjs",
+        "A\ttests/demo/profile.test.mjs",
+        "A\ttests/demo/registration-journey.mjs",
+        "A\ttests/demo/registration.test.mjs",
+        "A\ttests/demo/run-browser.mjs",
+        "A\ttests/demo/tour.test.mjs"
+      ]
+    },
+    {
+      "ref": "refs/heads/feature/ux-iam-convites-vitrine-email",
+      "refObject": "f5dd8fe0ae1d8058680a82a6bea70648b82bc767",
+      "commit": "f5dd8fe0ae1d8058680a82a6bea70648b82bc767",
+      "mergeBases": [
+        "f5dd8fe0ae1d8058680a82a6bea70648b82bc767"
+      ],
+      "h47Only": 196,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "1473 files changed, 3266 insertions(+), 56765 deletions(-)",
+      "exclusiveFiles": []
+    },
+    {
+      "ref": "refs/heads/prod",
+      "refObject": "40896212cb01e35fb6b204f6226b8d28ba1f6d1b",
+      "commit": "40896212cb01e35fb6b204f6226b8d28ba1f6d1b",
+      "mergeBases": [
+        "c72b10878ea574303a75583a84651bcef324ab92"
+      ],
+      "h47Only": 322,
+      "refOnly": 2,
+      "relation": "divergent",
+      "exclusiveCommits": [
+        "40896212cb01e35fb6b204f6226b8d28ba1f6d1b",
+        "043a31ec891f413ff90317a02f11b3c4fc729cc9"
+      ],
+      "tipDiff": "2008 files changed, 4317 insertions(+), 241617 deletions(-)",
+      "exclusiveFiles": [
+        "M\tsrc/app/layout.tsx",
+        "M\tsrc/components/ferramentas/GestationalCalculatorModal.tsx",
+        "M\tsrc/components/layout/Sidebar.tsx",
+        "M\tsrc/components/pacientes/PatientExams.tsx",
+        "M\tsrc/components/pacientes/PatientHeader.tsx",
+        "M\tsrc/lib/meows.ts"
+      ]
+    },
+    {
+      "ref": "refs/heads/reference/pap-admin-v3",
+      "refObject": "4754c181af95cf6b87b3e194a44376a23d8b9806",
+      "commit": "4754c181af95cf6b87b3e194a44376a23d8b9806",
+      "mergeBases": [
+        "9b9f4951ebeca4121acecb435659727bf0fa3c97"
+      ],
+      "h47Only": 235,
+      "refOnly": 2,
+      "relation": "divergent",
+      "exclusiveCommits": [
+        "4754c181af95cf6b87b3e194a44376a23d8b9806",
+        "f14b00bf018206b8169868f3d2efdfbf9fb0840a"
+      ],
+      "tipDiff": "1736 files changed, 5799 insertions(+), 169681 deletions(-)",
+      "exclusiveFiles": [
+        "A\tprototypes/pap-admin-v3/README.md",
+        "A\tprototypes/pap-admin-v3/index.html"
+      ]
+    },
+    {
+      "ref": "refs/tags/pre-foundation-v1",
+      "refObject": "a3b2893fd682291cc4afc80dbb86e08549cd8ee3",
+      "commit": "c72b10878ea574303a75583a84651bcef324ab92",
+      "mergeBases": [
+        "c72b10878ea574303a75583a84651bcef324ab92"
+      ],
+      "h47Only": 322,
+      "refOnly": 0,
+      "relation": "ancestor",
+      "exclusiveCommits": [],
+      "tipDiff": "2009 files changed, 4071 insertions(+), 241357 deletions(-)",
+      "exclusiveFiles": []
+    }
+  ]
+}
