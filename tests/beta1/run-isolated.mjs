@@ -98,13 +98,14 @@ try{
       const labels = JSON.parse(docker(['image','inspect','--format','{{json .Config.Labels}}',webImage]));
       if (labels['org.opencontainers.image.revision'] !== sha ||
           labels['org.opencontainers.image.source'] !== 'https://github.com/joaoCarlosGM/pap-saude') throw Error('H47 image identity mismatch');
-      showcaseNetwork = docker(['network','create','--internal','--label',`pap.owner=${owner}`,name+'-h47']);
+      showcaseNetwork = docker(['network','create','--label',`pap.owner=${owner}`,name+'-h47']);
       docker(['network','connect','--alias','auth-db',showcaseNetwork,cid]);
       docker(['network','connect','--alias','showcase-db',showcaseNetwork,showcaseContainer]);
       const auth = new URL(runtimeUrl); auth.hostname = 'auth-db'; auth.port = '5432';
       const synthetic = new URL(syntheticEnv.PAP_H47_DATABASE_URL); synthetic.hostname = 'showcase-db'; synthetic.port = '5432';
       const testOrigin = 'http://127.0.0.1:'+testPort;
       const webEnv = {
+        HOSTNAME:'0.0.0.0', PORT:'3000',
         DATABASE_URL: auth.toString(), PAP_H47_DATABASE_URL: synthetic.toString(),
         PAP_ADMIN_BETA_ONLY: '1', PAP_BETA_COMMERCIAL_ENABLED: '1', PAP_H47_SYNTHETIC_ENABLED: '1',
         PAP_ADMIN_BETA_PROXY_TOKEN: proxyKey, AUTH_TRUSTED_CLIENT_IP_HEADER: 'x-pap-test-client-ip',
