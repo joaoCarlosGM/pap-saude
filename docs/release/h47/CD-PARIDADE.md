@@ -1,0 +1,26 @@
+# H47-C/D — inventário de dados e paridade
+
+## Fronteiras observadas
+
+A página Comercial protege o shell e cada rota da Vitrine com `requireCommercialPageSession`. A fixture WSL monta o mesmo `DashboardShell` e os mesmos componentes, usando uma aplicação Next separada. Em modo privado, injeta `PrivateReviewBridge`, `CardService`, `ChartService` e o provedor de documentos originais. Este bridge chama apenas as rotas de fixture em `tests/pap-id/fixture/app/homologacao`. O código SQL de laboratório sob `scripts/private-review/sql` pertence ao perfil sintético próprio. Ele não faz parte do schema Prisma operacional, que possui 36 migrations. No Comercial, `DemoProvider` mantém registros em memória, e a Agenda usa o diário local para dados de demonstração. Sem o provedor, as fichas de cenário mostram PAP-Gest e anexos ilustrativos.
+
+| Superfície | Comparação observada | Referência e aceites a recuperar |
+|---|---|---|
+| Acesso, dashboard e tutorial | Comercial exige sessão institucional e MFA. Fixture de apresentação não tem esse gate. Ambos reutilizam shell, KPIs e tutorial. | `tests/commercial-beta/{workspace,showcase}.spec.ts`; manter as mesmas identidades sintéticas e MFA no aceite de imagem. |
+| PAP-ID e PAP-Gest | Fixture privada cria identidade, emite e revoga QR, guarda versões e renderiza PNG/PDF. Emissão, histórico e exportação faltam no Comercial. | `CardViewer`, `PatientCardIssuer`, `IdentificationStep`, cenários H23–H43 e testes `tests/pap-id/`. |
+| Registro e Evolução | Cinco etapas compartilhadas, com armazenamento em memória no Comercial. Fixture privada anexa a jornada a uma ficha autorizada e durável. | Preservar datação, incompletude, dados ausentes e cálculo demonstrativo. Comparar reload, reabertura e histórico. |
+| Pacientes e documentos | Ficha e projeções compartilhadas. Provedor privado habilita anexar, versionar, renderizar e arquivar. Comercial só exibe referências ilustrativas. | `LongitudinalContext`, `PrivatePatientDocuments`, `OriginalPdfViewer`. Validar limites e acesso a outro escopo. |
+| Agenda e Atendimentos | Agenda consta na allowlist H46. Há persistência no navegador e, para registros autorizados no laboratório, projeção no diário da ficha. | `AgendaPanel`, testes de estado H32–H43, concorrência, reinício e reset. |
+| Protocolos e Ferramentas | Componentes e dados documentais compartilhados. O leitor de documentos originais depende da autorização local. | [Manifesto PDF](../../protocolos/MANIFESTO-PDFS-ORIGINAIS.md), figuras e fluxos H42. Confirmar licenças antes de disponibilizar remotamente. |
+| Cursos/Chat | Pausados no shell sintético. Rotas privadas antigas fechadas nos dois perfis. | Preservar estado homologado e perfis separados do LMS operacional. |
+| Configurações | Reset de demonstração existe. A configuração de autorização privada da fixture não equivale ao IAM Comercial. | Exercitar reset, preservação da identidade e isolamento entre duas sessões independentes. |
+
+## Critérios para consolidar o serviço
+
+Reusar as portas tipadas e a interface existente. O serviço sintético deverá receber identidade e escopo validados no servidor, executar com credencial e destino isolados e armazenar apenas fixtures versionadas e artefatos sintéticos desse escopo. Registrar/idempotência, versões, expiração, revogação, concorrência e reset devem ser testados no mesmo contrato nos dois ambientes. O perfil legado de laboratório continua ferramenta privada de evidência. As APIs clínicas, migrations aplicadas e arquivos de fixture do operador não devem ser reaproveitados como mecanismo de paridade.
+
+Os três PDFs presentes conferiram com os SHA-256 do manifesto histórico. O [checkpoint de integração](../../integration/pap-id-protocols/CHECKPOINT.md) registra redistribuição bloqueada. **Gate humano de C/D:** registrar autorização e condições de uso para cada original no destino Comercial, ou aprovar formalmente um substituto comum que possa ser distribuído e homologado nos dois ambientes. Nem a presença do arquivo nem o acesso autenticado à Vitrine comprovam os direitos. Os concepts originais das etapas 2–4 referidos no [contrato H38–H43](../beta1-immersive-ux-h38-h43-implementation/CONTRATO-VISUAL-EXECUTADO.md) foram fornecidos em conversa anterior e a execução histórica registra seus binários indisponíveis. As capturas versionadas permitem comparar composição, mas a comparação direta com esses originais requer os insumos.
+
+## Reconciliação do teste histórico
+
+A bateria de componentes encontrou uma divergência pré-existente: o teste de Protocolos congelava todo `deploy/` antes da adição aprovada de Agenda em H46. A asserção agora compara byte a byte a versão histórica com exatamente as duas regras GET/HEAD aprovadas. Todos os demais arquivos e regras continuam congelados e os testes negativos continuam ativos. A bateria `node --import ./tests/protocols/load.mjs --test tests/vitrine-premium/*.test.mjs tests/protocols/*.test.mjs tests/pap-id/*.test.mjs` passou em **116/116**. O standalone do mesmo código de aplicação passou em **9/9** no Chromium Comercial com PostgreSQL descartável e URL inerte no build. Esses resultados são regressão local, sem equivalência de artefatos implantados ou autorização clínica.
