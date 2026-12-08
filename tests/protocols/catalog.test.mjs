@@ -53,7 +53,7 @@ test('commercial guards remain before query parsing and the original course play
  const player=readFileSync('src/app/(showcase)/vitrine/aprender/[id]/page.tsx','utf8');assert.ok(player.includes('await requireCommercialPageSession()'));assert.ok(player.includes('ShowcaseUnavailable'));assert.ok(!player.includes('DemoLearning'));
  const commercialMap = 'deploy/admin-beta/routes.commercial.map.conf';
  const syntheticAdditions = [
-   'deploy/h47/routes.map.conf','deploy/h47/synthetic-schema.sql',
+   'deploy/h47/routes.map.conf','deploy/h47/synthetic-schema.sql','deploy/h47/promote.mjs',
    'src/app/api/showcase-state/route.ts','src/app/api/showcase-state/cartao/[id]/route.ts',
    'src/app/api/showcase-state/documento/[id]/route.ts',
    'src/server/demo/showcase-state.ts','src/server/demo/showcase-card-model.ts','src/server/demo/showcase-cards.ts',
