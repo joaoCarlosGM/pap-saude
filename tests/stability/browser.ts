@@ -78,6 +78,19 @@ async function journey(page:Page,width:number) {
     }
     await page.locator("[data-demo-ready=true]").waitFor({state:"attached"});
   }
+  if(!before){
+    for(const section of ['dashboard','pacientes','atendimentos','agenda','protocolos','ferramentas','configuracoes','ajuda','cursos']){
+      const result=await page.goto(origin+'/vitrine/'+section)
+      expect(result?.status()).toBe(200)
+      expect(new URL(page.url()).pathname).toBe('/vitrine/'+section)
+      await page.locator('[data-demo-ready=true]').waitFor({state:'attached'})
+      await page.evaluate(()=>document.fonts.ready.then(()=>true))
+      await page.screenshot({path:folder+'/'+section+'-'+width+'.png',animations:'disabled'})
+      const controls=await page.locator('button,input,select,a[href]').count()
+      expect(controls).toBeGreaterThan(0)
+      console.log('SURFACE',folder,section,width,controls)
+    }
+  }
   console.log("OK",folder,width);
 }
 
