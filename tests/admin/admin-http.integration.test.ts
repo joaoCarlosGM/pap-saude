@@ -1,3 +1,4 @@
+import { startClinicalCase } from "../helpers/clinical-case-schema";
 import { createAdminMfaSessionFixture } from "../helpers/admin-mfa-session"
 import assert from "node:assert/strict"
 
@@ -122,43 +123,7 @@ async function assertSafeDatabase() {
   )
 }
 
-async function clearFixtures() {
-  await db.auditEvent.deleteMany()
-  await db.productActivityEvent.deleteMany()
-  await db.userOnboardingProgress.deleteMany()
-  await db.userInvitation.deleteMany()
-  await db.session.deleteMany()
 
-  await db.roleAssignment.deleteMany()
-  await db.membership.deleteMany()
-
-  await db.rolePermission.deleteMany()
-  await db.permission.deleteMany()
-  await db.role.deleteMany()
-
-  await db.organization.deleteMany({
-    where: {
-      type:
-        OrganizationType.HEALTH_UNIT,
-    },
-  })
-
-  await db.organization.deleteMany({
-    where: {
-      type:
-        OrganizationType.MUNICIPALITY,
-    },
-  })
-
-  await db.organization.deleteMany({
-    where: {
-      type:
-        OrganizationType.PAP,
-    },
-  })
-
-  await db.user.deleteMany()
-}
 
 async function createUser(
   email: string,
@@ -487,16 +452,17 @@ before(async () => {
     BASE_URL
 
   await assertSafeDatabase()
-  await clearFixtures()
+
 })
 
 beforeEach(async () => {
-  await clearFixtures()
+  await startClinicalCase();
+
   await bootstrapSystemIam()
 })
 
 after(async () => {
-  await clearFixtures()
+
 
   if (
     previousAllowedOrigins ===

@@ -1,3 +1,4 @@
+import { startClinicalCase } from "../helpers/clinical-case-schema";
 import { verifiedSessionToken } from "../helpers/verified-admin-session"
 import assert from "node:assert/strict"
 import { randomUUID } from "node:crypto"
@@ -33,18 +34,7 @@ async function revokeAdminRoleAssignment(input: Parameters<typeof revokeRoleServ
 
 const TEST_DATABASE = "pap_saude_f04_role_adversarial_test"
 
-async function cleanup() {
-  await db.auditEvent.deleteMany()
-  await db.roleAssignment.deleteMany()
-  await db.membership.deleteMany()
-  await db.rolePermission.deleteMany()
-  await db.permission.deleteMany()
-  await db.role.deleteMany()
-  await db.organization.deleteMany({ where: { type: OrganizationType.HEALTH_UNIT } })
-  await db.organization.deleteMany({ where: { type: OrganizationType.MUNICIPALITY } })
-  await db.organization.deleteMany({ where: { type: OrganizationType.PAP } })
-  await db.user.deleteMany()
-}
+
 
 async function user(email: string) {
   return db.user.create({
@@ -103,16 +93,17 @@ before(async () => {
     SELECT current_database() AS database
   `
   assert.equal(rows[0]?.database, TEST_DATABASE)
-  await cleanup()
+
 })
 
 beforeEach(async () => {
-  await cleanup()
+  await startClinicalCase();
+
   await bootstrapSystemIam()
 })
 
 after(async () => {
-  await cleanup()
+
 })
 
 test("H2: municipality administrator cannot assign global PAP_ADMIN or COMMERCIAL", async () => {

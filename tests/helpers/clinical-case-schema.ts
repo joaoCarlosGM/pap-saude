@@ -1,4 +1,4 @@
-// Import before the application's DB singleton. Each serial F03 case gets the
+// Import before the application's DB singleton. Each serial F03/F04 case gets the
 // real migrated schema, including append-only triggers, on a fresh connection.
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -8,7 +8,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
 
 const url = new URL(process.env.DATABASE_URL!);
-assert.match(url.pathname, /^\/pap_saude_f03_(meows|clinical_api_ui)_test$/);
+assert.match(url.pathname, /^\/pap_saude_(?:f03_(?:meows|clinical_api_ui)|f04_(?:audit_idor|admin_core|role_adversarial|role_governance))_test$/);
 assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(url.hostname));
 assert.ok(!url.search || url.search === "?schema=public");
 assert.notEqual(process.env.NODE_ENV, "production");
