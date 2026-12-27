@@ -62,7 +62,7 @@ const stabilityPins = Object.freeze({
  'src/app/api/showcase-state/documento/[id]/route.ts':'c5121d1f78138f118b1b1b0c3d1f662d2fa65eb02af4d0cd0cc0cdaa10f65a44',
  'src/app/api/showcase-state/route.ts':'973f7e79c68aefeb0bcf907d4d8ccfd5a0f79b467a928d12678ec6858143177b',
  'src/features/vitrine-premium/lib/demo/assessment-presentation.ts':'3ca96db0bf85a70b435832016967a4f5d46d6e137087da0fd751b9e4fd91edd9',
- 'src/features/vitrine-premium/lib/demo/data.ts':'3e9fa52583fa95e27eba479ad3bdd5827d0c9828918a556f9b152365ddf8d9d6',
+ 'src/features/vitrine-premium/lib/demo/data.ts':'a7bd7c1cfc6bce3c0d46a63931e95190430424a4ae2b99aa08990f5824e1688b',
  'src/features/vitrine-premium/lib/demo/meows.ts':'75589c115357a5d16dadf09388b371401ad9fa9dcce7cb6dc35f2778238df66a',
  'src/features/vitrine-premium/lib/demo/motion.ts':'2d4a7db13c31bda1482ea240d44d1bc2bc968c23f3a52e8581ce7f8487b226bd',
  'src/features/vitrine-premium/types/meows.ts':'0593fedfe1852513d09868e69b921cc37a7932e9913174915d66d467fbca1c0b',
@@ -211,3 +211,10 @@ test('H46 security patch rejects unauthorized dependency mutations',()=>{
   },/Unauthorized dependency change/);
  }
 });
+
+test('R03 hydration changes only the source of the dashboard civil day',()=>{
+ const code=readFileSync(root+'lib/demo/data.ts','utf8')
+ const previous=code.replace('dashboardFrom(state:DemoState, reference=unitCivilDay()){\n const patients=', 'dashboardFrom(state:DemoState){\n const reference=unitCivilDay(), patients=')
+ assert.notEqual(previous,code)
+ assert.equal(createHash('sha256').update(previous).digest('hex'),'3e9fa52583fa95e27eba479ad3bdd5827d0c9828918a556f9b152365ddf8d9d6')
+})

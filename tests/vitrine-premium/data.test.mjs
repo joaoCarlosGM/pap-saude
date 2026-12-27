@@ -14,3 +14,11 @@ test('filters combine patient, professional, period and classification',()=>{con
 test('civil dates reject impossible, future, empty and excessively old DUM',()=>{for(const d of ['', '2026-02-30','2027-01-01','2020-01-01'])assert.equal(pregnancyFrom(d),null);assert.equal(pregnancyFrom('2026-02-10').dueDate,'2026-11-17')})
 
 test('pending vaccines never appear as administered in the shared timeline',()=>{const p=patientViews(initialDemo())[0];const pending=p.vaccines.filter(v=>v.status==='PENDENTE');assert.ok(pending.length>0);for(const v of pending)assert.ok(!p.timeline.some(t=>t.id==='vaccine-'+v.id));for(const v of p.vaccines.filter(v=>v.status==='APLICADA'))assert.ok(p.timeline.some(t=>t.id==='vaccine-'+v.id&&t.date===v.date))})
+test('dashboard uses the supplied hydration day across the month boundary',()=>{
+ const state=initialDemo('2026-10-28')
+ const months=day=>dashboardFrom(state,day).monthlyAttendances.map(row=>row.month)
+ const october=months('2026-10-31'),november=months('2026-11-01')
+ assert.notDeepEqual(october,november)
+ assert.deepEqual(october.slice(1),november.slice(0,-1))
+ assert.deepEqual(months('2026-10-31'),october)
+})
