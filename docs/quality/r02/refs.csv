@@ -1,0 +1,52 @@
+ref,sha,ancestral,exclusivos_PR8,exclusivos_ref,arquivos,commits_da_ref
+refs/heads/INTELIGENCE,00f45629f4c9e0ddd5239e44a92e13b8b54f14ea,00f45629f4c9e0ddd5239e44a92e13b8b54f14ea,366,0,2174,
+refs/heads/PROD,00f45629f4c9e0ddd5239e44a92e13b8b54f14ea,00f45629f4c9e0ddd5239e44a92e13b8b54f14ea,366,0,2174,
+refs/heads/TEST,00f45629f4c9e0ddd5239e44a92e13b8b54f14ea,00f45629f4c9e0ddd5239e44a92e13b8b54f14ea,366,0,2174,
+refs/heads/codex/f04-10-release-hardening,c1ad6b6f1a4d8508fbcf26becfb9ac524878584e,c1ad6b6f1a4d8508fbcf26becfb9ac524878584e,270,0,1777,
+refs/heads/codex/onboarding-primeiro-acesso-mfa,b33098381e7b174c7f110e574c657ffd3c91a652,b33098381e7b174c7f110e574c657ffd3c91a652,246,0,1723,
+refs/heads/codex/p0-full-implementation,7526cb95454017ede8a77113f91ce3b43e2dc7df,7526cb95454017ede8a77113f91ce3b43e2dc7df,204,0,1288,
+refs/heads/codex/p0-local-acceptance,e3c0cbc18ffa98be64470a7153b1e798a00fbe14,e3c0cbc18ffa98be64470a7153b1e798a00fbe14,222,0,1388,
+refs/heads/codex/p0-remediation-review-20261026,8b81b486e29f603f082ac63e159d5621ecc4ff84,8b81b486e29f603f082ac63e159d5621ecc4ff84,223,0,1392,
+refs/heads/codex/pap-admin-beta1,ffb0d6a0564d39040dcf868cd22f2b34a31d2533,ffb0d6a0564d39040dcf868cd22f2b34a31d2533,257,0,1749,
+refs/heads/codex/pap-admin-local-dev,21a5605eb251cf0aee4d4442b9deee8eb9e6bd84,21a5605eb251cf0aee4d4442b9deee8eb9e6bd84,252,0,1747,
+refs/heads/develop,8ed7c14e063c025a52722b959b08fe7c99cf0818,8ed7c14e063c025a52722b959b08fe7c99cf0818,256,0,1749,
+refs/heads/docs/missao-03-primeiro-acesso-mfa,7897a4da0da16152c650888f2478eba46920d359,8ed7c14e063c025a52722b959b08fe7c99cf0818,256,1,1749,7897a4d
+refs/heads/docs/r01-1-pap-enq-001-complementacao,f70c3a86da0910f4cf0fe59de87308ca6fb97346,f70c3a86da0910f4cf0fe59de87308ca6fb97346,18,0,8,
+refs/heads/docs/r01-pap-enq-001-review,988de6b266b3791d73b25e52d5b6be0b7bc4baf0,988de6b266b3791d73b25e52d5b6be0b7bc4baf0,19,0,9,
+refs/heads/docs/r02-meows-transparencia-review,b622ba720e6afc548485d596fdc2b28759ab08a8,b622ba720e6afc548485d596fdc2b28759ab08a8,0,0,0,
+refs/heads/feature/admin-beta-commercial-b1,0e0a2d816729cd68bebdc6c1a0339b2c8a19b861,0e0a2d816729cd68bebdc6c1a0339b2c8a19b861,143,0,828,
+refs/heads/feature/admin-beta-email-premium,a92c82f8806942898fcdf0a25f3cb94aece245af,ab363ad4b5e926045ffc8d46f5d45aba622a8d60,150,1,860,a92c82f
+refs/heads/feature/admin-beta-isolated-deployment,0e0a2d816729cd68bebdc6c1a0339b2c8a19b861,0e0a2d816729cd68bebdc6c1a0339b2c8a19b861,143,0,828,
+refs/heads/feature/beta1-final-local-acceptance-rc,e1816eda38192720dd7051392a41b6a04f88dd97,e1816eda38192720dd7051392a41b6a04f88dd97,107,0,600,
+refs/heads/feature/beta1-h47-unified-release-governance,8e2ca3ff26297c07580d57432ed10d8a51e7d2d9,8e2ca3ff26297c07580d57432ed10d8a51e7d2d9,20,0,10,
+refs/heads/feature/beta1-hospital-pilot-readiness-h45-rc,1129ad72f48000bf4510e043834589386f730358,1129ad72f48000bf4510e043834589386f730358,65,0,99,
+refs/heads/feature/beta1-immersive-ux-h38-h43-rc,bbb55aa54fadf749a0d721319b096203b309b2b6,bbb55aa54fadf749a0d721319b096203b309b2b6,69,0,103,
+refs/heads/feature/beta1-longitudinal-record-h23-h28-rc,fe87c57d20e24e9392e6d6274f077931228ecb31,fe87c57d20e24e9392e6d6274f077931228ecb31,92,0,489,
+refs/heads/feature/beta1-pap-id-protocols-integrated-rc,a953ca7368dda07715732f0978dd411d90cf164b,a953ca7368dda07715732f0978dd411d90cf164b,121,0,695,
+refs/heads/feature/beta1-post-acceptance-ux-rc,dd3782da4a9c43303f9fec4cc757be24f250b2ad,dd3782da4a9c43303f9fec4cc757be24f250b2ad,98,0,528,
+refs/heads/feature/beta1-post-homologation-fixes,00a4ebabaa38a896561aa91d00c1089412d76c73,00a4ebabaa38a896561aa91d00c1089412d76c73,119,0,665,
+refs/heads/feature/beta1-protocols-priority-nav,ed474092a6e60794ac65077ffc37852685aaa588,ed474092a6e60794ac65077ffc37852685aaa588,128,0,755,
+refs/heads/feature/beta1-ux-final-h29-h37-rc,cfc1a534ca83825eff77f444b4428c83465705bf,cfc1a534ca83825eff77f444b4428c83465705bf,74,0,417,
+refs/heads/feature/beta1-vitrine-release-h46,27795b3e88d51b2858f5f9d91b2fe646489c3bcd,27795b3e88d51b2858f5f9d91b2fe646489c3bcd,54,0,85,
+refs/heads/feature/foundation-01,988ddceea58f3ba9355c7ded87e46ffbc0c87d66,988ddceea58f3ba9355c7ded87e46ffbc0c87d66,354,0,2034,
+refs/heads/feature/foundation-02,65e947f2ca2976f2c41933a25e85071e62374415,65e947f2ca2976f2c41933a25e85071e62374415,327,0,1949,
+refs/heads/feature/foundation-03-allergies-clinical-flags,d6ecc9e15933dcfbc2bbe6e01596de19645d1964,d6ecc9e15933dcfbc2bbe6e01596de19645d1964,312,0,1888,
+refs/heads/feature/foundation-03-clinical-core,0bcd4c8858e32abec439dbbf091f6a3429c0e709,0bcd4c8858e32abec439dbbf091f6a3429c0e709,323,0,1940,
+refs/heads/feature/foundation-03-clinical-revision-authorization,3cc7b6b8e51f6f1cf136f490b2830889153a9ff4,3cc7b6b8e51f6f1cf136f490b2830889153a9ff4,308,0,1868,
+refs/heads/feature/foundation-03-encounter,1b035211fc7425b345ab62bdbf5331168e56e094,1b035211fc7425b345ab62bdbf5331168e56e094,318,0,1918,
+refs/heads/feature/foundation-03-final-clinical-audit,3bc489bc89db22ca333bf1a81c7450b339c9eadd,3bc489bc89db22ca333bf1a81c7450b339c9eadd,304,0,1857,
+refs/heads/feature/foundation-03-meows-engine,2914e3f9d514ccad90f61c6264a2f9deb495044e,2914e3f9d514ccad90f61c6264a2f9deb495044e,310,0,1877,
+refs/heads/feature/foundation-03-obstetric-data,edfa6f2fff30de85a0822028b206fe6a7f72a1b7,edfa6f2fff30de85a0822028b206fe6a7f72a1b7,314,0,1904,
+refs/heads/feature/foundation-03-pregnancy,62b64fd027161e401ae490d6e279b9ffdeeaeaa1,62b64fd027161e401ae490d6e279b9ffdeeaeaa1,320,0,1929,
+refs/heads/feature/foundation-03-vital-signs,2b434b79084b7d6edbd6b1182ac3b34e00cf379d,1744435252558e9a2c4982dfe1078443c255cc28,316,1,1912,2b434b7
+refs/heads/feature/foundation-04-admin-core,217f31c3269cee5625bbd6d7231205adce960e04,217f31c3269cee5625bbd6d7231205adce960e04,285,0,1797,
+refs/heads/feature/p0-premium-operational-local,b56119b9beee984f4446c6aaf4bfb3675f213f11,a34cd7adf62ec1aabda7a3d15ed24415f2a4c4d3,199,3,1185,b56119b f7087c1 95f155e
+refs/heads/feature/p0-premium-unified-rc,ea6b5f969701c8c44c278aec56019a0211b3cc60,ea6b5f969701c8c44c278aec56019a0211b3cc60,160,0,881,
+refs/heads/feature/p0-vitrine-premium2-integration,a34cd7adf62ec1aabda7a3d15ed24415f2a4c4d3,a34cd7adf62ec1aabda7a3d15ed24415f2a4c4d3,199,0,1182,
+refs/heads/feature/pap-id-v1-registro-ux-spec,ae2a5b941a3cb69fd67da1cd0c2648074c55cb27,0e0a2d816729cd68bebdc6c1a0339b2c8a19b861,143,2,821,ae2a5b9 5ddc31c
+refs/heads/feature/prod-vitrine-ui-refresh,64fc7a9317159436c36c801051ed2065d29547af,c72b10878ea574303a75583a84651bcef324ab92,356,19,2192,64fc7a9 66c12c0 41d5553 50dddba 1b1d360 c8bddfe fd2627f 7f40791 87bf310 66dddc5 aef219c c231954 7c10b77 aa42ee6 5d67088 340b0dd ccfab3e 4089621 043a31e
+refs/heads/feature/ux-iam-convites-vitrine-email,f5dd8fe0ae1d8058680a82a6bea70648b82bc767,f5dd8fe0ae1d8058680a82a6bea70648b82bc767,230,0,1516,
+refs/heads/prod,40896212cb01e35fb6b204f6226b8d28ba1f6d1b,c72b10878ea574303a75583a84651bcef324ab92,356,2,2051,4089621 043a31e
+refs/heads/reference/pap-admin-v3,4754c181af95cf6b87b3e194a44376a23d8b9806,9b9f4951ebeca4121acecb435659727bf0fa3c97,269,2,1779,4754c18 f14b00b
+refs/tags/pre-foundation-v1,a3b2893fd682291cc4afc80dbb86e08549cd8ee3,c72b10878ea574303a75583a84651bcef324ab92,356,0,2052,
+refs/tags/pre-foundation-v1^{},c72b10878ea574303a75583a84651bcef324ab92,c72b10878ea574303a75583a84651bcef324ab92,356,0,2052,

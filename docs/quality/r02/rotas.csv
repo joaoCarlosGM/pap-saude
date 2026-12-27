@@ -1,0 +1,105 @@
+arquivo,entrada,dependências diretas
+src/app/(admin)/admin/acessos/page.tsx,UI,@/components/admin/AccessAdminClient
+src/app/(admin)/admin/auditoria/page.tsx,UI,@/components/admin/AuditAdminClient
+src/app/(admin)/admin/comercial/page.tsx,UI,@/components/admin/AdminPlaceholder
+src/app/(admin)/admin/convites-globais/page.tsx,UI,next/navigation @/server/auth/require-page-session @/server/iam/effective-access-profile.service @/components/admin/AccessInvitationsClient
+src/app/(admin)/admin/convites/page.tsx,UI,@/components/admin/BetaInvitationsClient
+src/app/(admin)/admin/integracoes/page.tsx,UI,@/components/admin/OperationsAdminClient
+src/app/(admin)/admin/layout.tsx,UI,@/lib/auth/access-destination react next/headers next/navigation @/components/admin/AdminShell @/lib/admin-beta-policy @/server/security/constants @/server/auth/session.service @/server/auth/session.errors @/server/auth/first-access.service
+src/app/(admin)/admin/manager/cursos/[versionId]/page.tsx,UI,@/server/courses/context @/server/iam/authorization.errors next/headers zod next/navigation @/server/security/constants @/server/courses/authoring.service @/server/courses/page-session @/components/courses/CourseEditor
+src/app/(admin)/admin/manager/cursos/page.tsx,UI,@/server/courses/page-session next/headers @/server/security/constants @/server/courses/authoring.service @/components/courses/AuthorCatalog
+src/app/(admin)/admin/manager/distribuicao/page.tsx,UI,next/headers next/link @/server/security/constants @/server/courses/page-session @/server/courses/publication.service
+src/app/(admin)/admin/manager/materiais/page.tsx,UI,next/image @/server/courses/page-session next/headers next/link @/server/security/constants @/server/courses/authoring.service @/lib/courses/schema
+src/app/(admin)/admin/manager/municipios/page.tsx,UI,next/headers next/navigation @/server/auth/require-page-session @/server/admin/admin-session.service @/server/security/constants @/server/admin-beta/delegated-institutions.service @/server/iam/authorization.errors @/server/courses/context @/components/admin/MunicipalityInclusion
+src/app/(admin)/admin/manager/page.tsx,UI,next/link next/headers next/navigation @/server/auth/require-page-session @/server/admin/admin-session.service @/server/iam/effective-access-profile.service @/server/security/constants @/lib/admin-beta-policy
+src/app/(admin)/admin/metricas/page.tsx,UI,@/components/admin/BetaDashboardClient
+src/app/(admin)/admin/minha-seguranca/page.tsx,UI,@/components/admin/MySecurityClient
+src/app/(admin)/admin/monitoramento/page.tsx,UI,@/components/admin/OperationsAdminClient
+src/app/(admin)/admin/organizacoes/page.tsx,UI,@/components/admin/OrganizationsAdminClient @/server/auth/require-page-session @/server/iam/effective-access-profile.service
+src/app/(admin)/admin/page.tsx,UI,next/navigation @/server/auth/require-page-session @/server/iam/effective-access-profile.service @/components/admin/BetaDashboardClient
+src/app/(admin)/admin/pendencias/page.tsx,UI,next/link next/headers @/server/auth/require-page-session @/server/security/constants @/server/admin-pending/pending.service
+src/app/(admin)/admin/rede/[organizationId]/page.tsx,UI,next/link next/headers @/server/auth/require-page-session @/server/security/constants @/server/admin-pending/network.service
+src/app/(admin)/admin/rede/page.tsx,UI,next/link @/components/admin/NetworkDirectory @/server/auth/require-page-session @/server/admin/admin-organizations.service
+src/app/(admin)/admin/seguranca/page.tsx,UI,@/components/admin/SecurityAdminClient
+src/app/(admin)/admin/solicitacoes/page.tsx,UI,@/components/admin/BetaRequestsClient next/navigation
+src/app/(admin)/admin/usuarios/page.tsx,UI,@/components/admin/UsersAdminClient
+src/app/(auth)/aceitar-convite/page.tsx,UI,@/components/access/GlobalInvitationActivation
+src/app/(auth)/aguardando-autorizacao/page.tsx,UI,next/navigation @/server/auth/require-page-session @/server/access-invitations/access-invitation.service @/components/access/WaitingAuthorization
+src/app/(auth)/ajuda/seguranca/page.tsx,UI,next/link
+src/app/(auth)/comercial/page.tsx,UI,@/server/demo/commercial-page-session @/components/commercial/CommercialWorkspace
+src/app/(auth)/convite/page.tsx,UI,next @/components/auth/InvitationActivation
+src/app/(auth)/login/page.tsx,UI,@/components/auth/LoginSecurity next/link next/headers next/navigation @/server/auth/login-navigation.service @/server/security/constants
+src/app/(auth)/minha-seguranca/page.tsx,UI,@/components/admin/MySecurityClient @/server/auth/require-page-session
+src/app/(auth)/notificacoes/page.tsx,UI,@/components/premium/SectionHero next/link @/server/auth/require-page-session @/components/access/NotificationInbox
+src/app/(auth)/primeiros-passos/page.tsx,UI,@/server/auth/require-page-session next/navigation @/components/security/FirstAccessWizard @/server/iam/effective-access-profile.service @/server/access-invitations/access-invitation.service @/server/auth/first-access.service @/lib/auth/access-destination
+src/app/(auth)/recuperar-senha/page.tsx,UI,@/components/auth/PasswordRecoveryClient
+src/app/(auth)/redefinir-senha/page.tsx,UI,@/components/auth/PasswordRecoveryClient
+src/app/(courses)/aprender/[enrollmentId]/page.tsx,UI,next/headers next/navigation zod @/server/courses/page-session @/server/security/constants @/server/courses/progress.service @/server/courses/context @/server/iam/authorization.errors @/components/courses/LearningPlayer
+src/app/(courses)/configuracoes/page.tsx,UI,next/headers @/server/courses/page-session @/server/security/constants @/server/account/own-profile.service @/components/configuracoes/OwnProfileSettings
+src/app/(courses)/cursos/page.tsx,UI,next/navigation @/server/courses/page-session @/components/courses/CoursesWorkspace
+src/app/(courses)/layout.tsx,UI,next/headers @/server/security/constants @/server/account/workspace-identity.service @/components/layout/DashboardShell @/server/courses/page-session
+src/app/(dashboard)/atendimentos/page.tsx,UI,@/server/clinical/clinical-page-session @/components/clinical/ClinicalEncounterList
+src/app/(dashboard)/casos/page.tsx,UI,@/server/clinical/clinical-page-session @/components/workspace/ClinicalModuleNotice
+src/app/(dashboard)/chat/page.tsx,UI,@/server/clinical/clinical-page-session @/components/workspace/ClinicalModuleNotice
+src/app/(dashboard)/dashboard/page.tsx,UI,next/headers @/server/clinical/clinical-page-session @/components/dashboard/ClinicalDashboardView @/server/clinical-dashboard/clinical-dashboard.service @/server/security/constants
+src/app/(dashboard)/ferramentas/page.tsx,UI,@/server/clinical/clinical-page-session @/components/workspace/ClinicalModuleNotice
+src/app/(dashboard)/layout.tsx,UI,next/headers @/server/security/constants @/server/account/workspace-identity.service @/server/clinical/clinical-page-session @/components/layout/DashboardShell
+src/app/(dashboard)/pacientes/[id]/page.tsx,UI,@/server/clinical/clinical-page-session @/components/clinical/ClinicalPatientDetail
+src/app/(dashboard)/pacientes/page.tsx,UI,@/server/clinical/clinical-page-session @/components/clinical/ClinicalPatientList
+src/app/(dashboard)/protocolos/page.tsx,UI,@/server/clinical/clinical-page-session @/components/workspace/ClinicalModuleNotice
+src/app/(dashboard)/registro/page.tsx,UI,@/server/clinical/clinical-page-session @/components/registro/RegistrationWizard
+src/app/(public)/page.tsx,UI,next/link lucide-react
+src/app/(showcase)/vitrine/[section]/page.tsx,UI,next/navigation @/server/demo/commercial-page-session @/features/vitrine-premium/SectionView @/features/vitrine-premium/lib/routes @/features/vitrine-premium/lib/protocol-catalog
+src/app/(showcase)/vitrine/aprender/[id]/page.tsx,UI,next/navigation @/server/demo/commercial-page-session @/features/vitrine-premium/courses/data @/features/vitrine-premium/components/layout/ShowcaseUnavailable
+src/app/(showcase)/vitrine/layout.tsx,UI,next/navigation next @/server/demo/commercial-page-session @/server/demo/showcase-state @/features/vitrine-premium/components/layout/DashboardShell
+src/app/(showcase)/vitrine/pacientes/[id]/page.tsx,UI,next/navigation @/server/demo/commercial-page-session @/features/vitrine-premium/components/pacientes/DemoPatientView @/server/demo/showcase-state @/features/vitrine-premium/lib/demo/data
+src/app/(showcase)/vitrine/page.tsx,UI,next/navigation @/server/demo/commercial-page-session @/features/vitrine-premium/views/dashboard
+src/app/api/access-invitations/accept/route.ts,POST,next/server @/server/auth/http-auth @/server/admin/admin-http @/server/admin-beta/policy @/server/access-invitations/access-invitation-http @/server/access-invitations/access-invitation.service
+src/app/api/account/access-status/route.ts,GET,next/server @/server/access-invitations/access-invitation.service @/server/access-invitations/access-invitation-http @/server/admin-beta/policy
+src/app/api/account/notifications/route.ts,GET PATCH,@/server/db/client next/server @/server/auth/http-auth @/server/admin/admin-http @/server/admin-beta/policy @/server/access-invitations/access-invitation-http @/server/notifications/notification.service
+src/app/api/account/profile/route.ts,GET PATCH,next/server @/server/account/own-profile.service @/server/auth/http-auth @/server/auth/operational-mfa.service @/server/auth/security-http @/server/http/clinical-api-response
+src/app/api/admin/access-invitations/route.ts,GET POST,next/server @/server/admin/admin-http @/server/auth/http-auth @/server/admin-beta/policy @/server/access-invitations/access-invitation-http @/server/access-invitations/access-invitation.service
+src/app/api/admin/audit/route.ts,GET,"next/server @/server/admin/admin-http @/server/audit/admin-audit-query.service , "
+src/app/api/admin/beta/invitations/route.ts,GET POST,next/server @/server/auth/http-auth @/server/admin/admin-http @/server/admin-beta/invitations.service @/server/admin-beta/http @/server/admin-beta/policy
+src/app/api/admin/beta/metrics/route.ts,GET,"@/server/auth/http-auth next/server @/server/admin-beta/metrics.service @/server/admin-beta/http @/server/admin-beta/policy @/server/admin/operations-scope.service ,
+       ),
+      request.nextUrl.searchParams.get("
+src/app/api/admin/beta/requests/route.ts,GET POST,@/server/auth/http-auth next/server @/server/auth/http-auth @/server/admin/admin-http @/server/admin-beta/requests.service @/server/admin-beta/http @/server/admin-beta/policy
+src/app/api/admin/beta/users/route.ts,GET,next/server @prisma/client @/server/db/client @/server/admin/admin-access.service @/server/iam/permissions @/server/iam/authorization.errors @/server/admin-beta/http @/server/admin-beta/policy
+src/app/api/admin/context/route.ts,GET,next/server @/server/auth/session.errors @/server/auth/http-auth @/server/auth/session.service @/server/iam/effective-access-profile.service
+src/app/api/admin/invitations/route.ts,POST,next/server @/server/auth/http-auth @/server/admin/admin-http @/server/admin-beta/http @/server/admin-beta/policy @/server/invitations/invitation.service
+src/app/api/admin/manager/municipalities/route.ts,GET POST,@/server/admin-beta/policy next/server zod @/server/auth/http-auth @/server/admin/admin-http @/server/courses/read-json @/server/courses/context @/server/admin-beta/delegated-institutions.service
+src/app/api/admin/operations/integrations/route.ts,GET,next/server @/server/admin/admin-http @/server/admin/operations-scope.service @/server/admin/operations-integrations.service
+src/app/api/admin/operations/metrics/route.ts,GET,"next/server @/server/admin/admin-http @/server/admin/operations-scope.service @/server/admin/operations-metrics.service ,  ), request.nextUrl.searchParams.get("
+src/app/api/admin/operations/monitoring/route.ts,GET,next/server @/server/admin/admin-http @/server/admin/operations-scope.service @/server/admin/operations-monitoring.service
+src/app/api/admin/organizations/[organizationId]/route.ts,PATCH,@/server/auth/http-auth next/server @/server/auth/http-auth @/server/admin/admin-organizations.service @/server/admin/admin-http
+src/app/api/admin/organizations/route.ts,GET POST,@/server/auth/http-auth next/server @prisma/client @/server/auth/http-auth @/server/admin/admin-organizations.service @/server/admin/admin-http
+src/app/api/admin/pending/route.ts,GET,next/server @/server/admin/admin-http @/server/auth/http-auth @/server/admin-pending/pending.service @/server/auth/security-http
+src/app/api/admin/role-assignments/[assignmentId]/route.ts,DELETE,@/server/auth/http-auth next/server @/server/auth/http-auth @/server/admin/admin-http @/server/admin/admin-roles.service
+src/app/api/admin/role-assignments/route.ts,POST,@/server/auth/http-auth next/server @/server/auth/http-auth @/server/admin/admin-http @/server/admin/admin-roles.service
+src/app/api/admin/roles/route.ts,GET,next/server @/server/admin/admin-http @/server/admin/admin-roles.service
+src/app/api/admin/security/route.ts,GET POST,next/server @/server/auth/http-auth @/server/admin/admin-http @/server/admin/admin-security.service @/server/admin/admin-security.errors
+src/app/api/admin/users/route.ts,GET,next/server @/server/admin/admin-users.service @/server/admin/admin-http
+src/app/api/auth/login/route.ts,POST,@/server/auth/login-captcha.service next/server @/server/auth/auth.errors @/server/auth/http-auth.errors @/server/auth/http-auth @/server/auth/login.service @/server/security/constants
+src/app/api/auth/login/verification/route.ts,POST,next/server @/server/auth/http-auth @/server/auth/security-http @/server/auth/login-captcha.service
+src/app/api/auth/logout/route.ts,POST,next/server @prisma/client @/server/auth/http-auth.errors @/server/auth/http-auth @/server/auth/session.service @/server/security/constants
+src/app/api/auth/mfa/verify/route.ts,POST,next/server @/server/auth/http-auth.errors @/server/auth/mfa.errors @/server/auth/http-auth @/server/auth/mfa-login.service @/server/security/constants
+src/app/api/auth/password/forced-change/route.ts,POST,next/server @/server/auth/http-auth @/server/auth/password-security.service @/server/auth/security-http
+src/app/api/auth/password/forgot/route.ts,UI,next/server @/server/auth/password-recovery-http
+src/app/api/auth/password/reset/route.ts,POST,next/server @/server/auth/http-auth @/server/auth/password-security.service @/server/auth/account-security.service @/server/auth/security-http
+src/app/api/auth/security/route.ts,GET POST,next/server @/server/auth/account-security.service @/server/auth/security-http
+src/app/api/auth/session/route.ts,GET,next/server @/server/auth/session.errors @/server/auth/http-auth @/server/auth/session.service @/server/security/constants
+src/app/api/clinical/[[...path]]/route.ts,GET POST PATCH,next/server @/server/http/clinical-api @/server/http/clinical-api-response
+src/app/api/clinical/registrations/route.ts,POST GET DELETE,next/server @/server/auth/http-auth @/server/auth/http-auth.errors @/server/iam/authorization.errors @/server/clinical-registration/registration.service @/server/clinical-registration/registration.validation
+src/app/api/courses/[...segments]/route.ts,UI,next/server zod @/server/auth/http-auth @/server/http/http-auth.guard @/server/http/http-auth.errors @/server/auth/http-auth.errors @/server/auth/operational-mfa.service @/server/iam/authorization.errors @/server/auth/session.errors @/server/courses/read-json @/server/admin-beta/policy @/server/courses/context @/server/courses/authoring.service @/server/courses/publication.service @/server/courses/assignment.service @/server/courses/progress.service
+src/app/api/email/resend/webhook/route.ts,POST,@/server/email/resend-webhook.service
+src/app/api/health/route.ts,GET,
+src/app/api/invitations/accept/route.ts,GET POST,@/server/admin-beta/policy @/server/auth/http-auth @/server/admin/admin-http next/server @/server/auth/http-auth @/server/auth/http-auth.errors @/server/invitations/invitation.errors @/server/invitations/invitation.service
+src/app/api/onboarding/[tourKey]/route.ts,GET PATCH,next/server @prisma/client @/server/auth/http-auth @/server/auth/http-auth.errors @/server/auth/session.errors @/server/auth/session.service @/server/onboarding/onboarding.service
+src/app/api/organization-requests/route.ts,POST,next/server @/server/auth/http-auth @/server/admin/admin-http @/server/admin-beta/requests.service @/server/admin-beta/policy @/server/admin-beta/http
+src/app/api/showcase-state/cartao/[id]/route.ts,GET,next/headers next/server @/server/demo/commercial-access.service @/server/demo/showcase-state @/server/security/constants @/lib/pap-gest-renderer
+src/app/api/showcase-state/documento/[id]/route.ts,GET,next/headers next/server @/server/demo/commercial-access.service @/server/demo/showcase-state @/server/security/constants
+src/app/api/showcase-state/route.ts,GET POST,next/headers next/server @/server/demo/commercial-access.service @/server/demo/showcase-state @/server/auth/http-auth @/server/security/constants
+src/app/api/vitrine/[section]/route.ts,GET POST,next/server @/server/auth/http-auth @/server/auth/security-http @/server/demo/commercial-access.service @/server/demo/fixtures @/lib/demo/types @/server/auth/http-auth.errors @/server/auth/account-security.service
+src/app/layout.tsx,UI,next next/font/local @/lib/utils
+src/app/solicitar-adesao/page.tsx,UI,react
