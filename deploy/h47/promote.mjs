@@ -1,3 +1,4 @@
+import {checkCompose, checkRunning} from '../../scripts/stability/identity.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -70,6 +71,9 @@ async function runStaging(path) {
       '-f',join(root,'compose.yml'),...args],{...options,env:{
       ...process.env, BETA_WEB_IMAGE:release.images.web, BETA_MIGRATOR_IMAGE:release.images.migrator, BETA_TOOLS_IMAGE:release.images.tools,
     }});
+    for (const release of [previous,candidate]) {
+      checkCompose(JSON.parse(compose(release,['config','--format','json'])),release);
+    }
     const pull = release => {
       for (const image of Object.values(release.images)) {
         docker(['pull',image]);
@@ -93,7 +97,14 @@ async function runStaging(path) {
       compose(release,['run','--rm','--no-deps','migrate']);
       compose(release,['run','--rm','--no-deps','tools','node','/beta/entrypoint.mjs','verify']);
     };
-    const switchWeb = release => compose(release,['up','-d','--no-build','--no-deps','--force-recreate','web']);
+    const switchWeb = release => {
+      compose(release,['up','-d','--no-build','--pull','never','--no-deps','--force-recreate','web']);
+      const id = compose(release,['ps','-q','web']).toString().trim();
+      assert.match(id,/^[a-f0-9]{12,64}$/);
+      const [container] = JSON.parse(docker(['inspect',id]));
+      const [image] = JSON.parse(docker(['image','inspect',release.images.web]));
+      checkRunning(container,image,release);
+    };
     const smoke = async () => {
       for (let attempt=0;attempt<20;attempt++) {
         try {

@@ -1,6 +1,7 @@
+import { requireWorkspaceSession } from '@/server/demo/clinical-workspace'
 import { cookies } from 'next/headers'
 import type { NextRequest } from 'next/server'
-import { requireCommercialSession } from '@/server/demo/commercial-access.service'
+
 import { loadShowcaseCard, showcasePersistenceEnabled } from '@/server/demo/showcase-state'
 import { SESSION_COOKIE_NAME } from '@/server/security/constants'
 import { cardImage, cardPdf, detailedCard, monochromeCard } from '@/lib/pap-gest-renderer'
@@ -11,7 +12,7 @@ const headers = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer',
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   if (!showcasePersistenceEnabled()) return new Response(null, { status: 404, headers })
   try {
-    const { userId } = await requireCommercialSession((await cookies()).get(SESSION_COOKIE_NAME)?.value)
+    const { userId } = await requireWorkspaceSession((await cookies()).get(SESSION_COOKIE_NAME)?.value)
     const { id } = await params
     const result = await loadShowcaseCard(userId, id)
     if (!result) return new Response(null, { status: 404, headers })

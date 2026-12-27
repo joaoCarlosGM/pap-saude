@@ -8,8 +8,9 @@ export const dynamic = "force-dynamic";
 export default async function Layout({ children }: {
     children: React.ReactNode;
 }) {
-    const actor = await requireCommercialPageSession();
+    const actor = await requireCommercialPageSession({workspace:true});
     if (actor.mfaRequired) redirect("/primeiros-passos");
-    const snapshot = showcasePersistenceEnabled() ? await showcaseState(actor.userId) : undefined;
+    if (!showcasePersistenceEnabled()) redirect("/comercial");
+    const snapshot = await showcaseState(actor.userId);
     return <PremiumShell snapshot={snapshot}>{children}</PremiumShell>;
 }

@@ -1,5 +1,5 @@
 import {normalizeEdema, recordErrors, registrationDetails} from '../registration-record'
-import { calculateDemoMeows } from "./meows"
+import { validateMeasures } from "./meows"
 import { assessmentPresentation } from "./assessment-presentation"
 import { DEFAULT_DEMO_PROFILE, type DemoProfile } from "./profile"
 import type { Patient } from '../../types/paciente'
@@ -37,7 +37,7 @@ export function initialDemo(reference = unitCivilDay()): DemoState {
    oxygenMode:index===2&&visit===2?'unknown':'air',nivelConsciencia:'alerta',debitoUrinario:'',proteinuria:'',
    alturaUterina:'',bcf:'',movimentacaoFetal:'',edema:'',sangramentoVaginal:'',pesoAtual:'',queixasPrincipais:'Acompanhamento pré-natal',observacoesProfissional:'',
   }
-  const assessment = calculateDemoMeows(registration)
+  const assessment = validateMeasures(registration)
   return {
    id:`demo-${patient.id}-${visit+1}`,consultaNumero:visit+(index===2?2:1),dataHora:date+'T12:00:00Z',
    paciente:{id:patient.id,nome:patient.nome,idadeGestacional:pregnancyAt(patient.pregnancy,date).gestationalAge},
@@ -77,7 +77,7 @@ export function registrationErrors(d:RegistrationData,step:number,reference = un
  const bounds:Record<string,[number,number]> = step===3?{paSistolica:[1,350],paDiastolica:[1,250],frequenciaCardiaca:[1,300],frequenciaRespiratoria:[1,100],temperatura:[25,45],saturacaoO2:[0,100]}:step===4?{alturaUterina:[0,60],bcf:[1,300],pesoAtual:[1,500]}:{}
  for(const [key,[min,max]]of Object.entries(bounds)){const raw=d[key as keyof RegistrationData];if(raw!==''&&raw!==undefined&&(typeof raw!=='string'||!/^\d+(?:[.,]\d+)?$/.test(raw)||Number(raw.replace(',','.'))<min||Number(raw.replace(',','.'))>max))errors.push(`Valor inválido em ${key}: apenas limites físicos de entrada (${min}–${max}), sem classificação clínica.`)}
  if(step===3&&d.paSistolica&&d.paDiastolica&&Number(d.paSistolica)<=Number(d.paDiastolica))errors.push('Pressão sistólica deve ser maior que a diastólica.')
- if(step===3){errors.push(...calculateDemoMeows(d).errors.map(e=>`${e.parameter}: ${e.message}`));if(d.oxygenMode==='supplemental'&&d.oxygenFlow?.trim()&&Number(d.oxygenFlow.replace(',','.'))===0)errors.push('Fluxo suplementar deve ser maior que zero.');}
+ if(step===3){errors.push(...validateMeasures(d).errors.map(e=>`${e.parameter}: ${e.message}`));if(d.oxygenMode==='supplemental'&&d.oxygenFlow?.trim()&&Number(d.oxygenFlow.replace(',','.'))===0)errors.push('Fluxo suplementar deve ser maior que zero.');}
  if(step===4){for(const k of ['pregnancies','deliveries','cesareans','pregnancyLosses'] as const){if(d[k]&&!/^\d{1,2}$/.test(d[k]!))errors.push('Antecedentes devem ser contagens inteiras ou desconhecidos.')}
  if(d.pregnancies!==undefined&&d.pregnancies!==''&&d.deliveries&&d.pregnancyLosses&&Number(d.deliveries)+Number(d.pregnancyLosses)>Number(d.pregnancies))errors.push('Partos e perdas não podem exceder as gestações informadas.');if(d.deliveries&&d.cesareans&&Number(d.cesareans)>Number(d.deliveries))errors.push('Cesáreas não podem exceder os partos informados.');
  if(d.allergyStatus==='sim'&&(!d.allergies?.length||d.allergies.some(a=>!a.agent.trim())))errors.push('Informe o agente da alergia relatada.');if(d.comorbidityStatus==='sim'&&(!d.conditions?.length||d.conditions.some(c=>!c.trim())))errors.push('Informe a condição relatada.');if(d.medications?.some(m=>!m.name.trim()))errors.push('Informe o nome de cada medicação adicionada.')}
@@ -89,7 +89,7 @@ function historyState(value: 'sim'|'nao'|'desconhecido'|undefined, positive: num
  return previous?.split('; ').find(part=>part.startsWith(label+': '))?.slice(label.length+2) ??
   (value==='desconhecido'?'desconhecido':'não investigado')
 }
-export function saveDemo(state:DemoState,d:RegistrationData,recorded?:{at:string;agendaIdentity:string;encounterId?:string}):DemoState {
+export function saveDemo(state:DemoState,d:RegistrationData,recorded?:{at:string;agendaIdentity:string;encounterId?:string;assessment?:import('../../types/meows').MeowsResult}):DemoState {
  const timestamp=recorded?.at ?? new Date().toISOString(), reference=unitCivilDay(new Date(timestamp))
  const errors=[1,2,3,4,5].flatMap(step=>registrationErrors(d,step,reference));if(errors.length)throw new Error(errors.join(' '))
  const existing=state.patients.find(p=>normalizeIdentifier(p.cpf)===normalizeIdentifier(d.cpf)),id=existing?.id??`demo-patient-${state.next}`,dating=pregnancySnapshot(d,reference)
@@ -122,7 +122,7 @@ export function saveDemo(state:DemoState,d:RegistrationData,recorded?:{at:string
   timeline:existing?.timeline||[],exams:existing?.exams||[],vaccines:existing?.vaccines||[],
   documents:existing?.documents||[],medications,previousNotes:[],
  }
- const assessment=calculateDemoMeows(d)
+ const assessment=recorded?.assessment ?? validateMeasures(d)
  const registration=normalizeEdema(structuredClone(d))
  if(recorded&&registration.edema)registration.edemaProvenance={author:'enfermagem',recordedAt:recorded.at,source:'Registro da Vitrine'}
  const encounter:Atendimento={id:recorded?.encounterId??`demo-record-${state.next}`,consultaNumero:state.encounters.filter(a=>a.paciente.id===id).length+1,dataHora:timestamp,paciente:{id,nome:patient.nome,idadeGestacional:pregnancyAt(patient.pregnancy,reference).gestationalAge},profissional:professionals[0],score:assessment.score,classificacao:assessment.classification,assessment,assessmentSource:'PAP_MEOWS_DEMO',registration}

@@ -10,7 +10,7 @@ export default async function Page({ params, searchParams }: {
     }>;
     searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-    await requireCommercialPageSession();
+    await requireCommercialPageSession({workspace:true});
     const { section } = await params;
     const search=await searchParams;
     if (!isPremiumSection(section)) notFound();

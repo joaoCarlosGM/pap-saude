@@ -1,4 +1,4 @@
-import {calculateDemoMeows} from '../../src/features/vitrine-premium/lib/demo/meows'
+import {assessRegistration} from '../../src/server/demo/clinical-assessment'
 import {normalizeEdema, sessionSoapAuthor, demoAuthors} from '../../src/features/vitrine-premium/lib/registration-record'
 import {readFile} from 'node:fs/promises'
 import path from 'node:path'
@@ -167,7 +167,7 @@ export async function writeChart(pool: Pool, patientId: string, input: unknown) 
     const clinicalTime = ('time' in data && data.time) || '00:00'
     const occurredAt = !previous && clinicalDate ? clinicalDate + 'T' + clinicalTime + ':00-03:00' : null
     const source = 'source' in data ? data.source : 'registro_vitrine'
-    const storedData = data.kind === 'consulta' ? {...data,assessment:calculateDemoMeows(data.record)} : data
+    const storedData = data.kind === 'consulta' ? {...data,assessment:assessRegistration(data.record)} : data
     const {rows: [row]} = await db.query(`INSERT INTO review_chart_events
       (id,subject,entity_id,kind,version,data,actions,fields,occurred_at,actor,source,reason,digest)
       VALUES($1,$2,$3,$4,$5,$6,$7,$8,COALESCE($9::timestamptz,clock_timestamp()),$10,$11,$12,$13) ON CONFLICT DO NOTHING RETURNING *`,

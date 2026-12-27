@@ -1,3 +1,4 @@
+import { startClinicalCase } from "../helpers/clinical-case-schema";
 import { createClinicalTestOrganization } from "../helpers/clinical-organization";
 import assert from "node:assert/strict";
 
@@ -67,28 +68,6 @@ Promise<void> {
     rows[0]?.database,
     EXPECTED_DATABASE,
   );
-}
-
-async function clearFixtures():
-Promise<void> {
-  await db.clinicalProvenanceEvent.deleteMany();
-  await db.clinicalEvaluation.deleteMany();
-  await db.clinicalFlag.deleteMany();
-  await db.vitalSigns.deleteMany();
-  await db.obstetricData.deleteMany();
-  await db.encounter.deleteMany();
-  await db.patientOrganization.deleteMany();
-  await db.allergy.deleteMany();
-  await db.pregnancy.deleteMany();
-  await db.patient.deleteMany();
-
-  await db.roleAssignment.deleteMany();
-  await db.rolePermission.deleteMany();
-  await db.permission.deleteMany();
-  await db.role.deleteMany();
-  await db.membership.deleteMany();
-  await db.organization.deleteMany();
-  await db.user.deleteMany();
 }
 
 async function createUser(
@@ -193,16 +172,15 @@ async function createFixture(
 
 before(async () => {
   await assertSafeDatabase();
-  await clearFixtures();
 });
 
 beforeEach(async () => {
-  await clearFixtures();
+  await startClinicalCase();
   await bootstrapSystemIam();
 });
 
 after(async () => {
-  await clearFixtures();
+  await db.$disconnect();
 });
 
 test(

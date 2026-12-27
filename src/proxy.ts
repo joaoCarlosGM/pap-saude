@@ -4,6 +4,12 @@ import { NextResponse, type NextRequest } from "next/server";
 import { adminBetaOnly, adminBetaPathAllowed } from "./lib/admin-beta-policy";
 
 export function proxy(request: NextRequest) {
+  // Never expose the old non-persistent simulation endpoint. In the local
+  // synthetic workspace the operational API must also stay unreachable.
+  if (/^\/api\/vitrine(?:\/|$)/.test(request.nextUrl.pathname) ||
+    (process.env.PAP_R03_LAB && /^\/api\/clinical(?:\/|$)/.test(request.nextUrl.pathname))) {
+    return NextResponse.json({error:'NOT_FOUND'}, {status:404,headers:{'Cache-Control':'no-store'}})
+  }
   if (!adminBetaOnly(process.env.PAP_ADMIN_BETA_ONLY)) return NextResponse.next();
   const path = request.nextUrl.pathname;
   const health = path === "/api/health" && ["GET", "HEAD"].includes(request.method);

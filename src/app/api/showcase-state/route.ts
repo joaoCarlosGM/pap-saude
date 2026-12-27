@@ -1,6 +1,7 @@
+import { requireWorkspaceSession } from '@/server/demo/clinical-workspace'
 import { cookies } from 'next/headers'
 import { NextResponse, type NextRequest } from 'next/server'
-import { CommercialAccessError, requireCommercialSession } from '@/server/demo/commercial-access.service'
+import { CommercialAccessError } from '@/server/demo/commercial-access.service'
 import { showcasePersistenceEnabled, ShowcaseStateError, showcaseState, uploadShowcaseDocument } from '@/server/demo/showcase-state'
 import { assertTrustedRequestOrigin } from '@/server/auth/http-auth'
 import { SESSION_COOKIE_NAME } from '@/server/security/constants'
@@ -13,7 +14,7 @@ const limit = 65536
 export async function GET(request: NextRequest) {
   if (!showcasePersistenceEnabled() || request.nextUrl.search) return failure(404, 'NOT_FOUND')
   try {
-    const session = await requireCommercialSession((await cookies()).get(SESSION_COOKIE_NAME)?.value)
+    const session = await requireWorkspaceSession((await cookies()).get(SESSION_COOKIE_NAME)?.value)
     return NextResponse.json(await showcaseState(session.userId), { headers })
   } catch (error) {
     if (error instanceof CommercialAccessError || error instanceof ShowcaseStateError) return failure(error.status, error.message)
@@ -29,7 +30,7 @@ export async function POST(request: NextRequest) {
   if (contentType !== 'application/json' && contentType !== 'application/pdf') return failure(415, 'INVALID_CONTENT_TYPE')
   const pdf = contentType === 'application/pdf'
   try {
-    const session = await requireCommercialSession((await cookies()).get(SESSION_COOKIE_NAME)?.value)
+    const session = await requireWorkspaceSession((await cookies()).get(SESSION_COOKIE_NAME)?.value)
     const body = request.body?.getReader()
     if (!body) return failure(400, 'INVALID_BODY')
     const chunks: Uint8Array[] = []

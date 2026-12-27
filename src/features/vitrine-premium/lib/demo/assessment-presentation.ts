@@ -1,8 +1,9 @@
 import type {ClassificacaoAtendimento} from '../../types/atendimento'
-export const DEMO_ASSESSMENT_NOTICE='Resultado demonstrativo. Protocolo ainda não homologado para uso assistencial nesta plataforma.'
+export const DEMO_ASSESSMENT_NOTICE='Dados sintéticos. Protocolo pendente de validação. Sem classificação ou alerta assistencial.'
 type Group='low'|'attention'|'urgent'|'unassessed'
 const labels:Record<ClassificacaoAtendimento,[string,Group]>={
  BAIXO_RISCO:['Baixo risco (ilustrativo)','low'],ATENCAO:['Atenção (ilustrativa)','attention'],URGENCIA:['Urgência (ilustrativa)','urgent'],NAO_AVALIADO:['Não avaliado','unassessed'],
+ AGUARDANDO_SERVIDOR:['Aguardando registro','unassessed'],POLICY_UNRESOLVED:['Política pendente','unassessed'],
  INCOMPLETO:['Incompleto','unassessed'],INVALIDO:['Inválido','unassessed'],SEM_ALERTA_PELO_SCORE:['Sem alerta pelo score (demo)','low'],ALERTA_REAVALIACAO:['Alerta de reavaliação (demo)','attention'],MODERADO:['Moderado (demo)','attention'],ALERTA_CRITICO:['Parâmetro crítico (demo)','urgent'],ALTO_RISCO_PELO_SCORE:['Alto score (demo)','urgent'],
 }
 // Grouping is presentation only, never a clinically validated equivalence or decision.

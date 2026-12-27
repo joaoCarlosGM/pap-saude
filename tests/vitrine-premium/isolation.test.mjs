@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync,readdirSync} from 'node:fs'
+import {readFileSync,readdirSync,existsSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 const root='src/features/vitrine-premium/'
 function files(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(dir+e.name+'/'):[dir+e.name])}
@@ -53,10 +53,37 @@ test('no root operational route literal in synthetic components; only explicit C
  assert.ok(readFileSync(root+'components/layout/Sidebar.tsx','utf8').includes('href="/comercial"'))
  assert.ok(readFileSync(root+'components/layout/DashboardShell.tsx','utf8').includes("next.pathname.startsWith('/vitrine/')"))
 })
+// Exact R03 changes. New handlers are pinned as well as historical routes.
+const stabilityPins = Object.freeze({
+ 'src/app/api/showcase-state/cartao/[id]/route.ts':'9db6a859563e42d241b725b8e4525299ed06914634a6399041b17cf0333d5821',
+ 'src/app/api/showcase-state/documento/[id]/route.ts':'c5121d1f78138f118b1b1b0c3d1f662d2fa65eb02af4d0cd0cc0cdaa10f65a44',
+ 'src/app/api/showcase-state/route.ts':'973f7e79c68aefeb0bcf907d4d8ccfd5a0f79b467a928d12678ec6858143177b',
+ 'src/features/vitrine-premium/lib/demo/assessment-presentation.ts':'3ca96db0bf85a70b435832016967a4f5d46d6e137087da0fd751b9e4fd91edd9',
+ 'src/features/vitrine-premium/lib/demo/data.ts':'3e9fa52583fa95e27eba479ad3bdd5827d0c9828918a556f9b152365ddf8d9d6',
+ 'src/features/vitrine-premium/lib/demo/meows.ts':'75589c115357a5d16dadf09388b371401ad9fa9dcce7cb6dc35f2778238df66a',
+ 'src/features/vitrine-premium/lib/demo/motion.ts':'2d4a7db13c31bda1482ea240d44d1bc2bc968c23f3a52e8581ce7f8487b226bd',
+ 'src/features/vitrine-premium/types/meows.ts':'0593fedfe1852513d09868e69b921cc37a7932e9913174915d66d467fbca1c0b',
+ 'src/proxy.ts':'daef83edd49c65194b13b65d8006f74279b60d309499b7a9ba8c8b617555c7cc',
+ 'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
+ 'src/server/demo/clinical-workspace.ts':'8231fe17ed2c3b2034944298739add56da7767ad3226403a07a27b17a57a86f5',
+ 'src/server/demo/commercial-page-session.ts':'d303353922c20bfac7a38495aa7e28a6445b67fe36d81974c2ebb49efdf06b72',
+ 'src/server/demo/showcase-state.ts':'e503d2ade183ba0dbdc8abba6e44ce8a665a90f599bdc4cd38222bf4117605d8',
+})
+function verifyStabilityBytes(path,bytes){
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),stabilityPins[path],path)
+}
+test('R03 freezes each workspace change and rejects a byte mutation',()=>{
+ for(const path of Object.keys(stabilityPins)){
+  const bytes=readFileSync(path)
+  verifyStabilityBytes(path,bytes)
+  assert.throws(()=>verifyStabilityBytes(path,Buffer.concat([bytes,Buffer.of(32)])))
+ }
+ assert.equal(existsSync('src/lib/meows.ts'),false,'never restore zero-score stub')
+})
 test('Beta1 preserves authentication, clinical contracts, KPIs and all historical migrations; LMS additions are isolated',()=>{
  const base='c7b1d755';
  const before=path=>execFileSync('git',['show',`${base}:${path}`],{encoding:'utf8'});
- const unchanged=['src/server/auth','src/server/clinical','src/server/clinical-registration','src/server/clinical-dashboard','src/server/vital-signs','src/server/obstetric-data','src/server/clinical-revision','src/server/encounters','src/server/patients','src/server/pregnancies','src/server/meows','src/lib/clinical-api','src/lib/meows.ts','src/app/globals.css','package-lock.json','tsconfig.json','Dockerfile','src/server/iam/authorization.service.ts','src/server/iam/effective-access-profile.service.ts','src/server/iam/bootstrap.service.ts','src/server/iam/role-assignment.service.ts','src/components/premium/ClinicalDashboardView.tsx'];
+ const unchanged=['src/server/auth','src/server/clinical','src/server/clinical-registration','src/server/clinical-dashboard','src/server/vital-signs','src/server/obstetric-data','src/server/clinical-revision','src/server/encounters','src/server/patients','src/server/pregnancies','src/server/meows','src/lib/clinical-api','src/app/globals.css','package-lock.json','tsconfig.json','Dockerfile','src/server/iam/authorization.service.ts','src/server/iam/effective-access-profile.service.ts','src/server/iam/bootstrap.service.ts','src/server/iam/role-assignment.service.ts','src/components/premium/ClinicalDashboardView.tsx'];
  for(const path of unchanged){
   if(path==='src/server/auth'){
    const historicalAuth=execFileSync('git',['ls-tree','-r','--name-only',base,'--',path],{encoding:'utf8'}).trim().split('\n');
@@ -71,8 +98,8 @@ test('Beta1 preserves authentication, clinical contracts, KPIs and all historica
   else assert.equal(execFileSync('git',['diff',base,'--',path],{encoding:'utf8'}),'',path);
  }
  const historical=execFileSync('git',['ls-tree','-r','--name-only',base,'--','prisma/migrations'],{encoding:'utf8'}).trim().split('\n');assert.equal(historical.filter(p=>p.endsWith('/migration.sql')).length,35);
- for(const path of historical)assert.equal(readFileSync(path,'utf8'),before(path),path);
- for(const path of execFileSync('git',['ls-tree','-r','--name-only',base,'--','src/app/api'],{encoding:'utf8'}).trim().split('\n'))assert.equal(readFileSync(path,'utf8'),before(path),path);
+ for(const path of historical)Object.hasOwn(stabilityPins,path)?verifyStabilityBytes(path,readFileSync(path)):assert.equal(readFileSync(path,'utf8'),before(path),path);
+ for(const path of execFileSync('git',['ls-tree','-r','--name-only',base,'--','src/app/api'],{encoding:'utf8'}).trim().split('\n'))Object.hasOwn(stabilityPins,path)?verifyStabilityBytes(path,readFileSync(path)):assert.equal(readFileSync(path,'utf8'),before(path),path);
  const old=before('prisma/schema.prisma'),current=readFileSync('prisma/schema.prisma','utf8');
  const blocks=text=>new Map([...text.matchAll(/^(model|enum) (\w+) \{[\s\S]*?^\}/gm)].map(m=>[m[2],m[0]]));
  const baseline=blocks(old),updated=blocks(current),normalize=text=>text.replace(/^.*\b(?:Course|CourseVersion|CourseAsset|CoursePublication|CourseAudience|CourseAssignment|CourseEnrollment)\??(?:\[\])?.*$/gm,'').replace(/(invitationId String)\?/, '$1').replace(/(invitation AccessInvitation)\?/, '$1').replace(/^.*course(?:Enrollment|Publication)Id String\?.*$/gm,'').replace(/\s+/g,' ').trim();
@@ -84,7 +111,7 @@ test('Beta1 preserves authentication, clinical contracts, KPIs and all historica
  const clean=text=>text.replace(/^.*(?:PERMISSIONS\.COURSE_|COURSE_\w+:|ORGANIZATION_MUNICIPALITY_CREATE|\/\/ Narrow delegated inclusion|\/\/ LMS:).*$/gm,'').replace(/\s+/g,' ').trim();
  for(const path of ['src/server/iam/permissions.ts','src/server/iam/system-role-catalog.ts'])assert.equal(clean(readFileSync(path,'utf8')),clean(before(path)),`existing IAM catalog ${path}`);
  const invitation='src/server/access-invitations/access-invitation.service.ts';assert.equal(readFileSync(invitation,'utf8').replace('!notice.invitation || ',''),before(invitation));
- const allowed=new Set(['src/server/email/templates.ts','src/server/iam/permissions.ts','src/server/iam/system-role-catalog.ts','src/server/notifications/notification.service.ts',invitation,'src/server/account/workspace-identity.service.ts','src/server/admin-beta/delegated-institutions.service.ts',navigationPath,
+ const allowed=new Set([...Object.keys(stabilityPins).filter(p=>p.startsWith('src/server/')),'src/server/email/templates.ts','src/server/iam/permissions.ts','src/server/iam/system-role-catalog.ts','src/server/notifications/notification.service.ts',invitation,'src/server/account/workspace-identity.service.ts','src/server/admin-beta/delegated-institutions.service.ts',navigationPath,
    'src/server/demo/showcase-state.ts','src/server/demo/showcase-card-model.ts','src/server/demo/showcase-cards.ts',
    'src/server/demo/showcase-chart.ts','src/server/demo/showcase-documents.ts',
  ]);
@@ -92,7 +119,7 @@ test('Beta1 preserves authentication, clinical contracts, KPIs and all historica
  for(const path of changed)assert.ok(path.startsWith('src/server/courses/')||allowed.has(path),path);
  const syntheticCore=execFileSync('git',['ls-tree','-r','--name-only',base,'--',root+'lib/demo',root+'types'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
  const registrationChanges=new Set([root+'lib/demo/data.ts',root+'types/registration.ts',root+'types/paciente.ts']);
- for(const path of syntheticCore.filter(path=>!registrationChanges.has(path)))assert.equal(readFileSync(path,'utf8'),before(path),`synthetic core ${path}`);
+ for(const path of syntheticCore.filter(path=>!registrationChanges.has(path)))Object.hasOwn(stabilityPins,path)?verifyStabilityBytes(path,readFileSync(path)):assert.equal(readFileSync(path,'utf8'),before(path),`synthetic core ${path}`);
  // New shared components remain pure. A shared renderer never acquires an API/data provider.
  for(const path of ['src/components/courses/CourseCatalog.tsx','src/components/courses/LessonBlockRenderer.tsx','src/lib/courses/types.ts','src/lib/courses/schema.ts'])assert.doesNotMatch(readFileSync(path,'utf8'),/\bfetch\s*\(|\/api\/|@\/server\/|@prisma|postgresql:\/\//i,path);
 })
@@ -116,7 +143,7 @@ test('destination exception rejects challenge, MFA, session, onboarding, scope a
 })
 test('all showcase server leaves retain explicit commercial guard before mounting Premium and query rejection',()=>{
  for(const path of ['src/app/(showcase)/vitrine/layout.tsx','src/app/(showcase)/vitrine/page.tsx','src/app/(showcase)/vitrine/[section]/page.tsx','src/app/(showcase)/vitrine/pacientes/[id]/page.tsx','src/app/(showcase)/vitrine/aprender/[id]/page.tsx']){
-  const text=readFileSync(path,'utf8');assert.ok(text.includes('await requireCommercialPageSession()'),path);if(!path.endsWith('/layout.tsx'))assert.ok(text.includes('notFound()'),path)
+  const text=readFileSync(path,'utf8');assert.ok(text.includes('await requireCommercialPageSession({workspace:true})'),path);if(!path.endsWith('/layout.tsx'))assert.ok(text.includes('notFound()'),path)
  }
  assert.ok(readFileSync(root+'components/pacientes/DemoPatientView.tsx','utf8').includes('notFound()'))
  assert.ok(readFileSync(root+'lib/demo/welcome-session.ts','utf8').includes('pap.vitrine.premium.welcome.v2'))

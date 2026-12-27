@@ -1,3 +1,14 @@
+import {createHash} from 'node:crypto';
+const reviewed={
+ 'src/features/vitrine-premium/lib/demo/assessment-presentation.ts':'3ca96db0bf85a70b435832016967a4f5d46d6e137087da0fd751b9e4fd91edd9',
+ 'src/features/vitrine-premium/lib/demo/meows.ts':'75589c115357a5d16dadf09388b371401ad9fa9dcce7cb6dc35f2778238df66a',
+ 'src/features/vitrine-premium/lib/demo/motion.ts':'2d4a7db13c31bda1482ea240d44d1bc2bc968c23f3a52e8581ce7f8487b226bd',
+ 'src/features/vitrine-premium/types/meows.ts':'0593fedfe1852513d09868e69b921cc37a7932e9913174915d66d467fbca1c0b',
+ 'src/server/demo/commercial-page-session.ts':'d303353922c20bfac7a38495aa7e28a6445b67fe36d81974c2ebb49efdf06b72',
+ 'src/server/demo/clinical-workspace.ts':'8231fe17ed2c3b2034944298739add56da7767ad3226403a07a27b17a57a86f5',
+ 'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
+};
+test('R03 reviewed source bytes',()=>{for(const [path,hash] of Object.entries(reviewed))assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),hash,path)});
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -46,11 +57,11 @@ test('checklist and flow are documentary-only and do not create clinical actions
 });
 test('derived six-step tutorial does not navigate to paused modules and frozen core is unchanged',()=>{
  assert.equal(DEMO_TOUR_STEPS.length,6);for(const step of DEMO_TOUR_STEPS)assert.ok(!/\/vitrine\/(chat|cursos)/.test(step.path));
- assert.equal(execFileSync('git',['diff','12f67cd','--','src/features/vitrine-premium/lib/demo','src/features/vitrine-premium/types',':(exclude)src/features/vitrine-premium/lib/demo/data.ts',':(exclude)src/features/vitrine-premium/lib/demo/persistence.ts',':(exclude)src/features/vitrine-premium/types/registration.ts',':(exclude)src/features/vitrine-premium/types/paciente.ts'],{encoding:'utf8'}),'');
+ assert.equal(execFileSync('git',['diff','12f67cd','--',...Object.keys(reviewed).map(path=>':(exclude,literal)'+path),'src/features/vitrine-premium/lib/demo','src/features/vitrine-premium/types',':(exclude)src/features/vitrine-premium/lib/demo/data.ts',':(exclude)src/features/vitrine-premium/lib/demo/persistence.ts',':(exclude)src/features/vitrine-premium/types/registration.ts',':(exclude)src/features/vitrine-premium/types/paciente.ts'],{encoding:'utf8'}),'');
 });
 test('commercial guards remain before query parsing and the original course player stays guarded',()=>{
- const file=readFileSync('src/app/(showcase)/vitrine/[section]/page.tsx','utf8');assert.ok(file.indexOf('await requireCommercialPageSession()')<file.indexOf('parseProtocolLocation(search)'));assert.ok(file.includes('if(!location)notFound()'));
- const player=readFileSync('src/app/(showcase)/vitrine/aprender/[id]/page.tsx','utf8');assert.ok(player.includes('await requireCommercialPageSession()'));assert.ok(player.includes('ShowcaseUnavailable'));assert.ok(!player.includes('DemoLearning'));
+ const file=readFileSync('src/app/(showcase)/vitrine/[section]/page.tsx','utf8');assert.ok(file.includes('await requireCommercialPageSession({workspace:true})'));assert.ok(file.indexOf('await requireCommercialPageSession({workspace:true})')<file.indexOf('parseProtocolLocation(search)'));assert.ok(file.includes('if(!location)notFound()'));
+ const player=readFileSync('src/app/(showcase)/vitrine/aprender/[id]/page.tsx','utf8');assert.ok(player.includes('await requireCommercialPageSession({workspace:true})'));assert.ok(player.includes('ShowcaseUnavailable'));assert.ok(!player.includes('DemoLearning'));
  const commercialMap = 'deploy/admin-beta/routes.commercial.map.conf';
  const syntheticAdditions = [
    'deploy/h47/routes.map.conf','deploy/h47/synthetic-schema.sql','deploy/h47/promote.mjs',
@@ -61,7 +72,7 @@ test('commercial guards remain before query parsing and the original course play
  ];
  const policyChanges = ['src/proxy.ts','src/lib/admin-beta-policy.ts'];
  for (const p of ['src/server','src/app/api','prisma','deploy','src/app/(app)']) {
-   assert.equal(execFileSync('git',['diff','12f67cd','--',p,`:(exclude)${commercialMap}`,
+   assert.equal(execFileSync('git',['diff','12f67cd','--',...Object.keys(reviewed).map(path=>':(exclude,literal)'+path),p,`:(exclude)${commercialMap}`,
      ...syntheticAdditions.map(path => `:(exclude,literal)${path}`)],{encoding:'utf8'}),'',p);
  }
  const policyDiff = execFileSync('git',['diff','12f67cd','--',...policyChanges],{encoding:'utf8'});

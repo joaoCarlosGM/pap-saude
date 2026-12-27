@@ -8,7 +8,7 @@ import {registrationDetails} from "../../../lib/registration-record"
 import AssessmentDetails from "@/features/vitrine-premium/components/demo/AssessmentDetails"
 import {assessmentPresentation,DEMO_ASSESSMENT_NOTICE} from "@/features/vitrine-premium/lib/demo/assessment-presentation"
 import { RotateCcw, Save } from "lucide-react"
-import { calculateMeows } from "@/features/vitrine-premium/lib/meows"
+import { validateMeasures } from "@/features/vitrine-premium/lib/meows"
 import type { RegistrationData } from "@/features/vitrine-premium/types/registration"
 
 type ResultStepProps = {
@@ -30,7 +30,7 @@ export default function ResultStep({
   onChange,
   saved,
 }: ResultStepProps) {
-  const result = calculateMeows(data)
+  const result = validateMeasures(data)
   const details = registrationDetails(data)
   const dating = resolveDating(data,unitCivilDay())
   const referralData: [string, string | undefined][] = [
@@ -76,11 +76,11 @@ export default function ResultStep({
 
             <div>
               <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-                SCORE MEOWS
+                MEOWS
               </p>
 
               <p className="mt-1 text-2xl font-bold text-slate-700">
-               {assessmentPresentation(result.classification).label}
+               {saved?'Registro salvo • protocolo pendente':assessmentPresentation(result.classification).label}
               </p>
 
               <p className="mt-1 text-sm text-slate-700">

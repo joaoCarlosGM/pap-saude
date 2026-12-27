@@ -1,0 +1,29 @@
+name: PAP stability review
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pap-stability-review
+  cancel-in-progress: false
+jobs:
+  isolated-review:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://build_no_connect:unused@127.0.0.1:1/beta_build_only
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 24, cache: npm}
+      - run: npm ci
+      - run: npx prisma generate && npx next typegen && npx tsc --noEmit && npm run lint
+      - run: npm run test:beta1:unit
+      - run: npx tsx --test tests/h47/*test.* tests/stability/identity.test.mjs tests/vitrine-premium/*.test.mjs tests/clinical/meows-{engine,policy}.test.ts
+      - run: bash scripts/stability/restore.sh
+      - run: npm run test:beta1:upgrade && npm run test:beta1:lms
+      - run: npm audit --audit-level=high && npm audit --prefix docker/migrator --audit-level=high
+      - run: bash scripts/admin-beta/build-images.sh "$GITHUB_SHA" --h46
+      - run: node scripts/admin-beta/scan-images.mjs "pap-admin-beta-web:$GITHUB_SHA" "pap-admin-beta-migrator:$GITHUB_SHA" "pap-admin-beta-tools:$GITHUB_SHA"
+      - run: npx playwright install --with-deps chromium
+      - run: PAP_H47_TEST=1 PAP_COMMERCIAL_GREP="H47 canonical" PAP_H47_WEB_IMAGE="pap-admin-beta-web:$GITHUB_SHA" node tests/beta1/run-isolated.mjs commercial-browser

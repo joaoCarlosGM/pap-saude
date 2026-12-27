@@ -6,7 +6,7 @@ const load = createRequire(import.meta.url)
 const root='../../src/features/vitrine-premium/lib/'
 const {resolveDating,pregnancySnapshot,pregnancyAt,shiftCivilDay,unitCivilDay}=load(root+'gestational-dating.ts')
 const {initialDemo,patientViews,saveDemo}=load(root+'demo/data.ts')
-const {calculateDemoMeows}=load(root+'demo/meows.ts')
+const {validateMeasures}=load(root+'demo/meows.ts')
 const {scenarioAppointments}=load(root+'scenario-appointments.ts')
 const {sourceFlows}=load(root+'protocol-flow.ts')
 const {figureCrops,flowLanes}=load(root+'protocol-flow-layout.ts')
@@ -47,7 +47,7 @@ test('H39 historic records retain the gestational age reported at encounter time
  assert.equal(patientViews(second,'2026-11-25').find(item=>item.id===patient.id).pregnancy.dpp,'2027-05-04')
 })
 
-test('H38/H41 three isolated scenarios derive score and attendance chronology from recorded readings',()=>{
+test('H38/H41 three isolated scenarios block score and attendance chronology from recorded readings',()=>{
  const reference='2026-11-27'
  const state=initialDemo(reference)
  const patients=patientViews(state,reference)
@@ -55,12 +55,12 @@ test('H38/H41 three isolated scenarios derive score and attendance chronology fr
  for(const patient of patients){
   assert.equal(patient.scenarioReference,reference)
   assert.ok(patient.exams.length&&patient.vaccines.length&&patient.documents.length)
-  assert.ok(patient.encounters.every(visit=>visit.dataHora.slice(0,10)<reference && visit.score===(visit.registration ? calculateDemoMeows(visit.registration).score : null)))
-  assert.ok(patient.meowsTrend.length>=2)
+  assert.ok(patient.encounters.every(visit=>visit.dataHora.slice(0,10)<reference && visit.score===(visit.registration ? validateMeasures(visit.registration).score : null)))
+  assert.deepEqual(patient.meowsTrend,[])
   assert.deepEqual(scenarioAppointments(patient).map(item=>item.kind),['consulta','exame','vacinacao'])
   assert.ok(scenarioAppointments(patient).every(item=>item.slot.date>reference))
  }
- assert.equal(patients[0].latestScore.value,0)
+ assert.equal(patients[0].latestScore.value,null)
  assert.equal(patients[2].latestScore.classification,'INCOMPLETO')
  assert.equal(patients[2].encounters[0].classificacao,'NAO_AVALIADO')
  assert.deepEqual(scenarioAppointments({...patients[0],id:'review-no-public-data'}),[])

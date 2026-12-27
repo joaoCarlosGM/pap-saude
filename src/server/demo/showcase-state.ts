@@ -1,3 +1,5 @@
+import {localClinicalLab} from './clinical-workspace'
+import {assessRegistration} from './clinical-assessment'
 import { createHash, randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { Pool, type PoolClient } from 'pg'
@@ -33,17 +35,20 @@ const request = z.discriminatedUnion('kind', [
   z.strictObject({ ...identity, kind: z.literal('archive'), patientId: z.string().max(80), id: z.uuid() }),
 ])
 const fixtureReference = '2026-12-08'
-let connection: Pool | undefined
+const connections = new Map<boolean,Pool>()
 
 export function showcasePersistenceEnabled(env: Record<string, string | undefined> = process.env) {
+  if (env.PAP_R03_LAB) return localClinicalLab(env as NodeJS.ProcessEnv)
   return env.PAP_ADMIN_BETA_ONLY === '1' && env.PAP_BETA_COMMERCIAL_ENABLED === '1' &&
     env.PAP_H47_SYNTHETIC_ENABLED === '1'
 }
 
-function pool() {
+function pool(clinical: boolean) {
+  if (clinical && !localClinicalLab()) throw new ShowcaseStateError(403, "ACCESS_DENIED")
+  const connection = connections.get(clinical)
   if (connection) return connection
   const file = process.env.PAP_H47_DATABASE_URL_FILE
-  const value = file ? readFileSync(file, 'utf8').trim() : process.env.PAP_H47_DATABASE_URL
+  const value = clinical ? process.env.PAP_R03_CLINICAL_URL : file ? readFileSync(file, 'utf8').trim() : process.env.PAP_H47_DATABASE_URL
   let url: URL
   try { url = new URL(value ?? '') } catch { throw new ShowcaseStateError(503, 'SYNTHETIC_STORE_UNAVAILABLE') }
   if (!['postgresql:', 'postgres:'].includes(url.protocol) || url.username !== 'pap_h47_runtime' ||
@@ -51,13 +56,19 @@ function pool() {
       [...url.searchParams.keys()].some(key => key !== 'sslmode')) {
     throw new ShowcaseStateError(503, 'SYNTHETIC_STORE_UNAVAILABLE')
   }
-  connection = new Pool({ connectionString: value, max: 8, connectionTimeoutMillis: 3000, statement_timeout: 5000 })
-  connection.on('error', () => { /* requests fail closed and the pool replaces idle connections */ })
-  return connection
+  const created = new Pool({ connectionString: value, max: 8, connectionTimeoutMillis: 3000, statement_timeout: 5000 })
+  created.on('error', () => { /* requests fail closed and the pool replaces idle connections */ })
+  connections.set(clinical,created)
+  return created
 }
 
 function fixture(): DemoState {
   const state = initialDemo(fixtureReference)
+  for (const visit of state.encounters) {
+    if (!visit.registration) continue
+    visit.assessment = assessRegistration(visit.registration)
+    visit.classificacao = visit.assessment.classification
+  }
   return { ...state, profile: editDemoProfile(state.profile, { name: 'Ana Paula Ferreira' }) }
 }
 
@@ -116,7 +127,7 @@ async function workspace(userId: string, input?: unknown,
   if (command && !command.success) throw new ShowcaseStateError(400, 'INVALID_SYNTHETIC_COMMAND')
   const change = command?.data
   const scope = checksum('pap-h47-showcase:' + userId)
-  const client = await pool().connect()
+  const client = await pool(userId.startsWith('clinical:')).connect()
   try {
     await client.query('BEGIN')
     const { rows: [contract] } = await client.query(
@@ -155,7 +166,7 @@ async function workspace(userId: string, input?: unknown,
             if (change.data.soapNotes?.length) throw new ShowcaseStateError(400, 'UNEXPECTED_SOAP_NOTES')
             try {
               row.state = saveDemo(row.state, change.data, {
-                at: new Date().toISOString(), agendaIdentity: randomUUID(), encounterId: change.operationId,
+                assessment: assessRegistration(change.data), at: new Date().toISOString(), agendaIdentity: randomUUID(), encounterId: change.operationId,
               })
             } catch { throw new ShowcaseStateError(400, 'INVALID_SYNTHETIC_REGISTRATION') }
           } else if (change.kind === 'create') {

@@ -125,7 +125,7 @@ export default function PatientSummary({patient, onOpenAgenda}: {patient:Patient
   const history = recordedAssessments(patient.encounters)
   const measured = completeAssessments(history).slice(-5)
   const latest = history.at(-1)
-  const score = measured.at(-1)
+  const score = latest?.assessment?.status === "CALCULADO" ? measured.at(-1) : undefined
   const old = measured.at(-2)
   const delta = score && old ? score.assessment!.score! - old.assessment!.score! : undefined
   const {flags,visit} = assessmentFlags(history)
@@ -143,7 +143,7 @@ export default function PatientSummary({patient, onOpenAgenda}: {patient:Patient
           </div>
         </div> : <p data-current-meows className="mt-4 text-lg font-medium">{latest ? assessmentPresentation(latest.classificacao).label : 'Não avaliado'}</p>}
         {latest && latest.assessment?.status !== 'CALCULADO' && <p className="mt-2 text-xs text-slate-600">Último registro {assessmentPresentation(latest.classificacao).label.toLocaleLowerCase('pt-BR')} · {formatRecordTime(latest.dataHora)}</p>}
-        <details className="mt-2 text-xs text-slate-600"><summary className="min-h-11 cursor-pointer content-center">Origem do cálculo</summary><p>PAP-MEOWS v1.0, calculado a partir das medidas da consulta. Uso assistencial não homologado.</p></details>
+        <details className="mt-2 text-xs text-slate-600"><summary className="min-h-11 cursor-pointer content-center">Origem do cálculo</summary><p>Versão registrada: {latest?.assessment?.protocolVersion ?? 'indisponível'}. Uso assistencial não homologado.</p></details>
       </section>
       <section className={panel}>
         <h2 className={title}>Tendência MEOWS</h2>

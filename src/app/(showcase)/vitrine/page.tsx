@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 export default async function Page({ searchParams }: {
     searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-    await requireCommercialPageSession();
+    await requireCommercialPageSession({workspace:true});
     if (Object.keys(await searchParams).length)
         notFound();
     return <Dashboard/>;
