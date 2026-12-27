@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {parse} from 'yaml';
-test('unified branch runs validation while both publishing actions stay exclusive to prod',()=>{
+test('unified branch runs validation while legacy publishing stays unreachable on prod pushes',()=>{
  const ci=parse(readFileSync('.github/workflows/ci.yml','utf8'));
  assert.ok(ci.on.push.branches.includes('feature/p0-premium-unified-rc'));
  assert.equal(ci.permissions.contents,'read');assert.equal(ci.jobs.publish.needs,'validate');assert.equal(ci.jobs.deploy.needs,'publish');
- for(const job of ['publish','deploy'])assert.equal(ci.jobs[job].if,"github.event_name == 'push' && github.ref == 'refs/heads/prod'");
+ for(const job of ['publish','deploy'])assert.equal(ci.jobs[job].if,"github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/prod' && inputs.cto_manifest == github.sha");
  const commands=ci.jobs.validate.steps.map(s=>s.run||'').join('\n');
  for(const gate of ['test:premium:unified','audit:f04:operations','test:auth','test:first-access:browser','test:mission04:b:browser','test:mission04:c:browser','test:mission04:d:browser','test:mission04:e:browser','scan-f04-images.sh'])assert.ok(commands.includes(gate),gate);
 });

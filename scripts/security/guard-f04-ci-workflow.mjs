@@ -22,14 +22,14 @@ for (const token of [
   "node scripts/security/guard-f04-ci-workflow.mjs",
   "docker run --rm -d --name pap_saude_db",
   "Verify Prisma fails closed without DATABASE_URL",
-  "if: github.event_name == 'push' && github.ref == 'refs/heads/prod'",
+  "if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/prod' && inputs.cto_manifest == github.sha",
 ]) {
   assert.ok(workflow.includes(token), `Missing F04 CI invariant: ${token}`);
 }
 assert.equal(
-  workflow.split("if: github.event_name == 'push' && github.ref == 'refs/heads/prod'").length - 1,
+  workflow.split("if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/prod' && inputs.cto_manifest == github.sha").length - 1,
   2,
-  "Both publish and deploy must be gated to prod push",
+  "Both publish and deploy must be inert for pushes and PRs",
 );
 assert.match(workflow, /needs: validate/);
 assert.match(workflow, /needs: publish/);
@@ -96,9 +96,9 @@ assert.match(readFileSync(".dockerignore", "utf8"), /!prisma\/migrations\/\*\*\/
 const { parse } = await import('yaml');
 const ci = parse(workflow);
 assert.equal(ci.permissions.contents, 'read');
-assert.ok(!('pull_request_target' in ci.on));
+assert.deepEqual(Object.keys(ci.on).sort(),['pull_request','push']);
 for (const name of ['publish', 'deploy']) {
-  assert.equal(ci.jobs[name].if, "github.event_name == 'push' && github.ref == 'refs/heads/prod'");
+  assert.equal(ci.jobs[name].if, "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/prod' && inputs.cto_manifest == github.sha");
 }
 assert.equal(ci.jobs.publish.needs, 'validate');
 assert.equal(ci.jobs.deploy.needs, 'publish');

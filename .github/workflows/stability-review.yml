@@ -1,5 +1,7 @@
 name: PAP stability review
 on:
+  pull_request:
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 permissions:
   contents: read
@@ -8,6 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   isolated-review:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'docs/r02-meows-transparencia-review'
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: postgresql://build_no_connect:unused@127.0.0.1:1/beta_build_only
@@ -18,6 +21,7 @@ jobs:
         with: {node-version: 24, cache: npm}
       - run: npm ci
       - run: npx prisma generate && npx next typegen && npx tsc --noEmit && npm run lint
+      - run: node scripts/security/guard-f04-ci-workflow.mjs && node --test tests/security/f04-ci-workflow.test.mjs tests/premium-unified/ci-policy.test.mjs
       - run: npm run test:beta1:unit
       - run: npx tsx --test tests/h47/*test.* tests/stability/identity.test.mjs tests/vitrine-premium/*.test.mjs tests/clinical/meows-{engine,policy}.test.ts
       - run: bash scripts/stability/restore.sh
