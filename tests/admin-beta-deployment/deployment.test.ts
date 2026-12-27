@@ -19,11 +19,17 @@ test('Beta entrypoint rejects old/local databases, unsafe origins, missing flags
  assert.equal(betaConfiguration(env,'web'),'pap_beta_runtime');
  for(const override of [{PAP_ADMIN_BETA_ONLY:'0'},{DATABASE_URL:'postgresql://pap_beta_runtime:synthetic@pap-postgres:5432/pap_admin_beta'},{DATABASE_URL:'postgresql://pap_beta_runtime:synthetic@127.0.0.1:15436/pap_p0_unified_rc'},{PAP_LOCAL_PROFILE:'unified'},{PAP_EMAIL_PROVIDER:'resend'},{PAP_PUBLIC_URL:'http://admin-beta.papsaude.com.br'}])assert.throws(()=>betaConfiguration({...env,...override},'web'));
 });
-test('migration manifest is exact; existing infrastructure and deployment pipeline are unchanged',()=>{
+test('migration manifest is exact; infrastructure permits only Alpine updates and quarantine of legacy deployment',()=>{
  const manifest=JSON.parse(readFileSync('deploy/admin-beta/migration-manifest.json','utf8'));assert.equal(manifest.migrations.length,36);
  for(const item of manifest.migrations){const path=`prisma/migrations/${item.name}/migration.sql`;assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),item.sha256);assert.equal(readFileSync(path,'utf8'),execFileSync('git',['show',`ea6b5f969701:${path}`],{encoding:'utf8'}));}
  assert.equal(readFileSync('deploy/admin-beta/runtime-acl.psql','utf8'),readFileSync('scripts/db/f04-role-separation.sql','utf8'));
- for(const path of ['Dockerfile','.github/workflows/ci.yml','docker-compose.yml'])assert.equal(readFileSync(path,'utf8'),execFileSync('git',['show',`ea6b5f969701:${path}`],{encoding:'utf8'}));
+ for(const path of ['Dockerfile','.github/workflows/ci.yml','docker-compose.yml']){
+   const original=execFileSync('git',['show',`ea6b5f969701:${path}`],{encoding:'utf8'});
+   const expected=path==='Dockerfile'?original.replace(' AS base\n',' AS base\n# CVE-2026-124747. Resolve signed Alpine updates only during image construction.\nRUN apk add --no-cache --upgrade busybox busybox-binsh ssl_client\n'):
+     path==='.github/workflows/ci.yml'?original.replace('Tests run on the F04 branch and merge candidates; only prod pushes can publish/deploy.', 'Legacy publication and deployment quarantined. No workflow_dispatch trigger or CTO input in this validation workflow.')
+     .replaceAll("github.event_name == 'push' && github.ref == 'refs/heads/prod'", "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/prod' && inputs.cto_manifest == github.sha"):original;
+   assert.equal(readFileSync(path,'utf8'),expected);
+ }
  assert.equal(readFileSync('deploy/admin-beta/routes.map.conf','utf8'),nginxRouteMap());
  const nginx=readFileSync('deploy/admin-beta/nginx.conf','utf8');assert.ok(nginx.includes('proxy_set_header X-PAP-Beta-Client-IP $remote_addr'));assert.ok(!nginx.includes('$proxy_add_x_forwarded_for'));const log=nginx.match(/log_format[^;]+;/)![0];assert.doesNotMatch(log,/\$(?:request|request_uri|uri|args|http_cookie|http_referer|http_authorization)\b/);
 });

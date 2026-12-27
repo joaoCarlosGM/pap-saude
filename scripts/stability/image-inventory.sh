@@ -10,9 +10,9 @@ for kind in web migrator tools; do
   [[ "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$img")" == "$sha" ]]
   docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}} {{.Created}}' "$img" | tee "$out/$kind.id"
   docker save -o "$out/image.tar" "$img"
-  docker run --rm --network none -v "$out/image.tar:/scan/image.tar:ro" --entrypoint trivy \
+  docker run --rm -v "$out/image.tar:/scan/image.tar:ro" --entrypoint trivy \
     aquasec/trivy:0.76.0@sha256:2416d1f74045b57274df1a340eee6b510cacd73c66a6ccb8da092b117eb7d222 \
-    image --input /scan/image.tar --format cyclonedx --offline-scan --skip-db-update --skip-java-db-update > "$out/$kind.cdx.json"
+    image --input /scan/image.tar --format cyclonedx --offline-scan --skip-db-update --java-db-repository ghcr.io/aquasecurity/trivy-java-db:1 > "$out/$kind.cdx.json"
   node -e 'const j=require(process.argv[1]);if(j.bomFormat!=="CycloneDX"||!j.components?.length)process.exit(1)' "$out/$kind.cdx.json"
   (cd "$out" && sha256sum "$kind.cdx.json" "$kind.id")
 done
