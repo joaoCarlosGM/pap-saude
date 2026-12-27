@@ -1,3 +1,5 @@
+import {approvedCompletion,syntheticCertificate} from "./certificate";
+import {localClinicalLab} from "../demo/clinical-workspace";
 import {lockCourseEnrollment,lockCoursePublication,lockCourseAudiences} from './transaction-locks';
 import type {Prisma} from '@prisma/client';
 import {progressSchema,attemptSchema,publicBlocks,type LessonBlock} from '@/lib/courses/schema';
@@ -19,7 +21,7 @@ async function enrollment(tx:Prisma.TransactionClient,userId:string,id:string,wr
  if(e.assignment.revokedAt||e.assignment.publication.revokedAt||!await eligibleAudience(tx,e.assignment.publicationId,e.assignment.organizationId))fail('COURSE_ENROLLMENT_UNAVAILABLE',403);
  return e;
 }
-function view(e:Enrollment){const all=lessons(e),done=e.progress.filter(p=>p.completedAt).length;return {id:e.id,asOf:new Date().toISOString(),title:e.version.title,description:e.version.description,category:e.version.category,thumbnail:e.version.thumbnail,versionNo:e.version.versionNo,estimatedMinutes:e.version.estimatedMinutes,revision:e.revision,lastLessonId:e.lastLessonId,startedAt:e.startedAt,completedAt:e.completedAt,deadlineAt:e.assignment.deadlineAt,obligation:e.assignment.obligation,isNew:!e.seenAt,progress:all.length?Math.floor(100*done/all.length):0,status:e.completedAt?'COMPLETED':e.assignment.deadlineAt&&e.assignment.deadlineAt<new Date()?'OVERDUE':e.startedAt?'IN_PROGRESS':'NOT_STARTED',certificationAvailable:false,modules:e.version.modules.map(m=>({id:m.id,title:m.title,lessons:m.lessons.map(l=>({id:l.id,title:l.title,estimatedMinutes:l.estimatedMinutes,contentBlocks:publicBlocks(l.contentBlocks as LessonBlock[]),completed:e.progress.some(p=>p.lessonId===l.id&&p.completedAt)}))})),assessment:e.version.assessment?{id:e.version.assessment.id,passingScore:e.version.assessment.passingScore,maxAttempts:e.version.assessment.maxAttempts,requiredForCompletion:e.version.assessment.requiredForCompletion,questions:e.version.assessment.questions.map(q=>({id:q.id,prompt:q.prompt,options:q.options as string[]}))}:null,attempts:e.attempts.map(a=>({id:a.id,attemptNo:a.attemptNo,score:a.scoreValidated,passed:a.passed,submittedAt:a.submittedAt}))};}
+function view(e:Enrollment){const all=lessons(e),done=e.progress.filter(p=>p.completedAt).length;return {id:e.id,asOf:new Date().toISOString(),title:e.version.title,description:e.version.description,category:e.version.category,thumbnail:e.version.thumbnail,versionNo:e.version.versionNo,estimatedMinutes:e.version.estimatedMinutes,revision:e.revision,lastLessonId:e.lastLessonId,startedAt:e.startedAt,completedAt:e.completedAt,deadlineAt:e.assignment.deadlineAt,obligation:e.assignment.obligation,isNew:!e.seenAt,progress:all.length?Math.floor(100*done/all.length):0,status:e.completedAt?'COMPLETED':e.assignment.deadlineAt&&e.assignment.deadlineAt<new Date()?'OVERDUE':e.startedAt?'IN_PROGRESS':'NOT_STARTED',certificationAvailable:localClinicalLab()&&approvedCompletion(e),modules:e.version.modules.map(m=>({id:m.id,title:m.title,lessons:m.lessons.map(l=>({id:l.id,title:l.title,estimatedMinutes:l.estimatedMinutes,contentBlocks:publicBlocks(l.contentBlocks as LessonBlock[]),completed:e.progress.some(p=>p.lessonId===l.id&&p.completedAt)}))})),assessment:e.version.assessment?{id:e.version.assessment.id,passingScore:e.version.assessment.passingScore,maxAttempts:e.version.assessment.maxAttempts,requiredForCompletion:e.version.assessment.requiredForCompletion,questions:e.version.assessment.questions.map(q=>({id:q.id,prompt:q.prompt,options:q.options as string[]}))}:null,attempts:e.attempts.map(a=>({id:a.id,attemptNo:a.attemptNo,score:a.scoreValidated,passed:a.passed,submittedAt:a.submittedAt}))};}
 export async function getEnrollment(token:string,id:string){return withCourseActor(token,async(tx,userId)=>view(await enrollment(tx,userId,id)));}
 export async function myCourses(token:string){return withCourseActor(token,async(tx,userId)=>{
  const profile=await getEffectiveAccessProfile(userId,tx);if(!profile?.roles.some(r=>r.permissions.includes(PERMISSIONS.COURSE_PROGRESS_OWN_READ)))fail('COURSE_LEARNER_PERMISSION_REQUIRED',403);
@@ -88,3 +90,15 @@ export async function syncDeadlineNotifications(token:string){return withCourseA
  for(const row of rows){let e:Enrollment;try{e=await enrollment(tx,userId,row.id);}catch(error){if(error instanceof AccessDeniedError||(error instanceof CourseError&&[403,404].includes(error.status)))continue;throw error;}const deadline=e.assignment.deadlineAt;if(!deadline)continue;const kind=deadline<now?'COURSE_OVERDUE':deadline.getTime()-now.getTime()<=7*86400000?'COURSE_DEADLINE_APPROACHING':null;if(kind){await courseNotification(tx,userId,kind,e.id,userId);considered++;}}
  return {considered};
  });}
+
+export async function issueLabCertificate(token:string,id:string){
+ if(!localClinicalLab())fail('COURSE_CERTIFICATE_DISABLED',403)
+ return withCourseActor(token,async(tx,userId)=>{
+   const record=await enrollment(tx,userId,id,true)
+   const user=await tx.user.findUniqueOrThrow({where:{id:userId},select:{displayName:true}})
+   const certificate=syntheticCertificate(record,userId,user.displayName)
+   if(!certificate)fail('COURSE_APPROVAL_REQUIRED',409)
+   await audit(tx,userId,'LAB_CERTIFICATE_ACCESSED',id,record.assignment.organizationId,{reference:certificate.reference})
+   return certificate
+ })
+}

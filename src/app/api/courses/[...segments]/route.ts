@@ -13,7 +13,7 @@ import {CourseError,courseWriteLimit,denyAudit} from '@/server/courses/context';
 import {saveDraft,authorCatalog,getDraft,newVersion,publishVersion} from '@/server/courses/authoring.service';
 import {editorOrganizations,releaseCourse,withdrawPublication} from '@/server/courses/publication.service';
 import {availableCourses,unitMembers,assignCourse,unitProgress,municipalCourses,revokeAssignment} from '@/server/courses/assignment.service';
-import {getEnrollment,myCourses,saveProgress,submitAttempt,courseBadge,markCoursesSeen,syncDeadlineNotifications} from '@/server/courses/progress.service';
+import {issueLabCertificate,getEnrollment,myCourses,saveProgress,submitAttempt,courseBadge,markCoursesSeen,syncDeadlineNotifications} from '@/server/courses/progress.service';
 export const runtime='nodejs';export const dynamic='force-dynamic';
 type Context={params:Promise<{segments:string[]}>};
 const json=(value:unknown,status=200)=>NextResponse.json(value,{status,headers:{'Cache-Control':'no-store, max-age=0'}});
@@ -52,6 +52,7 @@ async function handle(request:NextRequest,context:Context){
    }
    if(path==='unit/assign'&&method==='POST')return json(await assignCourse(token,body));
    if(parts[0]==='enrollments'&&parts.length===3&&method==='POST'){
+    if(parts[2]==='certificate'&&z.object({}).strict().safeParse(body).success)return json(await issueLabCertificate(token,uuid(id)));
     if(parts[2]==='progress')return json({enrollment:await saveProgress(token,uuid(id),body)});
     if(parts[2]==='attempts')return json({enrollment:await submitAttempt(token,uuid(id),body)});
    }
