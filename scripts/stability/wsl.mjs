@@ -58,7 +58,7 @@ async function start(){
   assert(!process.env.DATABASE_URL && !process.env.PAP_ADMIN_BETA_ONLY && !process.env.PAP_H47_DATABASE_URL_FILE)
   assertDockerEndpoint(process.env.DOCKER_HOST||JSON.parse(docker('context','inspect'))[0].Endpoints.docker.Host)
   const action=process.argv[2]??'start'
-  assert(['check','start','stop','diagnose','mail'].includes(action))
+  assert(['check','start','seed','stop','diagnose','mail'].includes(action))
   if(action==='mail')return run(process.execPath,['scripts/local/dev.mjs','--profile=r03-close','mail',...process.argv.slice(3)])
   if(action==='stop'||action==='diagnose'){
     const owned=[]
@@ -105,7 +105,7 @@ async function start(){
   const urls=[]
   for(const [kind,port] of stores)urls.push(await store(kind,port))
   if(!existsSync(root+'/admin-iniciado')){
-    app('admin')
+    app(action==='seed'?'seed':'admin')
     writeFileSync(root+'/admin-iniciado','1',{flag:'wx',mode:0o600})
   }
   app('dev',{...process.env,PAP_R03_LAB:'1',PAP_H47_DATABASE_URL:urls[0],PAP_R03_CLINICAL_URL:urls[1]})
