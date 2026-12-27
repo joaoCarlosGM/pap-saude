@@ -56,7 +56,7 @@ export function transactionalTemplate(input: TransactionalTemplateInput) {
       subject: "Você tem um convite — PAP Saúde",
       cta: "Aceitar convite",
       intro: "Você recebeu um convite individual para participar do PAP Saúde, a plataforma de apoio aos profissionais envolvidos no cuidado e acompanhamento da saúde materna.",
-      notice: "Aceitar o convite cria ou confirma sua identidade. O acesso ao sistema depende de uma aprovação posterior e das permissões do perfil; o aceite não ativa uma UBS.",
+      notice: "Aceitar o convite cria ou confirma sua identidade. O acesso ao sistema depende de uma aprovação posterior e das permissões do perfil. O aceite não libera acesso operacional e não ativa uma UBS.",
       security: "Convite individual e de uso único. Não compartilhe este link. Caso não reconheça o convite, ignore esta mensagem e procure quem o enviou.",
     },
     PASSWORD_RESET: {
