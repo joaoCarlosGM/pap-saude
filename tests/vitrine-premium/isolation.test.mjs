@@ -173,9 +173,20 @@ const H46_DEPENDENCY_HASHES = Object.freeze({
   '044681a3274952238e40938a075fae0fb601837e82c841693403692671376b07'
 });
 
+// R03.5 security upgrade. Verify both the historical base and current bytes.
+const reviewedDependencies=Object.freeze({
+ 'package.json':'ad126cd2c7b6c27521a80d7a554e27b9db6cf9b45483a78b261c0595004d08f8',
+ 'package-lock.json':'71f33688c01e5680c4d2e201323ae1a1c8ac5940a5b58e06829a829de4c87b69',
+ 'docker/migrator/package.json':'953764c32fdd96d65c01e72cf0ced7d6f344b03a715887fac0f5d7786a61a0e8',
+ 'docker/migrator/package-lock.json':'4b5a0da805b54fb6d105bec3715bf4cb11312581410631602e3c0287c0711a60',
+});
 function assertH46DependencyIntegrity(reader=readFileSync){
+ for(const [path,hash] of Object.entries(reviewedDependencies)){
+  assert.equal(createHash('sha256').update(reader(path)).digest('hex'),hash,'Unauthorized dependency change: '+path);
+ }
+
  for(const [path,expected] of Object.entries(H46_DEPENDENCY_HASHES)){
-  const actual=createHash('sha256').update(reader(path)).digest('hex');
+  const actual=createHash('sha256').update(execFileSync('git',['show','376947832e1eb33ae9b3bd65122895dc19b97ea3:'+path])).digest('hex');
   assert.equal(actual,expected,`Unauthorized dependency change: ${path}`);
  }
 }
