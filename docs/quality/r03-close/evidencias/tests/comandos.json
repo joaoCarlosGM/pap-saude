@@ -1,0 +1,482 @@
+[
+  {
+    "id": "security",
+    "exit": 0,
+    "headAoTerminar": "ceb8f9bf36b0ae97eb75978b0d694878c8d8ff15",
+    "comando": "node --import tsx --experimental-test-coverage --test-coverage-include=src/server/demo/*.ts --test tests/stability/clinical.test.ts"
+  },
+  {
+    "id": "sqlcounts",
+    "exit": 0,
+    "headAoTerminar": "ceb8f9bf36b0ae97eb75978b0d694878c8d8ff15",
+    "comando": "node ../close/store.cjs"
+  },
+  {
+    "id": "vitrine",
+    "exit": 1,
+    "headAoTerminar": "ceb8f9bf36b0ae97eb75978b0d694878c8d8ff15",
+    "comando": "tsx --test tests/vitrine-premium/components.test.mjs tests/vitrine-premium/data.test.mjs tests/vitrine-premium/immersive-contract.test.mjs tests/vitrine-premium/isolation.test.mjs tests/vitrine-premium/meows-integration.test.mjs tests/vitrine-premium/meows.test.mjs tests/vitrine-premium/motion.test.mjs tests/vitrine-premium/post-acceptance-registration.test.mjs tests/vitrine-premium/profile.test.mjs tests/vitrine-premium/registration.test.mjs tests/vitrine-premium/tour.test.mjs"
+  },
+  {
+    "id": "protocols",
+    "exit": 0,
+    "headAoTerminar": "ceb8f9bf36b0ae97eb75978b0d694878c8d8ff15",
+    "comando": "node --import ./tests/protocols/load.mjs --test tests/protocols/catalog.test.mjs tests/protocols/proxy.test.mjs tests/protocols/sourced-content.test.mjs tests/pap-id/documents.test.mjs tests/pap-id/identity.test.mjs"
+  },
+  {
+    "id": "build",
+    "exit": 0,
+    "headAoTerminar": "ceb8f9bf36b0ae97eb75978b0d694878c8d8ff15",
+    "comando": "next build"
+  },
+  {
+    "id": "image",
+    "exit": 102,
+    "headAoTerminar": "ceb8f9bf36b0ae97eb75978b0d694878c8d8ff15",
+    "comando": "bash scripts/admin-beta/build-images.sh ceb8f9bf36b0ae97eb75978b0d694878c8d8ff15 --h46"
+  },
+  {
+    "id": "journeys",
+    "exit": 1,
+    "headAoTerminar": "ceb8f9bf36b0ae97eb75978b0d694878c8d8ff15",
+    "comando": "tsx tests/stability/browser.ts"
+  },
+  {
+    "id": "types",
+    "exit": 0,
+    "headAoTerminar": "ceb8f9bf36b0ae97eb75978b0d694878c8d8ff15",
+    "comando": "tsc --noEmit"
+  },
+  {
+    "id": "lint",
+    "exit": 0,
+    "headAoTerminar": "ceb8f9bf36b0ae97eb75978b0d694878c8d8ff15",
+    "comando": "npm run lint"
+  },
+  {
+    "id": "journeys2",
+    "exit": 0,
+    "headAoTerminar": "14c7ddbcfc6ea10312db6bc7bfedafe55111f52e",
+    "comando": "tsx tests/stability/browser.ts"
+  },
+  {
+    "id": "vitrine2",
+    "exit": 0,
+    "headAoTerminar": "14c7ddbcfc6ea10312db6bc7bfedafe55111f52e",
+    "comando": "tsx --test tests/vitrine-premium/components.test.mjs tests/vitrine-premium/data.test.mjs tests/vitrine-premium/immersive-contract.test.mjs tests/vitrine-premium/isolation.test.mjs tests/vitrine-premium/meows-integration.test.mjs tests/vitrine-premium/meows.test.mjs tests/vitrine-premium/motion.test.mjs tests/vitrine-premium/post-acceptance-registration.test.mjs tests/vitrine-premium/profile.test.mjs tests/vitrine-premium/registration.test.mjs tests/vitrine-premium/tour.test.mjs"
+  },
+  {
+    "id": "onboarding",
+    "exit": 0,
+    "headAoTerminar": "14c7ddbcfc6ea10312db6bc7bfedafe55111f52e",
+    "comando": "playwright test --config tests/first-access/playwright.config.ts browser.spec.ts"
+  },
+  {
+    "id": "beta2",
+    "exit": 1,
+    "headAoTerminar": "14c7ddbcfc6ea10312db6bc7bfedafe55111f52e",
+    "comando": "playwright test --config tests/beta1/playwright.config.ts"
+  },
+  {
+    "id": "adminb",
+    "exit": 0,
+    "headAoTerminar": "14c7ddbcfc6ea10312db6bc7bfedafe55111f52e",
+    "comando": "tsx --test tests/mission04-b/governance.test.ts"
+  },
+  {
+    "id": "wsl",
+    "exit": 0,
+    "headAoTerminar": "0572f625ad376b9c67f78a676964eedd75a58533",
+    "comando": "node scripts/stability/wsl.mjs check"
+  },
+  {
+    "id": "e2eb",
+    "exit": 0,
+    "headAoTerminar": "0572f625ad376b9c67f78a676964eedd75a58533",
+    "comando": "playwright test --config tests/mission04-b/playwright.config.ts"
+  },
+  {
+    "id": "local",
+    "exit": 0,
+    "headAoTerminar": "0572f625ad376b9c67f78a676964eedd75a58533",
+    "comando": "node --test tests/local/unified-profile.test.mjs tests/local/p0-profile.test.mjs tests/local/policy.test.mjs"
+  },
+  {
+    "id": "guard",
+    "exit": 0,
+    "headAoTerminar": "342a42d8de0c84e1bdb0a86121c91c7c38b00795",
+    "comando": "node scripts/security/guard-f04-ci-workflow.mjs"
+  },
+  {
+    "id": "ciunit",
+    "exit": 0,
+    "headAoTerminar": "342a42d8de0c84e1bdb0a86121c91c7c38b00795",
+    "comando": "node --test tests/security/f04-ci-workflow.test.mjs tests/premium-unified/ci-policy.test.mjs tests/stability/identity.test.mjs"
+  },
+  {
+    "id": "adminc",
+    "exit": 1,
+    "headAoTerminar": "342a42d8de0c84e1bdb0a86121c91c7c38b00795",
+    "comando": "tsx --test tests/mission04-c/invitations.test.ts"
+  },
+  {
+    "id": "e2ec",
+    "exit": 1,
+    "headAoTerminar": "c793be671172fe3cc635d5255392e097f5d51be8",
+    "comando": "playwright test --config tests/mission04-c/playwright.config.ts"
+  },
+  {
+    "id": "readminc",
+    "exit": 1,
+    "headAoTerminar": "c793be671172fe3cc635d5255392e097f5d51be8",
+    "comando": "tsx --test tests/mission04-c/invitations.test.ts"
+  },
+  {
+    "id": "admind",
+    "exit": 1,
+    "headAoTerminar": "c793be671172fe3cc635d5255392e097f5d51be8",
+    "comando": "tsx --test tests/mission04-d/email.test.ts"
+  },
+  {
+    "id": "contract",
+    "exit": 0,
+    "headAoTerminar": "c793be671172fe3cc635d5255392e097f5d51be8",
+    "comando": "node --import tsx --experimental-test-coverage --test-coverage-include=src/server/demo/*.ts --test tests/stability/clinical.test.ts"
+  },
+  {
+    "id": "sqlfinal",
+    "exit": 0,
+    "headAoTerminar": "c793be671172fe3cc635d5255392e097f5d51be8",
+    "comando": "node ../close/store.cjs"
+  },
+  {
+    "id": "admine",
+    "exit": 0,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/mission04-e/access.test.ts"
+  },
+  {
+    "id": "tsc2",
+    "exit": 0,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsc --noEmit"
+  },
+  {
+    "id": "f04-audit-idor",
+    "exit": 1,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/admin/f04-audit-idor.integration.test.ts"
+  },
+  {
+    "id": "f04-operations",
+    "exit": 0,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/admin/f04-operations.integration.test.ts"
+  },
+  {
+    "id": "admin-http",
+    "exit": 1,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/admin/admin-http.integration.test.ts"
+  },
+  {
+    "id": "admin-mfa",
+    "exit": 0,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/admin/admin-mfa.integration.test.ts"
+  },
+  {
+    "id": "role-adversarial",
+    "exit": 1,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/admin/role-adversarial.integration.test.ts"
+  },
+  {
+    "id": "role-governance",
+    "exit": 1,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/admin/role-governance.integration.test.ts"
+  },
+  {
+    "id": "invites",
+    "exit": 1,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/mission04-c/invitations.test.ts"
+  },
+  {
+    "id": "ree2ec",
+    "exit": 1,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "playwright test --config tests/mission04-c/playwright.config.ts"
+  },
+  {
+    "id": "readmind",
+    "exit": 1,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/mission04-d/email.test.ts"
+  },
+  {
+    "id": "retryf04-audit-idor",
+    "exit": 0,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/admin/f04-audit-idor.integration.test.ts"
+  },
+  {
+    "id": "retryadmin-http",
+    "exit": 0,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/admin/admin-http.integration.test.ts"
+  },
+  {
+    "id": "templates",
+    "exit": 0,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/mission04-d/email.test.ts"
+  },
+  {
+    "id": "retryrole-adversarial",
+    "exit": 0,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/admin/role-adversarial.integration.test.ts"
+  },
+  {
+    "id": "retryrole-governance",
+    "exit": 0,
+    "headAoTerminar": "76bc241552d5ac868a06a8c6741757dbef77b121",
+    "comando": "tsx --test tests/admin/role-governance.integration.test.ts"
+  },
+  {
+    "id": "invitesfresh",
+    "exit": 0,
+    "headAoTerminar": "24f83818e9b64a14dfe6d32ef533fe5a5e2befbc",
+    "comando": "tsx --test tests/mission04-c/invitations.test.ts"
+  },
+  {
+    "id": "coverage",
+    "exit": 1,
+    "headAoTerminar": "24f83818e9b64a14dfe6d32ef533fe5a5e2befbc",
+    "comando": "node --import tsx --experimental-test-coverage --test-coverage-include=src/server/demo/*.ts --test tests/stability/clinical.test.ts"
+  },
+  {
+    "id": "sqlafter",
+    "exit": 0,
+    "headAoTerminar": "24f83818e9b64a14dfe6d32ef533fe5a5e2befbc",
+    "comando": "node ../close/store.cjs"
+  },
+  {
+    "id": "coverage2",
+    "exit": 0,
+    "headAoTerminar": "24f83818e9b64a14dfe6d32ef533fe5a5e2befbc",
+    "comando": "node --import tsx --experimental-test-coverage --test-coverage-include=src/server/demo/*.ts --test tests/stability/clinical.test.ts"
+  },
+  {
+    "id": "sqlnew",
+    "exit": 0,
+    "headAoTerminar": "24f83818e9b64a14dfe6d32ef533fe5a5e2befbc",
+    "comando": "node ../close/store.cjs"
+  },
+  {
+    "id": "finaltypes",
+    "exit": 0,
+    "headAoTerminar": "7c151826aa02938f84e55409e05e9c1bc085ede3",
+    "comando": "tsc --noEmit"
+  },
+  {
+    "id": "journeyfresh",
+    "exit": 0,
+    "headAoTerminar": "7c151826aa02938f84e55409e05e9c1bc085ede3",
+    "comando": "playwright test --config tests/mission04-c/playwright.config.ts"
+  },
+  {
+    "id": "agendaTypes",
+    "exit": 0,
+    "headAoTerminar": "7c151826aa02938f84e55409e05e9c1bc085ede3",
+    "comando": "tsc --noEmit"
+  },
+  {
+    "id": "regression",
+    "exit": 1,
+    "headAoTerminar": "7c151826aa02938f84e55409e05e9c1bc085ede3",
+    "comando": "tsx --test tests/vitrine-premium/components.test.mjs tests/vitrine-premium/data.test.mjs tests/vitrine-premium/immersive-contract.test.mjs tests/vitrine-premium/isolation.test.mjs tests/vitrine-premium/meows-integration.test.mjs tests/vitrine-premium/meows.test.mjs tests/vitrine-premium/motion.test.mjs tests/vitrine-premium/post-acceptance-registration.test.mjs tests/vitrine-premium/profile.test.mjs tests/vitrine-premium/registration.test.mjs tests/vitrine-premium/tour.test.mjs"
+  },
+  {
+    "id": "finallint",
+    "exit": 0,
+    "headAoTerminar": "7c151826aa02938f84e55409e05e9c1bc085ede3",
+    "comando": "npm run lint"
+  },
+  {
+    "id": "frozen",
+    "exit": 0,
+    "headAoTerminar": "7c151826aa02938f84e55409e05e9c1bc085ede3",
+    "comando": "node --import ./tests/protocols/load.mjs --test tests/protocols/catalog.test.mjs tests/vitrine-premium/isolation.test.mjs"
+  },
+  {
+    "id": "protocols2",
+    "exit": 0,
+    "headAoTerminar": "7c151826aa02938f84e55409e05e9c1bc085ede3",
+    "comando": "node --import ./tests/protocols/load.mjs --test tests/protocols/catalog.test.mjs tests/protocols/proxy.test.mjs tests/protocols/sourced-content.test.mjs tests/pap-id/documents.test.mjs tests/pap-id/identity.test.mjs"
+  },
+  {
+    "id": "betaunit",
+    "exit": 0,
+    "headAoTerminar": "0bd83de934f89a237305541a549c3768fca66e75",
+    "comando": "npm run test:beta1:unit"
+  },
+  {
+    "id": "protocolsFinal",
+    "exit": 0,
+    "headAoTerminar": "0bd83de934f89a237305541a549c3768fca66e75",
+    "comando": "node --import ./tests/protocols/load.mjs --test tests/protocols/catalog.test.mjs tests/protocols/proxy.test.mjs tests/protocols/sourced-content.test.mjs tests/pap-id/documents.test.mjs tests/pap-id/identity.test.mjs"
+  },
+  {
+    "id": "guardsFinal",
+    "exit": 0,
+    "headAoTerminar": "0bd83de934f89a237305541a549c3768fca66e75",
+    "comando": "node --test tests/stability/identity.test.mjs tests/security/f04-ci-workflow.test.mjs tests/premium-unified/ci-policy.test.mjs tests/h47/promotion.test.mjs tests/h47/release-identity.test.mjs"
+  },
+  {
+    "id": "engine",
+    "exit": 0,
+    "headAoTerminar": "0bd83de934f89a237305541a549c3768fca66e75",
+    "comando": "node --import tsx --experimental-test-coverage --test-coverage-include=src/server/meows/*.ts --test tests/clinical/meows-engine.test.ts tests/clinical/meows-policy.test.ts"
+  },
+  {
+    "id": "static",
+    "exit": 0,
+    "headAoTerminar": "0bd83de934f89a237305541a549c3768fca66e75",
+    "comando": "node scripts/security/guard-f04-ci-workflow.mjs"
+  },
+  {
+    "id": "buildfinal",
+    "exit": 0,
+    "headAoTerminar": "0bd83de934f89a237305541a549c3768fca66e75",
+    "comando": "next build"
+  },
+  {
+    "id": "global",
+    "exit": 1,
+    "headAoTerminar": "0bd83de934f89a237305541a549c3768fca66e75",
+    "comando": "node --import tsx --experimental-test-coverage --test-coverage-include=src/** --test --test-concurrency=2 tests/vitrine-premium/components.test.mjs tests/vitrine-premium/data.test.mjs tests/vitrine-premium/immersive-contract.test.mjs tests/vitrine-premium/isolation.test.mjs tests/vitrine-premium/meows-integration.test.mjs tests/vitrine-premium/meows.test.mjs tests/vitrine-premium/motion.test.mjs tests/vitrine-premium/post-acceptance-registration.test.mjs tests/vitrine-premium/profile.test.mjs tests/vitrine-premium/registration.test.mjs tests/vitrine-premium/tour.test.mjs tests/protocols/catalog.test.mjs tests/protocols/proxy.test.mjs tests/protocols/sourced-content.test.mjs tests/pap-id/documents.test.mjs tests/pap-id/identity.test.mjs tests/clinical/meows-engine.test.ts tests/clinical/meows-policy.test.ts tests/h47/synthetic-boundaries.test.ts tests/local/policy.test.mjs tests/release/p0-meows-operational-state.test.ts tests/admin-beta-deployment/deployment.test.ts tests/admin-beta-deployment/policy.test.ts tests/commercial-beta/availability.test.ts tests/commercial-beta/rsc-metadata.test.ts"
+  },
+  {
+    "id": "finalLint",
+    "exit": 0,
+    "headAoTerminar": "0bd83de934f89a237305541a549c3768fca66e75",
+    "comando": "npm run lint"
+  },
+  {
+    "id": "visual",
+    "exit": 0,
+    "headAoTerminar": "0bd83de934f89a237305541a549c3768fca66e75",
+    "comando": "tsx tests/stability/browser.ts"
+  },
+  {
+    "id": "deployment",
+    "exit": 0,
+    "headAoTerminar": "0bd83de934f89a237305541a549c3768fca66e75",
+    "comando": "tsx --test tests/admin-beta-deployment/deployment.test.ts"
+  },
+  {
+    "id": "measured",
+    "exit": 0,
+    "headAoTerminar": "7ecedce8264e96cf33263712505bba06c2f8fc5a",
+    "comando": "node --import tsx --experimental-test-coverage --test-coverage-include=src/** --test --test-concurrency=2 tests/vitrine-premium/components.test.mjs tests/vitrine-premium/data.test.mjs tests/vitrine-premium/immersive-contract.test.mjs tests/vitrine-premium/isolation.test.mjs tests/vitrine-premium/meows-integration.test.mjs tests/vitrine-premium/meows.test.mjs tests/vitrine-premium/motion.test.mjs tests/vitrine-premium/post-acceptance-registration.test.mjs tests/vitrine-premium/profile.test.mjs tests/vitrine-premium/registration.test.mjs tests/vitrine-premium/tour.test.mjs tests/pap-id/documents.test.mjs tests/pap-id/identity.test.mjs tests/clinical/meows-engine.test.ts tests/clinical/meows-policy.test.ts tests/h47/synthetic-boundaries.test.ts tests/local/policy.test.mjs tests/release/p0-meows-operational-state.test.ts tests/admin-beta-deployment/deployment.test.ts tests/admin-beta-deployment/policy.test.ts tests/commercial-beta/availability.test.ts tests/commercial-beta/rsc-metadata.test.ts"
+  },
+  {
+    "id": "catalog",
+    "exit": 0,
+    "headAoTerminar": "7ecedce8264e96cf33263712505bba06c2f8fc5a",
+    "comando": "node --import ./tests/protocols/load.mjs --test tests/protocols/catalog.test.mjs tests/protocols/proxy.test.mjs tests/protocols/sourced-content.test.mjs"
+  },
+  {
+    "id": "latestTypes",
+    "exit": 0,
+    "headAoTerminar": "7ecedce8264e96cf33263712505bba06c2f8fc5a",
+    "comando": "tsc --noEmit"
+  },
+  {
+    "id": "seed",
+    "exit": 0,
+    "headAoTerminar": "7ecedce8264e96cf33263712505bba06c2f8fc5a",
+    "comando": "tsx scripts/local/seed-unified.ts"
+  },
+  {
+    "id": "seedReplay",
+    "exit": 0,
+    "headAoTerminar": "7ecedce8264e96cf33263712505bba06c2f8fc5a",
+    "comando": "tsx scripts/local/seed-unified.ts"
+  },
+  {
+    "id": "seedtypes",
+    "exit": 0,
+    "headAoTerminar": "7ecedce8264e96cf33263712505bba06c2f8fc5a",
+    "comando": "tsc --noEmit"
+  },
+  {
+    "id": "seedCounts",
+    "exit": 0,
+    "headAoTerminar": "7ecedce8264e96cf33263712505bba06c2f8fc5a",
+    "comando": "node ../close/count.cjs"
+  },
+  {
+    "id": "locallatest",
+    "exit": 0,
+    "headAoTerminar": "7ecedce8264e96cf33263712505bba06c2f8fc5a",
+    "comando": "node --test tests/local/unified-profile.test.mjs tests/local/p0-profile.test.mjs tests/local/policy.test.mjs"
+  },
+  {
+    "id": "preflight",
+    "exit": 1,
+    "headAoTerminar": "7ecedce8264e96cf33263712505bba06c2f8fc5a",
+    "comando": "node scripts/stability/wsl.mjs check"
+  },
+  {
+    "id": "seedrestart",
+    "exit": 0,
+    "headAoTerminar": "7ecedce8264e96cf33263712505bba06c2f8fc5a",
+    "comando": "/workspace/R02/dev/../pg/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl -D /workspace/close/db -l /workspace/close/db.log -m fast restart"
+  },
+  {
+    "id": "seedAfter",
+    "exit": 0,
+    "headAoTerminar": "7ecedce8264e96cf33263712505bba06c2f8fc5a",
+    "comando": "node ../close/count.cjs"
+  },
+  {
+    "id": "cleancheck",
+    "exit": 0,
+    "headAoTerminar": "7ecedce8264e96cf33263712505bba06c2f8fc5a",
+    "comando": "node scripts/stability/wsl.mjs check"
+  },
+  {
+    "id": "before",
+    "exit": 0,
+    "headAoTerminar": "99fc0782d02321d3ae032c4a684b96023f9a3af6",
+    "comando": "tsx tests/stability/restart.ts before"
+  },
+  {
+    "id": "offline",
+    "exit": 0,
+    "headAoTerminar": "99fc0782d02321d3ae032c4a684b96023f9a3af6",
+    "comando": "tsx tests/stability/restart.ts offline"
+  },
+  {
+    "id": "releaseTypes",
+    "exit": 0,
+    "headAoTerminar": "99fc0782d02321d3ae032c4a684b96023f9a3af6",
+    "comando": "tsc --noEmit"
+  },
+  {
+    "id": "releaseLint",
+    "exit": 0,
+    "headAoTerminar": "99fc0782d02321d3ae032c4a684b96023f9a3af6",
+    "comando": "eslint scripts/local/seed-unified.ts scripts/stability/wsl.mjs tests/stability/restart.ts tests/stability/browser.ts tests/admin-beta-deployment/deployment.test.ts"
+  },
+  {
+    "id": "after",
+    "exit": 0,
+    "headAoTerminar": "38dc67457da326c4ce31cb4d7b53088e252635e5",
+    "comando": "tsx tests/stability/restart.ts after"
+  }
+]

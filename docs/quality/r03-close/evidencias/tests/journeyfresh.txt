@@ -1,0 +1,8 @@
+PASSED: recipient accepts by fragment, waits after verified MFA without repeating wizard, checks authorization and receives a persistent notification; 320/768/1440 light/dark and keyboard
+PASSED: Manager issues and reviews own Commercial invitation through queue; never sees Manager approval or UBS activation; revoke reaches recipient
+PASSED: Global appoints Manager and completed MFA identity returns to admin without restarting onboarding or rotating factor/session
+PASSED: newly approved Manager completes real QR/TOTP and new MFA login before privileged access; reload never reopens completed wizard
+PASSED: pending, Admin, Manager and Commercial direct clinical HTML/RSC requests expose no clinical fixture or redirect loop
+PASSED: expired, reused and revoked invitation links show unavailable UX without account creation or operational access
+PASSED: resending while the old activation page is open consumes only the new fragment and discards stale password/token state
+PASSED: C-AUDIT-01: Global approval displays the accepted role without a selector and sends only that role

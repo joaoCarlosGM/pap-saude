@@ -1,0 +1,25 @@
+✔ R03 reviewed source bytes (1.800773ms)
+✔ exactly three reported, unapproved references; missing PDFs never acquire an URL (0.766956ms)
+✔ schema rejects unknown fields, fabricated approval, source URLs, bad hashes and duplicated checklist ids (1.482223ms)
+✔ search normalizes accents/case and matches code, keyword and combined finite filters (0.858503ms)
+✔ all twelve finite deep links have stable query contracts and preserve the allowed pathname (0.802559ms)
+✔ unknown, duplicated, cross-tenant and traversal query values are denied (0.206832ms)
+✔ fourth protocol is accepted by data alone and uses the same renderer and four tabs (19.829489ms)
+✔ SSR preserves explicit missing PDF and disables every document action without fake downloads (6.984601ms)
+✔ loading, genuine empty catalogue, error and missing-data states render without false success (2.254666ms)
+✔ checklist and flow are documentary-only and do not create clinical actions or persistence (8.062555ms)
+✔ derived six-step tutorial does not navigate to paused modules and frozen core is unchanged (7.594029ms)
+✔ commercial guards remain before query parsing and the original course player stays guarded (32.03181ms)
+✔ original-document page deep links are bounded integers and remain exclusive to that tab (0.394555ms)
+✔ private document capabilities cannot redirect the PDF renderer to arbitrary or clinical URLs (5.791775ms)
+✔ unchanged Beta proxy permits finite protocol GET dispatch only behind trusted proxy; rejects clinical APIs and mutation (9.14802ms)
+✔ all three source documents remain byte-identical; every summary/checklist group has bounded versioned provenance (11.072809ms)
+✔ documentary interface never converts source limits/dosages into computable or prescribed conduct (11.628441ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1494.540408

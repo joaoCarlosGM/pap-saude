@@ -1,0 +1,5 @@
+PASSED: Manager desktop/mobile/dark authorized controls, keyboard and WCAG AA
+PASSED: Admin explicitly activates a reviewed pending UBS; Manager never sees activation
+PASSED: direct clinical HTML/RSC denied to anonymous/Admin/Manager/Commercial/unassigned without redirect loops
+PASSED: Manager institutional directory excludes private values from API, HTML and RSC
+PASSED: Professional with verified MFA can access own clinical pages, foreign record denied by API

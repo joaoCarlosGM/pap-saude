@@ -1,0 +1,12 @@
+✔ preparation generates independent secrets once; existing directories and symlinks are never overwritten (106.534145ms)
+✔ Beta entrypoint rejects old/local databases, unsafe origins, missing flags and unapproved mail (0.512462ms)
+✔ migration manifest is exact; infrastructure permits only Alpine updates and quarantine of legacy deployment (136.483248ms)
+✔ only H46 selects the pinned security base for every image build (293.974951ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 784.531356

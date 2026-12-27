@@ -6,6 +6,6 @@ Referência 376947832e1eb33ae9b3bd65122895dc19b97ea3. [Alterações e arquivos](
 
 Comparar registro e navegação em Chromium. tests/stability/browser.ts (b496775) percorreu cinco etapas em dois contextos com sessões de fixture em 1440, 768 e 375 px. Nas seis jornadas F1 rejeitou 37.55, aceitou 37.5 e retornou HTTP 200. Após recarga, política 1.0-draft, POLICY_UNRESOLVED e score nulo. Outras 54 visitas cobriram nove telas. Dos 36 pares PNG, 34 idênticos. Em Atendimento desktop e tablet houve diferença de 76 pixels associada à hora 13h46/13h47, inspecionada no tablet. Contagens de controles iguais. Tab e contraste axe não cobrem acessibilidade integral.
 
-Os 72 PNG e seis extratos de trace ficaram no ambiente desconectado, sem anexo verificável nesta publicação. Repetir com login pareado e dados equivalentes, verificar certificados, estados vazios, erros e divergência de cursos. No CI a asserção de ausência de pageerror falhou em tests/commercial-beta/showcase.spec.ts linhas 11 e 118. O teste compara duas sessões comerciais e não comprova paridade institucional.
+Os 72 PNG e seis extratos de trace foram recuperados no pacote privado R03-CLOSE.zip. Conferir hashes em evidencias/screenshots. Repetir com login pareado e dados equivalentes, verificar certificados, estados vazios, erros e divergência de cursos. No CI a asserção de ausência de pageerror falhou em tests/commercial-beta/showcase.spec.ts linhas 11 e 118. O teste compara duas sessões comerciais e não comprova paridade institucional.
 
 **Aceite R03.3 — FAIL**

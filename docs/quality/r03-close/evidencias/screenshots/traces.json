@@ -1,0 +1,44 @@
+[
+  {
+    "perfil": "commercial",
+    "arquivo": "trace-commercial-768.json",
+    "hashExtrato": "57005566206f44b2795eebdc0ab7c193fb557eb8f5c2f2232b5915e160655514",
+    "hashOriginal": "ae116b6e11400220fb2d01fb46241e15decc97244b8583fc582b1237f86df4bd",
+    "acoes": 779
+  },
+  {
+    "perfil": "commercial",
+    "arquivo": "trace-commercial-1440.json",
+    "hashExtrato": "af465317b38ba838be3c508ae5486828468ca6b90a777e89daac4a82877e1024",
+    "hashOriginal": "5a0d656706ec922990c458c3826a61cd24ec4b3bdda2f9a4ec34051d6589d715",
+    "acoes": 789
+  },
+  {
+    "perfil": "commercial",
+    "arquivo": "trace-commercial-375.json",
+    "hashExtrato": "d39c33b88ef04bce43e6c78b11a77bceccaa674ce504ec846532e302f762ac6f",
+    "hashOriginal": "47898049d881fa45c0bfeb3e649f3d7d382f08bfefee34081bcff496462efa89",
+    "acoes": 779
+  },
+  {
+    "perfil": "professional",
+    "arquivo": "trace-professional-768.json",
+    "hashExtrato": "4e9a1b04b84fb23a87b5a20cd83e3b8814095ae4d50f9c43fcb3cce653a961f7",
+    "hashOriginal": "81b68383de89c2fa04b9bc96a48339a28e4933a5fa6eee43c8d6b1ba1ab87a9b",
+    "acoes": 779
+  },
+  {
+    "perfil": "professional",
+    "arquivo": "trace-professional-1440.json",
+    "hashExtrato": "2cd9fccf7ed766c501b22d3c7c275906a562022def0a5f63a47eb2869d252e99",
+    "hashOriginal": "4321d967a3d51a060c8bb013934af75932cde0e7b0b968dd240c3d855f0b61bd",
+    "acoes": 789
+  },
+  {
+    "perfil": "professional",
+    "arquivo": "trace-professional-375.json",
+    "hashExtrato": "f8953dd7ec296be1a0fad21ab13575efaac59680ad693fb50e506c60470672f6",
+    "hashOriginal": "5c9de7daf5ad07d6b92581ede1140ecbbfb1fe66551f8d09f53182aafb33d245",
+    "acoes": 779
+  }
+]

@@ -1,0 +1,5 @@
+PASSED: PAP_ADMIN: browser first access, offline QR, recovery and new MFA login
+PASSED: HEALTH_UNIT_ADMIN: browser first access, offline QR, recovery and new MFA login
+PASSED: PROFESSIONAL: browser first access, offline QR, recovery and new MFA login
+PASSED: professional cannot defer MFA or access clinical operations with a primary session
+PASSED: keyboard exit and reload preserve progress without starting another enrollment

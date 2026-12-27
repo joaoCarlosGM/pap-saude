@@ -1,0 +1,22 @@
+✔ promotion reuses the approved artifacts and backs up before any deployment (2.28929ms)
+✔ promotion refuses incompatible schemas, preserves the old image on backup failure (1.295382ms)
+✔ when the candidate cannot start, promotion rolls back to the exact prior image (0.410759ms)
+✔ SSH rehearsal is restricted to a pinned loopback destination without forwarding (42.400453ms)
+✔ H47 binds release inputs to a committed Git tree and evidence bytes (312.060454ms)
+✔ H47 accepts exactly the three fixed repositories addressed by immutable digest (22.401041ms)
+✔ H47 integration verifies both parents and the exact approved tree without updating a ref (276.198826ms)
+✔ unified branch runs validation while legacy publishing stays unreachable on prod pushes (20.087419ms)
+✔ actual SQL-context gate accepts only allowlisted GitHub push/PR contexts, without contacting any database (12.014767ms)
+✔ release guard rejects adversarial workflow changes (661.38069ms)
+✔ deploy SSH remains one command with complete arguments, without network access (174.639285ms)
+✔ promotion rejects moving tags, local build and inactive web (2.357132ms)
+✔ staging has no web build, checks both model and running digest (2.576893ms)
+✔ operational methodology and migrations unchanged from PR 8 (8.685367ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1945.85104

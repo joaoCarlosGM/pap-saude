@@ -1,0 +1,48 @@
+✔ global invite has no UBS requirement, stores only domain-separated hash and does not create identity or grant (5057.609267ms)
+✔ acceptance creates password identity but no membership or role; login goes to real waiting state (522.974416ms)
+✔ manager authorizes only Commercial; notification and release capture are persistent and idempotent (643.31779ms)
+✔ Admin can appoint Manager; an existing MFA account, password, valid session and completed onboarding remain intact (1548.58191ms)
+✔ new Manager cannot enter admin before real MFA setup/login and receives no clinical permission (497.204062ms)
+✔ primary Admin/Manager sessions cannot inherit MFA from a verified sibling session (52.567204ms)
+✔ anonymous, Commercial and primary actors cannot read or write the privileged queue; CSRF and injected fields are rejected (29.851396ms)
+✔ manager cannot propose Manager/Admin, authorize a scoped role, modify another manager's invite, or target privileged identities (706.481291ms)
+✔ pending C identity cannot bypass authorization through old role APIs or institutional invitations (376.220876ms)
+✔ reusing, revoking or expiring a link never creates identity or grants; resend invalidates the previous token (394.368558ms)
+✔ duplicate concurrent creation captures one invitation and no premature user (76.239836ms)
+✔ concurrent acceptance consumes the token once without password/session/role duplication (237.40101ms)
+✔ concurrent approvals produce one assignment, audit decision, in-app notification and captured release email (270.437644ms)
+✔ concurrent approve/revoke cannot resurrect access; final state is revoked (391.199856ms)
+✔ concurrent resend/accept cannot accept a superseded token or confer IAM (212.966736ms)
+✔ sender demotion/revocation blocks outstanding consent and approval; Admin can revoke the stale request (1069.797143ms)
+✔ target privilege changes and revoked MFA proof are rechecked inside authorization transactions (1407.471724ms)
+✔ old revoke endpoint closes C state and posts a persistent revocation notification without altering session/password/MFA (662.165886ms)
+✔ existing password and MFA must be proven; bearer link cannot overwrite credentials or borrow another identity (2930.781505ms)
+✔ a password changed between consent attempts is respected and never replaced (1398.639816ms)
+✔ no approval before acceptance; rejection and revocation preserve identity credentials and valid primary sessions (1078.249591ms)
+✔ scoped proposal requires Global approval and an existing active membership; never activates UBS or another tenant (906.935052ms)
+✔ notification read is self-scoped, persistent, idempotent and CSRF protected (1037.18312ms)
+✔ queue visibility, status pagination and own status do not leak another reviewer, recipient, tenant or reason (693.485111ms)
+✔ atomic distributed rate limits allow only one creation at the last quota slot (869.282175ms)
+✔ public identity proof is throttled per hashed invitation token without storing secrets in buckets (41.049846ms)
+✔ public CSRF, query-string tokens, malformed/oversized bodies and unauthorized fields fail closed (43.916475ms)
+✔ C audit events and HTTP responses contain no invitation secret or password (335.041173ms)
+✔ exact session revocation after HTTP MFA guard but before transaction prevents approval (2062.282794ms)
+✔ IAM revocation between request guard and transaction is observed; cached role snapshot cannot authorize (3595.190014ms)
+✔ capture failure keeps an authorized in-app notification and retries without duplicate mail or privilege changes (1514.677231ms)
+✔ invitation capture failure revokes the bearer link; C never sends through a real provider (207.583655ms)
+✔ database refuses ACTIVE consent without its matching authorized assignment, rolling back atomically (1162.112687ms)
+✔ profile authorization never activates UBS; a subsequently suspended scope is unavailable without lying about the approval state (5503.75388ms)
+✔ municipal proposal follows the existing scope policy: only Global with active municipality membership; wrong scope and clinical access denied (7912.938894ms)
+✔ untrusted Host never poisons the captured invitation origin and scoped payload cannot turn a global role into a tenant grant (1274.594325ms)
+✔ C-AUDIT-01: Admin cannot replace accepted Commercial or Professional roles; repeated/concurrent denials have no side effects (7897.379684ms)
+✔ C-AUDIT-01: Global approves only the accepted Professional role with legitimate scope and membership; replay never rewrites consent (7242.102626ms)
+✔ C-AUDIT-01: racing legitimate and substituted approvals preserve one Commercial grant and delegated ownership (6119.221557ms)
+✔ C-AUDIT-01: a different role needs a new invitation and explicit acceptance, preserving the closed original proposal (1863.178319ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70937.506384

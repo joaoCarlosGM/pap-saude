@@ -1,0 +1,39 @@
+✔ all five branded templates have responsive HTML, text, CTA and no external image dependency (1481.809488ms)
+✔ templates escape HTML/attributes, reject active URI schemes and require actual token expiration (0.730701ms)
+✔ local capture is private and concurrent retries create one JSON/HTML pair (25.649239ms)
+✔ same idempotency identity cannot silently replace its content or transport (23.491498ms)
+✔ misconfigured local capture fails closed without network fallback or delivered status (12.624486ms)
+✔ unknown provider never falls back; explicitly disabled development transport is NOT_REQUESTED (0.379502ms)
+✔ real transport requires explicit opt-in, HTTPS allowlisted origin and exact sender allowlist (2.113986ms)
+✔ Resend rejects local-demo flags and operator database name even with a valid public HTTPS configuration (0.61035ms)
+✔ recovery sends the public response before any account lookup, throttle or blocked provider work (4.086448ms)
+✔ post-response recovery failure logs only a fixed code, never request data or exception secrets (0.887437ms)
+✔ production disallows disabled/local capture and never returns an invitation bearer (77.352233ms)
+✔ mock provider acceptance is not delivery; concurrent requests use one stable idempotency key (8.893584ms)
+✔ mock provider errors never become successful capture and retries remain bounded to provider deduplication window (24.783444ms)
+✔ webhook signatures protect raw bytes, timestamp and secret before parsing (3.220524ms)
+✔ webhook endpoint rejects oversized bodies and is disabled in local-demo (0.926406ms)
+✔ authenticated delivery/bounce events deduplicate concurrently; stale delivery cannot reverse a bounce (55.117389ms)
+✔ unknown provider message gets retry response; signed unsupported events are ignored (3.52323ms)
+✔ authenticated failure remains FAILED across delayed delivery, duplicate webhook and explicit retry (27.213672ms)
+✔ global invitation renders accepted role/name/actual expiry and still grants nothing on acceptance (394.850997ms)
+✔ rejection template is sent only to an accepted identity and explicit replay deduplicates (263.196408ms)
+✔ external global invitation status reflects mock acceptance and stale webhook cannot mark a replacement token delivered (60.976945ms)
+✔ institutional invitations use shared template and provider without changing scoped IAM (11.443035ms)
+✔ forgot-password responses are indistinguishable; actual local link is hashed, one-time and preserves MFA (1537.450353ms)
+✔ expired/revoked reset tokens fail; mail failure revokes token without changing password/MFA (893.532563ms)
+✔ concurrent reset requests enforce shared quota, including unknown identities, without enumeration (1829.998751ms)
+✔ UBS activation receipts require real active unit-admin membership and never notify arbitrary public contacts (1449.701671ms)
+✔ email ledger and delivery audit never contain bodies, addresses, tokens or provider credentials (17.881627ms)
+✔ forgot password still requires trusted CSRF origin and cannot leak an account through transport errors (1138.557039ms)
+✔ institutional bearer inspection accepts POST without query, never grants access, and preserves old token validity (72.289489ms)
+✔ concurrent reset consumption changes credentials and creates the success audit exactly once (1363.893109ms)
+✔ local-demo repairs an interrupted pair but rejects an existing mismatched file or symlink (19.177434ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11552.315168

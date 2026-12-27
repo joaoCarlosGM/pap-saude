@@ -1,0 +1,21 @@
+✔ dedicated course API denies primary-only MFA, Commercial and professional authors; CSRF and raw HTML are rejected (3149.217383ms)
+✔ publication is idempotent, immutable in SQL and versioned; a foreign Manager cannot edit it (1523.379253ms)
+✔ draft optimistic concurrency never loses an edit or partially rewrites modules (897.320155ms)
+✔ unit assignment is atomic/idempotent, emits one persistent notification, and denies foreign/inactive recipients and Manager self-assignment (3243.504752ms)
+✔ learner sequence, checkpoint, server assessment and concurrent replay preserve authoritative progress without answer leakage (2726.234078ms)
+✔ municipality release enables only eligible descendants and still never auto-enrolls; publication revocation denies next request (4840.738371ms)
+✔ draft creation key survives lost responses and concurrent replay without duplicate courses (757.732192ms)
+✔ deadline notifications and unit revocation are persistent, deduplicated and never erase progress (2433.644053ms)
+✔ server counts assessment attempts and pins enrollment to its immutable original version (3031.966857ms)
+✔ concurrent role revocation waits for the authorized write; all requests after confirmed revocation fail closed (886.331791ms)
+✔ partial drafts persist safely but publishing requires every content field and never creates a partial publication (771.458152ms)
+✔ delegated municipal inclusion requires its own global grant and MFA, stays pending and cannot activate a unit or escalate roles (2356.100723ms)
+✔ course-only unit manager reaches its existing workspace without clinical or administrative grants (5195.410529ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33091.221413

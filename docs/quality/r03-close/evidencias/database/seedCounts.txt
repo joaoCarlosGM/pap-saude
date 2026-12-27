@@ -1,0 +1,1 @@
+{"users":[{"count":"13"}],"patients":[{"count":"5"}],"encounters":[{"count":"5"}],"organizations":[{"count":"7"}],"memberships":[{"count":"10"}],"audit_events":[{"count":"6"}],"units":[{"type":"MUNICIPALITY","count":"2"},{"type":"HEALTH_UNIT","count":"4"},{"type":"PAP","count":"1"}],"pros":[{"professionals":"2"},{"professionals":"2"},{"professionals":"2"},{"professionals":"2"}]}

@@ -1,0 +1,60 @@
+SURFACE .test-audit/commercial dashboard 1440 21
+SURFACE .test-audit/commercial pacientes 1440 22
+SURFACE .test-audit/commercial atendimentos 1440 86
+SURFACE .test-audit/commercial agenda 1440 20
+SURFACE .test-audit/commercial protocolos 1440 27
+SURFACE .test-audit/commercial ferramentas 1440 17
+SURFACE .test-audit/commercial configuracoes 1440 31
+SURFACE .test-audit/commercial ajuda 1440 17
+SURFACE .test-audit/commercial cursos 1440 18
+OK .test-audit/commercial 1440
+SURFACE .test-audit/commercial dashboard 768 21
+SURFACE .test-audit/commercial pacientes 768 22
+SURFACE .test-audit/commercial atendimentos 768 86
+SURFACE .test-audit/commercial agenda 768 20
+SURFACE .test-audit/commercial protocolos 768 27
+SURFACE .test-audit/commercial ferramentas 768 17
+SURFACE .test-audit/commercial configuracoes 768 31
+SURFACE .test-audit/commercial ajuda 768 17
+SURFACE .test-audit/commercial cursos 768 18
+OK .test-audit/commercial 768
+SURFACE .test-audit/commercial dashboard 375 21
+SURFACE .test-audit/commercial pacientes 375 22
+SURFACE .test-audit/commercial atendimentos 375 86
+SURFACE .test-audit/commercial agenda 375 20
+SURFACE .test-audit/commercial protocolos 375 27
+SURFACE .test-audit/commercial ferramentas 375 17
+SURFACE .test-audit/commercial configuracoes 375 31
+SURFACE .test-audit/commercial ajuda 375 17
+SURFACE .test-audit/commercial cursos 375 18
+OK .test-audit/commercial 375
+SURFACE .test-audit/professional dashboard 1440 21
+SURFACE .test-audit/professional pacientes 1440 22
+SURFACE .test-audit/professional atendimentos 1440 86
+SURFACE .test-audit/professional agenda 1440 20
+SURFACE .test-audit/professional protocolos 1440 27
+SURFACE .test-audit/professional ferramentas 1440 17
+SURFACE .test-audit/professional configuracoes 1440 31
+SURFACE .test-audit/professional ajuda 1440 17
+SURFACE .test-audit/professional cursos 1440 18
+OK .test-audit/professional 1440
+SURFACE .test-audit/professional dashboard 768 21
+SURFACE .test-audit/professional pacientes 768 22
+SURFACE .test-audit/professional atendimentos 768 86
+SURFACE .test-audit/professional agenda 768 20
+SURFACE .test-audit/professional protocolos 768 27
+SURFACE .test-audit/professional ferramentas 768 17
+SURFACE .test-audit/professional configuracoes 768 31
+SURFACE .test-audit/professional ajuda 768 17
+SURFACE .test-audit/professional cursos 768 18
+OK .test-audit/professional 768
+SURFACE .test-audit/professional dashboard 375 21
+SURFACE .test-audit/professional pacientes 375 22
+SURFACE .test-audit/professional atendimentos 375 86
+SURFACE .test-audit/professional agenda 375 20
+SURFACE .test-audit/professional protocolos 375 27
+SURFACE .test-audit/professional ferramentas 375 17
+SURFACE .test-audit/professional configuracoes 375 31
+SURFACE .test-audit/professional ajuda 375 17
+SURFACE .test-audit/professional cursos 375 18
+OK .test-audit/professional 375

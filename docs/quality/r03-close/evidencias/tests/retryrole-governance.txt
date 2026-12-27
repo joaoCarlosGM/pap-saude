@@ -1,0 +1,14 @@
+✔ role assignment and revoke produce transactional audit records (1456.94961ms)
+✔ denied assignment creates neither role nor audit (1299.303536ms)
+✔ inactive member and inactive target fail closed with no audit (1011.432601ms)
+✔ suspended membership cannot exercise an existing scoped role (1068.614213ms)
+✔ last active PAP admin retains role and emits no revocation audit (1228.695685ms)
+✔ two simultaneous self-revocations cannot remove all PAP admins (1459.230516ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18323.635391

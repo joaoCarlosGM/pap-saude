@@ -1,0 +1,18 @@
+✔ A/B: writer allowlists admin snapshots and refuses clinical audit (1095.501036ms)
+✔ C: organization create and update write authoritative events (970.186721ms)
+✔ C/H: rejected organization updates never produce success events (899.287735ms)
+✔ D: invitation records no token or email in audit data (830.319751ms)
+✔ F/H: unauthenticated and municipality admin cannot query global audit (786.423458ms)
+✔ F/G: clinical events cannot be listed even by PAP administrator (707.655186ms)
+✔ F: pagination, action and outcome filters (622.261251ms)
+✔ G/H: invalid filters are rejected without leaking events (654.152477ms)
+✔ G/H: legacy audit JSON is sanitized on read (625.689992ms)
+✔ H: PAP admin audit permission does not imply clinical access in either UBS (727.363514ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8993.301776

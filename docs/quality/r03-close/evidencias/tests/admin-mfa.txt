@@ -1,0 +1,16 @@
+✔ password-only PAP admin cannot use any legacy or beta privileged route (398.66837ms)
+✔ missing session is still 401, not an MFA enrollment error (1.225627ms)
+✔ initial MFA configuration and context remain accessible with primary session (1103.865517ms)
+✔ session remains unverified after initial enrollment; TOTP login unlocks IAM-authorized routes (6040.917821ms)
+✔ recovery code login also supplies MFA proof without bypassing IAM (365.789654ms)
+✔ verified MFA cannot grant absent IAM permission (23.22028ms)
+✔ factor revocation and replacement invalidate prior session assurance (263.885416ms)
+✔ all privileged administrative routes require verified MFA, with IAM and bootstrap preserved (9411.50284ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10573.107037

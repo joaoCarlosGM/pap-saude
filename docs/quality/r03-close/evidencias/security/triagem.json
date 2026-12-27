@@ -1,0 +1,15 @@
+{
+  "ferramenta": "detect-secrets scan --no-verify",
+  "arquivos": 171,
+  "alertas": {
+    "Basic Auth Credentials": 75,
+    "Secret Keyword": 52,
+    "Hex High Entropy String": 2391,
+    "Base64 High Entropy String": 31
+  },
+  "apenas_src": {
+    "Secret Keyword": 12,
+    "Hex High Entropy String": 9,
+    "Base64 High Entropy String": 5
+  }
+}

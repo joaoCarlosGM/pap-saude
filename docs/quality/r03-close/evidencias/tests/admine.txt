@@ -1,0 +1,16 @@
+✔ only explicit global Commercial grant; Admin, Manager, clinical professional and unassigned denied (8062.230191ms)
+✔ Commercial MFA is mandatory before enrollment and an active factor requires real verification (316.559073ms)
+✔ dual Admin/Commercial never bypasses mandatory MFA and renewed factor invalidates stale verification (1253.776808ms)
+✔ expired, revoked, inactive and forged MFA sessions fail closed (7379.791733ms)
+✔ scoped grant, removed read permission and role revocation never become global demo access (2080.814529ms)
+✔ fresh isolated fixtures on every request, no real entity selection or tenant override (374.141748ms)
+✔ simulation validates CSRF, exact body, identifiers and size; creates no clinical record (119.483329ms)
+✔ real clinical APIs reject Commercial irrespective of demo query, organization and HTTP verb (408.585991ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22023.542511

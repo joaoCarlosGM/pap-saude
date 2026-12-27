@@ -1,0 +1,18 @@
+✔ H2: municipality administrator cannot assign global PAP_ADMIN or COMMERCIAL (1248.624619ms)
+✔ H2/H5: wrong scope and unsupported roles never persist (894.801299ms)
+✔ H3: foreign role assignment is indistinguishable from missing for scoped actor (926.501492ms)
+✔ H4: inactive organization membership target and actor block role assignment (1113.378664ms)
+✔ H7: suspended memberships and units cannot exercise persisted scoped roles (749.118636ms)
+✔ H6: database permission drift cannot grant PAP_ADMIN clinical access (1324.869618ms)
+✔ H6: unknown role with persisted permission remains fail closed (826.827051ms)
+✔ H6: malformed global scope and non-system system-key role never authorize (786.599878ms)
+✔ H1/H5/H8: concurrent repeated assignment is unique and emits one audit event (1018.778981ms)
+✔ H5: malformed oversized and array JSON payloads are rejected (593.362366ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20201.390125
