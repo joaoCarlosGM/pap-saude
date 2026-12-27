@@ -1,5 +1,8 @@
 import {createHash} from 'node:crypto';
 const reviewed={
+ 'deploy/admin-beta/Dockerfile.tools':'3aa3f3d90beff7744062d20a06f8056b150607d71464c112a79b4c3ae73cae66',
+ 'src/server/email/templates.ts':'af317f0303934d7663c9c10e3893c9550a522c8487d7ddf403f8350fcaf36df2',
+
  'src/features/vitrine-premium/lib/demo/assessment-presentation.ts':'3ca96db0bf85a70b435832016967a4f5d46d6e137087da0fd751b9e4fd91edd9',
  'src/features/vitrine-premium/lib/demo/meows.ts':'75589c115357a5d16dadf09388b371401ad9fa9dcce7cb6dc35f2778238df66a',
  'src/features/vitrine-premium/lib/demo/motion.ts':'2d4a7db13c31bda1482ea240d44d1bc2bc968c23f3a52e8581ce7f8487b226bd',

@@ -55,6 +55,9 @@ test('no root operational route literal in synthetic components; only explicit C
 })
 // Exact R03 changes. New handlers are pinned as well as historical routes.
 const stabilityPins = Object.freeze({
+ 'deploy/admin-beta/Dockerfile.tools':'3aa3f3d90beff7744062d20a06f8056b150607d71464c112a79b4c3ae73cae66',
+ 'src/server/email/templates.ts':'af317f0303934d7663c9c10e3893c9550a522c8487d7ddf403f8350fcaf36df2',
+
  'src/app/api/showcase-state/cartao/[id]/route.ts':'9db6a859563e42d241b725b8e4525299ed06914634a6399041b17cf0333d5821',
  'src/app/api/showcase-state/documento/[id]/route.ts':'c5121d1f78138f118b1b1b0c3d1f662d2fa65eb02af4d0cd0cc0cdaa10f65a44',
  'src/app/api/showcase-state/route.ts':'973f7e79c68aefeb0bcf907d4d8ccfd5a0f79b467a928d12678ec6858143177b',
@@ -90,6 +93,9 @@ test('Beta1 preserves authentication, clinical contracts, KPIs and all historica
    assert.deepEqual(files(path+'/').sort(),historicalAuth.sort(),'auth file inventory remains frozen');
    assert.equal(execFileSync('git',['diff',base,'--',path,`:(exclude)${navigationPath}`],{encoding:'utf8'}),'','all other authentication files');
    assertNavigationContract(readFileSync(navigationPath,'utf8'),before(navigationPath));
+  }else if(path==='Dockerfile'){
+   const patch='# CVE-2026-124747. Resolve signed Alpine updates only during image construction.\nRUN apk add --no-cache --upgrade busybox busybox-binsh ssl_client\n';
+   assert.equal(readFileSync(path,'utf8'),before(path).replace(' AS base\n',' AS base\n'+patch));
   }else if(path==='package-lock.json'){
    const h45=execFileSync('git',['show','1129ad72f48000bf4510e043834589386f730358:package-lock.json'],{encoding:'utf8'});
    assertPdfDependencyOnly(JSON.parse(h45),JSON.parse(before(path)));
