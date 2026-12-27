@@ -1,0 +1,28 @@
+{
+  "status": "BLOCKED",
+  "commit": "38dc67457da326c4ce31cb4d7b53088e252635e5",
+  "tree": "7bc0bef14f584695e8ef8d5ff46b58aa4f3d1461",
+  "ci": "https://github.com/joaoCarlosGM/pap-saude/actions/runs/52171867188/job/161330829264",
+  "schema": 36,
+  "lockHashes": null,
+  "images": [
+    {
+      "name": "web",
+      "local": "sha256:3b702abf7e7209b2d8ec2529b92a7a3f1704b5d4bc456f44614cc83a26d88aad linux/amd64 2026-12-27T21:19:51.444616278Z",
+      "sbomSHA256": "a7ce44425d41f86644baa43b2f81200a55b5497441098148b4237256c91ec0bb  web.cdx.json",
+      "registryDigest": null
+    },
+    {
+      "name": "migrator",
+      "local": "sha256:49a201d9c33a858458ff2eb11ff03d6737cc123bd8c3c20bd8b87f93a2f09f45 linux/amd64 2026-12-27T21:20:11.407863409Z",
+      "sbomSHA256": "6a443537cfa6bb194f35f1e6758f6e834418320b505572a62e5382e611538a32  migrator.cdx.json",
+      "registryDigest": null
+    },
+    {
+      "name": "tools",
+      "local": "sha256:e178d4afd0240877a463b39c00223c214619abd4128a2e93a9376bfdc3148657 linux/amd64 2026-12-27T21:20:38.199568617Z",
+      "sbomSHA256": "5faf1bb232f398ab7c6c168f06ab3591e61232d0aafa95c04e0cd01bf10a9f06  tools.cdx.json",
+      "registryDigest": null
+    }
+  ]
+}

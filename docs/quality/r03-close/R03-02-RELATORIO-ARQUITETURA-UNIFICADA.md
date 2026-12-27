@@ -1,0 +1,53 @@
+# R03-02-RELATORIO-ARQUITETURA-UNIFICADA
+
+Rev. 01 · 27/12/2026 UTC · Linux amd64, Node 24.22.3, npm 11.19.1, PostgreSQL 16, Chromium e CI Linux.
+
+Referência 376947832e1eb33ae9b3bd65122895dc19b97ea3. [Alterações e arquivos](https://github.com/joaoCarlosGM/pap-saude/compare/376947832e1eb33ae9b3bd65122895dc19b97ea3...38dc67457da326c4ce31cb4d7b53088e252635e5). Código de referência ao final dos ensaios 38dc67457da326c4ce31cb4d7b53088e252635e5. Método de confronto entre código, [casos sintéticos](MATRIZ-HOMOLOGACAO.csv) e [CI](https://github.com/joaoCarlosGM/pap-saude/actions/runs/52171867188/job/161330829264). Os ensaios locais ocorreram ao longo dos commits e não equivalem a uma reexecução integral no HEAD.
+
+Verificar compartilhamento e isolamento. Em ceb8f9b, clinical-workspace.ts resolve a UBS ativa única com perfil e MFA via Prisma. showcase-state.ts distingue escopo e autor, vincula repetição ao autor e recusa reset profissional. scripts/stability/002-workspace-audit.sql registra revisões por trigger sem escrita direta pelo runtime. Observadas 40 e 41 revisões com 13 atores por contexto. Registros individuais históricos preservados sem conversão. Em d28ea86 a agenda e a linha do tempo passam a usar eventos persistentes no modo durável.
+
+```mermaid
+C4Container
+Person(user,"Usuário")
+System_Boundary(pap,"PAP Saúde"){
+Container(web,"Interface","React")
+Container(api,"Serviços","Next.js")
+ContainerDb(iam,"Institucional e IAM","Prisma / PostgreSQL")
+ContainerDb(com,"Comercial","PostgreSQL sintético")
+ContainerDb(pro,"Profissional H47","PostgreSQL sintético")
+}
+Rel(user,web,"Opera")
+Rel(web,api,"HTTPS")
+Rel(api,iam,"Perfil e clínica institucional")
+Rel(api,com,"Escopo comercial")
+Rel(api,pro,"Escopo UBS do laboratório")
+```
+
+```mermaid
+sequenceDiagram
+participant UI
+participant API
+participant IAM
+participant PG
+UI->>API: comando e revisão
+API->>IAM: sessão, MFA, perfil e unidade
+alt autorizado
+API->>PG: gravar no contexto resolvido
+PG->>PG: registrar revisão por trigger
+PG-->>API: estado
+API-->>UI: resposta
+else sem escopo
+API-->>UI: negar
+end
+```
+
+|Componente|Serviço|Rota|
+|---|---|---|
+|AgendaPanel e usePatientAppointments|showcase-state|/api/showcase-state|
+|NoticeInbox e IntegratedTimeline|eventos do workspace|/api/showcase-state|
+|Registro|clinical-workspace e estado H47|/vitrine/registro|
+|Clínica institucional|Prisma|/api/clinical|
+
+O contrato tests/helpers/workspace-contract.ts passou nas integrações sintéticas. A API institucional ficou bloqueada no laboratório. Ainda é preciso convergir os repositórios e provar a migração de escopos sem exposição cruzada. MEOWS preservado.
+
+**Aceite R03.2 — FAIL**
