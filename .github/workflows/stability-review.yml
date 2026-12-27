@@ -29,5 +29,6 @@ jobs:
       - run: npm audit --audit-level=high && npm audit --prefix docker/migrator --audit-level=high
       - run: bash scripts/admin-beta/build-images.sh "$GITHUB_SHA" --h46
       - run: node scripts/admin-beta/scan-images.mjs "pap-admin-beta-web:$GITHUB_SHA" "pap-admin-beta-migrator:$GITHUB_SHA" "pap-admin-beta-tools:$GITHUB_SHA"
+      - run: bash scripts/stability/image-inventory.sh "$GITHUB_SHA"
       - run: npx playwright install --with-deps chromium
       - run: PAP_H47_TEST=1 PAP_COMMERCIAL_GREP="H47 canonical" PAP_H47_WEB_IMAGE="pap-admin-beta-web:$GITHUB_SHA" node tests/beta1/run-isolated.mjs commercial-browser
