@@ -1,13 +1,13 @@
 # R02 — Especificação técnica e matriz de conformidade proposta do MEOWS transparente
 
-**Rev. 00 — 26/12/2026 | Status:** planejado, não executado.  
+**Rev. 01 — 26/12/2026 | Status:** planejado, não executado.  
 **Base de evidência:** R01/R01.1, referência H47 `8e2ca3ff26297c07580d57432ed10d8a51e7d2d9`. Não representa versão ofertada aprovada.  
 **Missão:** [MISSAO-R02-MEOWS-TRANSPARENCIA.md](../../codex/MISSAO-R02-MEOWS-TRANSPARENCIA.md).  
 **Decisão atual:** NO-GO assistencial. A presente especificação não muda política, release ou classificação regulatória.
 
 ## 1. Motivação e hipótese regulatória
 
-A Anvisa divulgou em 24/12/2026 a segunda versão do P&R sobre SaMD. Questão 5.1, páginas impressas 47–48 / PDF 54–55, descreve condições cumulativas para a calculadora transparente que reproduz metodologia científica verificável ao profissional. Essa orientação tem natureza interpretativa, não substitui RDC 657/2022, RDC 751/2022, indicação de uso, finalidade real e avaliação do impacto clínico da função. O atendimento aos cinco critérios é requisito a investigar, não certificado de não enquadramento. Recomendação clínica integrada ao prontuário pode continuar sendo SaMD (questão 3.9). Não ocultar comportamento para obter dispensa.
+A Anvisa divulgou em 24/12/2026 a segunda versão do P&R sobre SaMD. Questão 5.1, páginas impressas 47–48 / PDF 54–55, descreve condições cumulativas para a calculadora transparente que reproduz metodologia científica verificável ao profissional. Essa orientação tem natureza interpretativa, não substitui RDC 657/2022, RDC 751/2022, indicação de uso, finalidade real e avaliação do impacto clínico da função. A questão 5.1 fundamenta a conclusão técnica de não SaMD para calculadora que cumpra cumulativamente os cinco critérios e não tenha outras funções enquadráveis; a aderência real, finalidade e escopo da PAP devem ser comprovados. Não é certificado oficial. Recomendação clínica integrada ao prontuário pode continuar sendo SaMD (questão 3.9). Não ocultar comportamento para obter dispensa.
 
 A calculadora externa observada em 26/12/2026 (https://www.calculadorasdeenfermagem.com.br/meows.html) mostra faixas/pontos na entrada, classificação, memória e referência; é benchmark funcional, não validação ou prova de regularização. A matriz e os parâmetros não coincidem necessariamente com os da PAP. Não copiar aparência, código, conteúdo ou escore dessa ferramenta.
 
@@ -41,7 +41,7 @@ Todos os critérios são cumulativos na hipótese descrita pelo guia. Não marca
 |---|---|
 | Entrada | Valores aferidos, unidades e precisão; indicar critério/faixas de uma versão identificada quando autorizado, sem sugerir aferição artificial. Ausente/ inválido/ não aplicável/ pendente são distintos. |
 | Memória de avaliação | Linhas por parâmetro com valor efetivo, unidade, regra/faixa aplicada, contribuição quando autorizada, situação, referência. Apresentar cálculo composto de maneira verificável antes da decisão. |
-| Resultado | Identidade da avaliação, versão, integridade dos dados, total apenas se válido e autorizado; em draft assistencial, manter não calculado, sem alerta/classificação. No laboratório, resultados sintéticos sempre marcados como demonstração, inclusive histórico/exportação. |
+| Resultado | Identidade da avaliação, versão, integridade dos dados, total exclusivamente numérico apenas se válido e autorizado; em draft assistencial, manter não calculado, sem alerta/classificação. No laboratório, resultados sintéticos sempre marcados como demonstração, inclusive histórico/exportação. |
 | Metodologia | Documento, edição, instituição/autoria, páginas/tabelas, acesso ao original e observações de escopo/limites. Não substituir fonte clínica por nome comercial ou dev docs internos. |
 | Histórico | Metodologia da versão efetivamente usada, sem recálculo automático nem alteração de avaliação anterior. Ausência de trilha legada explicitada. |
 | Acessibilidade | Estilo PAP, responsividade desktop/mobile, teclado, rótulos, contraste, estados não transmitidos por cor somente. |
@@ -100,3 +100,9 @@ Nenhum PASS de software autoriza implantação, eficácia clínica ou enquadrame
 Preservar histórico das R01/R01.1 e do P0/H47. Atualizar arquitetura, persistência, API, interface e release de acordo com a implementação observada; produzir matriz de evidências, relatório GO/NO-GO e changelog R02. Elaborar proposta privada de revisão do memorial PAP-ENQ-001 (Rev.03), da ficha oficial e do texto de consulta após testes, com capturas fictícias claramente identificadas; sem dados institucionais/pacientes ou evidências não saneadas no GitHub. Nenhum envio à Anvisa.
 
 Fontes oficiais: [notícia da Anvisa de 24/12/2026](https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-publica-nova-versao-de-perguntas-e-respostas-sobre-software-como-dispositivo-medico), [P&R SaMD v02](https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/produtos-para-a-saude/manuais/p-r-software.pdf), RDC 657/2022 e RDC 751/2022 (Regra 11). Arquivos originais estão nos insumos privados R01.1. Esta especificação é requisito proposto e não confirmação de atendimento dos critérios.
+
+## 9. Revisão 01 — Escopo e evidências 5C
+
+Rastreabilidade 5C-01 = RT-01 (etapas); 5C-02 = RT-02 (contribuições); 5C-03 = RT-03 (fonte identificada); 5C-04 = RT-04 (acesso original); 5C-05 = RT-05 (metodologia validada/reconhecida/consolidada). Todos cumulativos. A decisão de escopo é calculadora numérica transparente, sem interpretação, classificação, alertas, prioridade ou conduta automatizados na oferta Beta 1, inclusive vitrine e API; não apenas esconder saídas. Preservar dados/histórico e validar segurança de retirar gatilhos com equipe responsável. Não autoriza assistência.
+
+Ver seção 7 da missão para fontes candidatas, redesign da tela real, testes independentes, análise científica de aplicabilidade à UBS e relatório obrigatório `R02-MEOWS-RELATORIO-5C.md` + TeX/PDF. Antes/depois, desktop/mobile, matriz de testes por cada 5C, logs e SHA. Estados PASS/FAIL/BLOCKED/NOT RUN baseados em execução real; fonte e validação clínica pendentes não podem ser aprovadas pelo Codex. Nenhuma conclusão pré-determinada.
