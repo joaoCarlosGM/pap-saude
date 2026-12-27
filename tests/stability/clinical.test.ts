@@ -1,3 +1,4 @@
+import {verifyWorkspaceContract} from '../helpers/workspace-contract'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { assessRegistration } from '../../src/server/demo/clinical-assessment'
@@ -60,4 +61,18 @@ test('R03 isolated stores, sessions, replay and reset',async t=>{
   assert.deepEqual(await showcaseState(a.userId),first)
   await db.membership.updateMany({where:{userId:peer.user.id},data:{status:'SUSPENDED'}})
   await assert.rejects(()=>requireWorkspaceSession(peer.session.token))
+})
+
+test('R03 identical persisted chart, cards, attachments and appointment contracts in both contexts',async t=>{
+  t.after(()=>db.$disconnect())
+  await setup()
+  for (const role of ['COMMERCIAL','PROFESSIONAL'] as const) {
+    const source=await actor(role), outside=await actor(role)
+    const a=await requireWorkspaceSession(source.session.token)
+    const b=await requireWorkspaceSession(outside.session.token)
+    const {scheduled}=await verifyWorkspaceContract(a.userId,b.userId)
+    const reader=role==='PROFESSIONAL'?await requireWorkspaceSession((await actor(role,source.unit.id)).session.token):a
+    assert.deepEqual(await showcaseState(reader.userId),scheduled)
+    assert.equal((await showcaseState(b.userId)).events.length,0)
+  }
 })
