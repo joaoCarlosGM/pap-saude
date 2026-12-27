@@ -76,3 +76,47 @@ test('R03 identical persisted chart, cards, attachments and appointment contract
     assert.equal((await showcaseState(b.userId)).events.length,0)
   }
 })
+
+test('R03 scoped commands reject unknown resources, stale agenda updates and actor substitution',async t=>{
+  t.after(()=>db.$disconnect())
+  await setup()
+  for(const role of ['PROFESSIONAL','COMMERCIAL'] as const){
+    const principal=await actor(role)
+    const {userId}=await requireWorkspaceSession(principal.session.token)
+    const initial=await showcaseState(userId)
+    const {generation}=initial, patientId=initial.state.patients[0].id
+    const uuid=()=>crypto.randomUUID()
+    const send=(kind:string,fields:object)=>showcaseState(userId,{kind,generation,operationId:uuid(),...fields})
+    await assert.rejects(send('issue',{patientId:uuid()}),/PATIENT_NOT_FOUND/)
+    await assert.rejects(send('revoke',{subject:uuid()}),/PATIENT_NOT_FOUND/)
+    await assert.rejects(send('archive',{patientId,id:uuid()}),/DOCUMENT_NOT_FOUND/)
+    await assert.rejects(send('issue',{patientId,userId}),/INVALID_SYNTHETIC_COMMAND/)
+    await assert.rejects(send('soap',{encounterId:uuid(),note:{id:uuid(),recordedAt:'2026-12-08T11:00:00Z',author:'enfermagem',content:{subjective:'Sintético',objective:'',assessment:'',plan:''}}}),/RECORD_NOT_FOUND/)
+    const entityId=uuid()
+    const data={kind:'agenda',appointmentKind:'consulta',notes:'Consulta sintética',status:'planejado',
+      professional:'Profissional da Vitrine',unit:'UBS Sintética',slot:{date:'2026-12-09',time:'09:00'}}
+    const write=(expectedVersion:number,patch:object={},operationId=uuid())=>send('chart',{
+      patientId,operationId,command:{operationId,entityId,expectedVersion,data:{...data,...patch}}})
+    await assert.rejects(send('chart',{patientId,command:{operationId:uuid(),entityId,expectedVersion:0,data}}),/OPERATION_CONFLICT/)
+    assert.deepEqual(await showcaseState(userId),initial)
+    await write(0)
+    const slot={date:'2026-12-10',time:'10:00'}
+    await assert.rejects(write(0,{slot}),/VERSION_CONFLICT/)
+    await assert.rejects(write(1),/NO_CHANGE/)
+    const edited=await write(1,{slot})
+    assert.deepEqual(edited.events.map(event=>event.version),[2,1])
+    assert.equal(edited.events[0].entityId,entityId)
+    assert.equal(edited.events[0].data.kind,'agenda')
+    if (edited.events[0].data.kind==='agenda')assert.deepEqual(edited.events[0].data.slot,slot)
+    for(const patch of [{unit:'Outra UBS'},{professional:'Outro profissional'},{notes:'Substituição'},{appointmentKind:'exame'}]){
+      await assert.rejects(write(2,{slot,...patch}),/APPOINTMENT_CONFLICT/)
+    }
+    assert.deepEqual(await showcaseState(userId),edited)
+    const identity={name:'Gestante Sintética Exemplo',birthDate:'1998-08-14',document:'98000000000',syntheticConsent:true}
+    await send('create',{data:identity})
+    await assert.rejects(send('create',{data:{...identity,name:'Gestante Sintética Distinta'}}),/IDENTITY_CONFLICT/)
+    const again=await send('create',{data:identity})
+    assert.equal(again.cards.length,1)
+    await assert.rejects(send('create',{data:{...identity,birthDate:'1997-08-14'}}),/IDENTITY_CONFLICT/)
+  }
+})
