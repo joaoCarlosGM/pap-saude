@@ -1,6 +1,7 @@
 'use client'
 
 import {useId, useState} from 'react'
+import {useDemo} from '../demo/DemoProvider'
 import {agendaPatient, appointmentActions, appointmentKinds, useAppointments} from '../../lib/demo-agenda'
 import {formatDemoDate} from '../../lib/demo/validation'
 import {demoAuthors, formatRecordTime} from '../../lib/registration-record'
@@ -46,7 +47,8 @@ export default function IntegratedTimeline({patient,onOpen}: {
   const filterId = useId()
   const chart = useLongitudinal()
   const target = agendaPatient(patient,useCardService()?.people)
-  const appointments = useAppointments()
+  const browserRows = useAppointments()
+  const appointments = useDemo().durable ? [] : browserRows
   const [filter,setFilter] = useState<TimelineTab | ''>('')
   const recorded: TimelineEntry[] = []
   for (const event of chart?.snapshot.events ?? []) {
