@@ -124,9 +124,11 @@ async function main(){
         await context.addInitScript(()=>sessionStorage.setItem("pap.vitrine.premium.welcome.v2","seen"));
         await context.tracing.start({screenshots:false,snapshots:false,sources:false});
         const page=await context.newPage();
+        let pageErrors = 0;
+        page.on('pageerror', () => { pageErrors++; });
         await page.clock.setFixedTime(new Date("2026-12-08T15:00:00Z"));
         page.setDefaultTimeout(25000);
-        try{await journey(page,width)}
+        try{await journey(page,width);expect(pageErrors).toBe(0)}
         catch(error){console.error(new URL(page.url()).pathname);throw error}
         finally{await context.tracing.stop({path:folder+"/private-"+width+".zip"});await context.close()}
       }

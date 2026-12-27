@@ -128,7 +128,11 @@ if (process.env.PAP_H47_TEST === '1') {
    const {capturePresentation,comparePresentation} = await import('./h47-parity');
    const output = process.env.PAP_COMMERCIAL_ARTIFACTS!;
    const left = await capturePresentation(page,baseURL!,output,'first');
-   const right = await capturePresentation(await independent.newPage(),baseURL!,output,'second');
+   const peer = await independent.newPage();
+   let peerErrors = 0;
+   peer.on('pageerror', () => { peerErrors++; });
+   const right = await capturePresentation(peer,baseURL!,output,'second');
+   expect(peerErrors, 'Unhandled application errors in the second workspace').toBe(0);
    comparePresentation(left,right);
   } finally { await independent.close(); }
  });

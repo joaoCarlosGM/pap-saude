@@ -1,3 +1,4 @@
+import {unitCivilDay} from "@/features/vitrine-premium/lib/gestational-dating";
 import {redirect} from "next/navigation";
 import type { Metadata } from "next";
 import { requireCommercialPageSession } from "@/server/demo/commercial-page-session";
@@ -12,5 +13,5 @@ export default async function Layout({ children }: {
     if (actor.mfaRequired) redirect("/primeiros-passos");
     if (!showcasePersistenceEnabled()) redirect("/comercial");
     const snapshot = await showcaseState(actor.userId);
-    return <PremiumShell snapshot={snapshot}>{children}</PremiumShell>;
+    return <PremiumShell initialDay={unitCivilDay()} snapshot={snapshot}>{children}</PremiumShell>;
 }
