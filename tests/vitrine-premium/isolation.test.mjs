@@ -65,7 +65,7 @@ const stabilityPins = Object.freeze({
  'src/features/vitrine-premium/types/meows.ts':'0593fedfe1852513d09868e69b921cc37a7932e9913174915d66d467fbca1c0b',
  'src/proxy.ts':'daef83edd49c65194b13b65d8006f74279b60d309499b7a9ba8c8b617555c7cc',
  'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
- 'src/server/demo/clinical-workspace.ts':'8231fe17ed2c3b2034944298739add56da7767ad3226403a07a27b17a57a86f5',
+ 'src/server/demo/clinical-workspace.ts':'ce80dd5de3c85e541bbce6d8bc12aeab7aaa816a3c9c3d770ab0df9ba7f2c150',
  'src/server/demo/commercial-page-session.ts':'d303353922c20bfac7a38495aa7e28a6445b67fe36d81974c2ebb49efdf06b72',
  'src/server/demo/showcase-state.ts':'f83fd2b8d530cbec5560fa8773e9251adb3fd4f0d87a1b0dbc4fd5cf583b10f0',
 })

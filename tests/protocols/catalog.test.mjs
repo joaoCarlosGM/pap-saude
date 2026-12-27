@@ -5,7 +5,7 @@ const reviewed={
  'src/features/vitrine-premium/lib/demo/motion.ts':'2d4a7db13c31bda1482ea240d44d1bc2bc968c23f3a52e8581ce7f8487b226bd',
  'src/features/vitrine-premium/types/meows.ts':'0593fedfe1852513d09868e69b921cc37a7932e9913174915d66d467fbca1c0b',
  'src/server/demo/commercial-page-session.ts':'d303353922c20bfac7a38495aa7e28a6445b67fe36d81974c2ebb49efdf06b72',
- 'src/server/demo/clinical-workspace.ts':'8231fe17ed2c3b2034944298739add56da7767ad3226403a07a27b17a57a86f5',
+ 'src/server/demo/clinical-workspace.ts':'ce80dd5de3c85e541bbce6d8bc12aeab7aaa816a3c9c3d770ab0df9ba7f2c150',
  'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
 };
 test('R03 reviewed source bytes',()=>{for(const [path,hash] of Object.entries(reviewed))assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),hash,path)});

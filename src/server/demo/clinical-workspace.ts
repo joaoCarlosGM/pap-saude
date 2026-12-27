@@ -12,8 +12,9 @@ export function localClinicalLab(env = process.env) {
     const commercial = new URL(env.PAP_H47_DATABASE_URL!)
     const clinical = new URL(env.PAP_R03_CLINICAL_URL!)
     return [iam, commercial, clinical].every(u=>u.protocol==='postgresql:' && u.hostname==='127.0.0.1' && u.password) &&
-      ['127.0.0.1:15436/pap_p0_unified_rc','127.0.0.1:25443/pap_r02_lab'].includes(iam.host+iam.pathname) &&
-      ((iam.port==='15436' && commercial.port==='15437' && clinical.port==='15438') ||
+      ['127.0.0.1:16436/pap_r03_close','127.0.0.1:15436/pap_p0_unified_rc','127.0.0.1:25443/pap_r02_lab'].includes(iam.host+iam.pathname) &&
+      ((iam.port==='16436' && commercial.port==='16437' && clinical.port==='16438') ||
+       (iam.port==='15436' && commercial.port==='15437' && clinical.port==='15438') ||
        (iam.port==='25443' && commercial.port==='25443' && clinical.port==='25444')) &&
       iam.password !== commercial.password && iam.password !== clinical.password &&
       clinical.password !== commercial.password &&

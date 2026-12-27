@@ -9,10 +9,10 @@ import assert from 'node:assert/strict'
 
 const run=(cmd,args,options={})=>execFileSync(cmd,args,{encoding:'utf8',stdio:'inherit',...options})
 const docker=(...args)=>run('docker',args,{stdio:'pipe'}).trim()
-const app=(cmd,env=process.env)=>run(process.execPath,['scripts/local/dev.mjs','--profile=p0-unified-rc',cmd],{env})
-const root='.local/r03'
+const app=(cmd,env=process.env)=>run(process.execPath,['scripts/local/dev.mjs','--profile=r03-close',cmd],{env})
+const root='.local/r03-stores'
 const image='postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea'
-const stores=[['commercial',15437],['clinical',15438]]
+const stores=[['commercial',16437],['clinical',16438]]
 async function available(port) {
   await new Promise((resolve,reject)=>{
     const s=createServer()
@@ -21,7 +21,7 @@ async function available(port) {
   })
 }
 async function store(kind,port) {
-  const name='pap-r03-'+kind
+  const name='pap-r03-close-'+kind
   const file=root+'/'+kind+'.json'
   const existing=docker('ps','-aq','--filter','name=^/'+name+'$')
   if(!existing){
@@ -57,9 +57,43 @@ async function store(kind,port) {
 async function start(){
   assert(!process.env.DATABASE_URL && !process.env.PAP_ADMIN_BETA_ONLY && !process.env.PAP_H47_DATABASE_URL_FILE)
   assertDockerEndpoint(process.env.DOCKER_HOST||JSON.parse(docker('context','inspect'))[0].Endpoints.docker.Host)
-  await available(3600)
+  const action=process.argv[2]??'start'
+  assert(['check','start','stop','diagnose','mail'].includes(action))
+  if(action==='mail')return run(process.execPath,['scripts/local/dev.mjs','--profile=r03-close','mail',...process.argv.slice(3)])
+  if(action==='stop'||action==='diagnose'){
+    const owned=[]
+    for(const [kind,port] of stores){
+      const name='pap-r03-close-'+kind
+      if(!docker('ps','-aq','--filter','name=^/'+name+'$'))continue
+      const [c]=JSON.parse(docker('inspect',name))
+      const file=root+'/'+kind+'.json'
+      assert(lstatSync(root).isDirectory() && lstatSync(file).isFile())
+      const id=JSON.parse(readFileSync(file,'utf8')).id
+      assert.match(id,/^[0-9a-f]{64}$/)
+      assert.equal(c.Config.Labels['pap.r03'],id)
+      assert.equal(c.Config.Image,image)
+      assert.deepEqual(c.HostConfig.PortBindings,{'5432/tcp':[{HostIp:'127.0.0.1',HostPort:String(port)}]})
+      console.log(kind,port,c.State.Status)
+      if(c.State.Running)owned.push(c.Id)
+    }
+    if(action==='stop'){
+      app('stop')
+      for(const id of owned)docker('stop',id)
+    }
+    return
+  }
+  assert.equal(process.arch,'x64')
+  assert.equal(process.platform,'linux')
+  assert.equal(process.versions.node.split('.')[0],'24')
+  console.log('Node',process.version,'npm',run('npm',['--version'],{stdio:'pipe'}).trim(),'Compose',docker('compose','version','--short'))
+  assert.equal(docker('version','--format','{{.Server.Arch}}'),'amd64')
+  await available(3860)
+  for(const [kind,port] of [['iam',16436],...stores]){
+    const name=kind==='iam'?'pap-r03-close-db':'pap-r03-close-'+kind
+    if(!docker('ps','-aq','--filter','name=^/'+name+'$'))await available(port)
+  }
   if(process.argv[2]==='check'){
-    console.log('Docker local e porta 3600 livre neste instante. Nenhum serviço iniciado.')
+    console.log('Docker local e porta 3860 livre neste instante. Nenhum serviço iniciado.')
     return
   }
   assert(process.stdin.isTTY,'Use um terminal interativo.')
