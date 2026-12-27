@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npx prisma generate && npx next typegen && npx tsc --noEmit && npm run lint
       - run: node scripts/security/guard-f04-ci-workflow.mjs && node --test tests/security/f04-ci-workflow.test.mjs tests/premium-unified/ci-policy.test.mjs
+      - run: node --test tests/stability/oci-review.test.mjs
       - run: npm run test:beta1:unit
       - run: npx tsx --test tests/h47/*test.* tests/stability/identity.test.mjs tests/vitrine-premium/*.test.mjs tests/clinical/meows-{engine,policy}.test.ts
       - run: bash scripts/stability/restore.sh
@@ -36,3 +37,18 @@ jobs:
       - run: bash scripts/stability/image-inventory.sh "$REVIEW_SHA"
       - run: npx playwright install --with-deps chromium
       - run: PAP_H47_TEST=1 PAP_COMMERCIAL_GREP="H47 canonical" PAP_H47_WEB_IMAGE="pap-admin-beta-web:$REVIEW_SHA" node tests/beta1/run-isolated.mjs commercial-browser
+      - name: Seal isolated OCI review bundle
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 8 && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends skopeo
+          bash scripts/stability/seal-review.sh
+      - name: Retain encrypted review only
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 8 && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r03-encrypted-${{ env.REVIEW_SHA }}
+          path: ${{ runner.temp }}/r03-${{ env.REVIEW_SHA }}.cms
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error

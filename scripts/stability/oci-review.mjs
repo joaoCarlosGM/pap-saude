@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {createReadStream,readFileSync,writeFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {execFileSync} from 'node:child_process'
+
+const sha = bytes => 'sha256:'+createHash('sha256').update(bytes).digest('hex')
+async function hash(path) {
+  const digest=createHash('sha256')
+  let size=0
+  for await(const chunk of createReadStream(path)){digest.update(chunk);size+=chunk.length}
+  return {digest:'sha256:'+digest.digest('hex'),size}
+}
+const json = path => JSON.parse(readFileSync(path,'utf8'))
+export async function verifyLayout(root,revision,localId) {
+  assert.match(revision,/^[a-f0-9]{40}$/)
+  async function blob(desc,parse=true){
+    assert.match(desc.digest,/^sha256:[a-f0-9]{64}$/)
+    const file=join(root,'blobs','sha256',desc.digest.slice(7))
+    assert.deepEqual(await hash(file),{digest:desc.digest,size:desc.size})
+    if(parse)return json(file)
+  }
+  const indexFile=join(root,'index.json')
+  const index=json(indexFile)
+  assert.equal(index.schemaVersion,2)
+  assert.equal(index.manifests.length,1)
+  const [platform]=index.manifests
+  assert.equal(platform.mediaType,'application/vnd.oci.image.manifest.v1+json')
+  const manifest=await blob(platform)
+  assert.equal(manifest.schemaVersion,2)
+  assert.equal(manifest.config.digest,localId)
+  const config=await blob(manifest.config)
+  assert.equal(config.config.Labels['org.opencontainers.image.revision'],revision)
+  assert.equal(config.os+'/'+config.architecture,'linux/amd64')
+  assert.ok(manifest.layers.length>0)
+  assert.equal(config.rootfs.diff_ids.length,manifest.layers.length)
+  for(const layer of manifest.layers)await blob(layer,false)
+  return {indexDigest:sha(readFileSync(indexFile)),platformManifest:platform.digest,localId,platform:'linux/amd64',created:config.created}
+}
+
+async function review([mode,dir,commit]){
+  assert.ok(['create','verify'].includes(mode))
+  assert.match(commit,/^[a-f0-9]{40}$/)
+  const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
+  assert.equal(git('rev-parse','HEAD'),commit)
+  const target=join(dir,'manifesto-release.json')
+  const baseline=mode==='verify'?json(target):null
+  const build=baseline?.build??process.env.GITHUB_RUN_ID
+  assert.match(build,/^\d+$/)
+  const report={commit,tree:git('rev-parse','HEAD^{tree}'),build,files:{},images:{}}
+  for(const name of ['package-lock.json','docker/migrator/package-lock.json','prisma/schema.prisma','deploy/h47/synthetic-schema.sql','scripts/stability/002-workspace-audit.sql']){
+    report.files[name]=(await hash(name)).digest
+  }
+  report.database=git('ls-tree','HEAD','prisma/migrations').split(/\s+/)[2]
+  for(const kind of ['web','migrator','tools']){
+    const id=readFileSync(join(dir,kind+'.id'),'utf8').split(' ')[0]
+    const image=await verifyLayout(join(dir,kind),commit,id)
+    const sbom=join(dir,kind+'.cdx.json')
+    assert.equal(json(sbom).bomFormat,'CycloneDX')
+    assert.ok(json(sbom).components.length)
+    report.images[kind]={...image,sbom:(await hash(sbom)).digest,registryDigest:null}
+  }
+  if(baseline)assert.deepEqual(report,baseline)
+  else writeFileSync(target,JSON.stringify(report,null,2)+'\n',{flag:'wx'})
+  console.log(JSON.stringify(report))
+}
+if(process.argv[1] && import.meta.filename===process.argv[1])await review(process.argv.slice(2))
