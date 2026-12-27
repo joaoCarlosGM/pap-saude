@@ -67,9 +67,9 @@ async function login(page: Page, email: string, password: string) {
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
 }
 async function capture(page: Page, name: string) {
-  await mkdir("docs/evidence/missao-04-c", { recursive: true });
+  await mkdir(".test-audit/missao-04-c", { recursive: true });
   await page.screenshot({
-    path: `docs/evidence/missao-04-c/${name}.png`,
+    path: `.test-audit/missao-04-c/${name}.png`,
     fullPage: true,
     mask: [
       page.locator("input"),
@@ -197,7 +197,7 @@ test("recipient accepts by fragment, waits after verified MFA without repeating 
       await capture(page, `espera-${width}-${colorScheme}`);
     }
   await writeFile(
-    "docs/evidence/missao-04-c/performance.json",
+    ".test-audit/missao-04-c/performance.json",
     JSON.stringify(
       {
         environment:
