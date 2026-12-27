@@ -67,7 +67,7 @@ const stabilityPins = Object.freeze({
  'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
  'src/server/demo/clinical-workspace.ts':'8231fe17ed2c3b2034944298739add56da7767ad3226403a07a27b17a57a86f5',
  'src/server/demo/commercial-page-session.ts':'d303353922c20bfac7a38495aa7e28a6445b67fe36d81974c2ebb49efdf06b72',
- 'src/server/demo/showcase-state.ts':'e503d2ade183ba0dbdc8abba6e44ce8a665a90f599bdc4cd38222bf4117605d8',
+ 'src/server/demo/showcase-state.ts':'f83fd2b8d530cbec5560fa8773e9251adb3fd4f0d87a1b0dbc4fd5cf583b10f0',
 })
 function verifyStabilityBytes(path,bytes){
  assert.equal(createHash('sha256').update(bytes).digest('hex'),stabilityPins[path],path)

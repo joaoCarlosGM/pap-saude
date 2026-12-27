@@ -15,11 +15,11 @@ export async function setup() {
   assert.equal(row.name,"pap_r02_lab");
   await bootstrapSystemIam();
 }
-export async function actor(role: "PROFESSIONAL" | "COMMERCIAL" | "PAP_ADMIN" = "PROFESSIONAL") {
+export async function actor(role: "PROFESSIONAL" | "COMMERCIAL" | "PAP_ADMIN" = "PROFESSIONAL", sharedUnit?: string) {
  const user = await db.user.create({ data: { email: `${randomUUID()}@synthetic.invalid`, displayName: "Pessoa sintética" } });
  const pap = await db.organization.create({ data: { name: "PAP sintético", type: "PAP", status: "ACTIVE" } });
  const city = await db.organization.create({ data: { name: "Município sintético", type: "MUNICIPALITY", status: "ACTIVE", parentId: pap.id } });
- const unit = await db.organization.create({ data: { name: "UBS sintética", type: "HEALTH_UNIT", status: "ACTIVE", parentId: city.id } });
+ const unit = sharedUnit ? await db.organization.findUniqueOrThrow({where:{id:sharedUnit}}) : await db.organization.create({ data: { name: "UBS sintética", type: "HEALTH_UNIT", status: "ACTIVE", parentId: city.id } });
  await db.membership.create({ data: { userId: user.id, organizationId: unit.id, status: "ACTIVE" } });
  await assignSystemRole({ userId: user.id, roleKey: role, ...(role === "PROFESSIONAL" ? { organizationId: unit.id } : {}) });
  const session = await createSession({ userId: user.id });

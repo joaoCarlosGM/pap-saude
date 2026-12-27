@@ -50,6 +50,7 @@ async function store(kind,port) {
   }
   if(!existing)sql("CREATE ROLE pap_h47_runtime LOGIN PASSWORD '"+config.runtime+"';\n"+readFileSync('deploy/h47/synthetic-schema.sql','utf8'))
   assert.equal(sql('SELECT version FROM h47_showcase.contract'),'1')
+  sql(readFileSync('scripts/stability/002-workspace-audit.sql','utf8'))
   return 'postgresql://pap_h47_runtime:'+config.runtime+'@127.0.0.1:'+port+'/pap_h47_showcase'
 }
 

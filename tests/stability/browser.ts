@@ -26,6 +26,8 @@ async function journey(page:Page,width:number) {
   await page.goto(origin+"/vitrine/registro");
   {
     await page.locator("[data-demo-ready=true]").waitFor({state:"attached"});
+    await page.keyboard.press("Tab");
+    expect(await page.evaluate(()=>document.activeElement!==document.body)).toBe(true);
     await click("Cadastro manual");
     await page.getByLabel("CPF sintético",{exact:true}).fill("98000000413");
   }
@@ -99,7 +101,7 @@ async function main(){
       new Promise<void>(resolve=>server.stdout.on("data",data=>{if(String(data).includes("Ready"))resolve()}))]);
     const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||"/usr/bin/chromium",args:["--no-sandbox"]});
     try {
-      for(const demo of commercial?[true]:[true,false]) for(const width of [1440,375]){
+      for(const demo of commercial?[true]:[true,false]) for(const width of [1440,768,375]){
         folder=".test-audit/"+(before?"before":demo?"commercial":"professional");
         await mkdir(folder,{recursive:true});
         const user=await actor(demo?"COMMERCIAL":"PROFESSIONAL");
@@ -107,12 +109,13 @@ async function main(){
         await context.route("**/*",route=>new URL(route.request().url()).origin===origin?route.continue(commercial?{headers:{...route.request().headers(),"x-pap-beta-proxy-token":proxyToken}}:{}):route.abort());
         await context.addCookies([{name:"pap_session",value:user.session.token,url:origin,httpOnly:true}]);
         await context.addInitScript(()=>sessionStorage.setItem("pap.vitrine.premium.welcome.v2","seen"));
+        await context.tracing.start({screenshots:false,snapshots:false,sources:false});
         const page=await context.newPage();
         await page.clock.setFixedTime(new Date("2026-12-08T15:00:00Z"));
         page.setDefaultTimeout(25000);
         try{await journey(page,width)}
         catch(error){console.error(new URL(page.url()).pathname);throw error}
-        finally{await context.close()}
+        finally{await context.tracing.stop({path:folder+"/private-"+width+".zip"});await context.close()}
       }
     } finally {await browser.close()}
   } finally {server.kill()}

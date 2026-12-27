@@ -126,8 +126,15 @@ async function workspace(userId: string, input?: unknown,
   const command = input === undefined ? undefined : request.safeParse(input)
   if (command && !command.success) throw new ShowcaseStateError(400, 'INVALID_SYNTHETIC_COMMAND')
   const change = command?.data
-  const scope = checksum('pap-h47-showcase:' + userId)
-  const client = await pool(userId.startsWith('clinical:')).connect()
+  // Only requireWorkspaceSession can construct the clinical subject.
+  const clinical = userId.startsWith('clinical:')
+  const parts = userId.split(':')
+  if (clinical && (parts.length !== 3 || !parts[1] || !parts[2] || change?.kind === 'reset')) {
+    throw new ShowcaseStateError(403, 'ACCESS_DENIED')
+  }
+  const actorHash = checksum('pap-r03-actor:' + userId)
+  const scope = clinical ? checksum('pap-r03-unit:' + parts[1]) : checksum('pap-h47-showcase:' + userId)
+  const client = await pool(clinical).connect()
   try {
     await client.query('BEGIN')
     const { rows: [contract] } = await client.query(
@@ -135,13 +142,18 @@ async function workspace(userId: string, input?: unknown,
     if (contract?.version !== 1 || contract.database !== 'pap_h47_showcase' || contract.role !== 'pap_h47_runtime') {
       throw new ShowcaseStateError(503, 'SYNTHETIC_STORE_UNAVAILABLE')
     }
-    await client.query("SELECT set_config('pap.h47_scope', $1, true)", [scope])
+    await client.query("SELECT set_config('pap.h47_scope', $1, true),set_config('pap.r03_actor', $2, true)", [scope,actorHash])
+    if (localClinicalLab()) {
+      const audit = await client.query(`SELECT 1 FROM pg_trigger WHERE tgrelid='h47_showcase.workspaces'::regclass
+        AND tgname='log_revision' AND tgenabled IN ('O','A') AND NOT tgisinternal`)
+      if (!audit.rowCount) throw new ShowcaseStateError(503, 'SYNTHETIC_STORE_UNAVAILABLE')
+    }
     await client.query(`INSERT INTO h47_showcase.workspaces(scope, generation, state)
       VALUES ($1, $2, $3) ON CONFLICT (scope) DO NOTHING`, [scope, randomUUID(), fixture()])
     let { rows: [row] } = await client.query<Workspace>(`SELECT generation,revision,state,operations,cards,events
       FROM h47_showcase.workspaces WHERE scope=$1 FOR UPDATE`, [scope])
     if (change) {
-      const fingerprint = checksum(JSON.stringify(change))
+      const fingerprint = checksum((clinical ? actorHash : '') + JSON.stringify(change))
       const prior = row.operations[change.operationId]
       if (prior && prior !== fingerprint) throw new ShowcaseStateError(409, 'SYNTHETIC_OPERATION_CONFLICT')
       if (!prior) {
