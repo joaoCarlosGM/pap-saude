@@ -83,6 +83,7 @@ try{
       psql(`CREATE ROLE pap_h47_runtime LOGIN PASSWORD '${syntheticPassword}';`);
       psql(readFileSync('deploy/h47/synthetic-schema.sql','utf8'));
       psql(readFileSync('scripts/stability/003-clinical.sql','utf8'));
+      psql(readFileSync('scripts/stability/004-longitudinal.sql','utf8'));
       const syntheticPort = JSON.parse(docker(['inspect','--format','{{json .NetworkSettings.Ports}}',showcaseContainer]))['5432/tcp'][0].HostPort;
       syntheticEnv = {
         PAP_H47_SYNTHETIC_ENABLED: '1',

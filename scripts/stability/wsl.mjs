@@ -52,6 +52,7 @@ async function store(kind,port) {
   assert.equal(sql('SELECT version FROM h47_showcase.contract'),'1')
   sql(readFileSync('scripts/stability/002-workspace-audit.sql','utf8'))
   sql(readFileSync('scripts/stability/003-clinical.sql','utf8'))
+  sql(readFileSync('scripts/stability/004-longitudinal.sql','utf8'))
   return 'postgresql://pap_h47_runtime:'+config.runtime+'@127.0.0.1:'+port+'/pap_h47_showcase'
 }
 

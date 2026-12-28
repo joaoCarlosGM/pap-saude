@@ -55,6 +55,10 @@ test('no root operational route literal in synthetic components; only explicit C
 })
 // Exact R03 changes. New handlers are pinned as well as historical routes.
 const stabilityPins = Object.freeze({
+ 'src/features/vitrine-premium/lib/demo/persistence.ts':'537fa3700560192eae3bce1385c0e9238243ace4b45ac03e9c3235a16fee7830',
+ 'src/features/vitrine-premium/components/configuracoes/ProfileSettings.tsx':'a7b5715a31cfcea8766c2a08ad8d6c0546bc9ecec1bdea6a57e48884a7e65b36',
+ 'src/server/demo/workspace-longitudinal.ts':'778e00a2f4077612f10448c6394f61ea18ea6d05201f1c5868b4ec364d2d4c8b',
+ 'scripts/stability/004-longitudinal.sql':'d53043eb3223b550d7cd6e9429bf37b234a384c7a5ad98e96fc47352a36cdcc3',
  'src/server/vital-signs/vital-signs.service.ts':'3032f1d4f1866ce2149b5d299a440a354d6267baea3746cdd0c7204093412e7f',
  'src/server/obstetric-data/obstetric-data.types.ts':'02e5243954d3f22dec8427f61de8c111828bed33d8d13e84c04f9f307f699745',
  'src/server/obstetric-data/obstetric-data.service.ts':'f4138cf7abce555a0e8affce013a39619b4aa1fd8e4b9794a12fa14d5a5276dd',
@@ -64,13 +68,13 @@ const stabilityPins = Object.freeze({
  'prisma/schema.prisma':'663e1d7523d62f8f60249b6210bd0f7ed010616bea716d24f8126e41d88eb6fa',
  'deploy/admin-beta/migration-manifest.json':'aba3d1db8c5c4e30835d90cf507f1027a381265627f9182098740014255dd606',
  'src/server/registration-repository.ts':'7da5268d1a260a0959d4ffa9c40b439029bd97dc1ab04e8501eb95d0c68edba0',
- 'src/server/demo/workspace-records.ts':'8f4f186809158236ea1cdf075d5005e4da15ba19d5b105fe385bd1417eba645f',
+ 'src/server/demo/workspace-records.ts':'8ad5fb72e128b3ff9b917a75620e947553f85cf4a54406d7167168f3008b2c91',
  'src/server/demo/workspace-commit.ts':'6e4de8e69a21c40462810492fc63e4f8b7af6b67f1a29f95b610acc815b3b39f',
  'src/lib/obstetric-observation.ts':'e5a528a4e10592b17fadd288dec47c232e4e496e9babbf609ec824c4d2bd9da8',
  'scripts/stability/003-clinical.sql':'5dbd7b55ab92e4343f53a397da6e8032a9b495d57ea6464564ab23ead3c8cb79',
  'prisma/migrations/20261228010000_r03_observations/migration.sql':'2d5433d0e8f1989c9f40a387451d97491b4f5374d9d4714fac01e31f08555bb1',
  'src/app/selecionar-ubs/UnitPicker.tsx':'0a77f80915568e9a0294b322121276ff99062fe8010f1bd609a73b16bdc1201a',
- 'src/features/vitrine-premium/components/demo/DemoProvider.tsx':'9b25a0fc04197df02f151eeeee81af1bc8a82c8dddb1b5c6ea5a4aebcde94869',
+ 'src/features/vitrine-premium/components/demo/DemoProvider.tsx':'077ab7672a66cc149c9743818f98745e143af7533c97f2dd1a5ddb54a1e00317',
  'src/app/(showcase)/vitrine/pacientes/[id]/page.tsx':'0570ca7f9307f5f51cdcd2e5939cc1a7846228b473ab878d639946c39c97d708',
  'src/app/(showcase)/vitrine/layout.tsx':'f04bd6a9e5afc124135863eab47e1c744f2d257f10f638db72418522a21db050',
  'src/app/selecionar-ubs/page.tsx':'ea9b9b0b9cafadb4b34c2ce5f5019edd722ccc0713600f7056412b3a76aa6139',
@@ -106,7 +110,7 @@ const stabilityPins = Object.freeze({
  'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
  'src/server/demo/clinical-workspace.ts':'39ce9c53fe4335efe3b596890f0ab9f41bdebd629a325b160cde9b23dba59a04',
  'src/server/demo/commercial-page-session.ts':'295317b220196ba1b49525a113130fe57e94db643c8d3a49f3e5aadc7d7850cd',
- 'src/server/demo/showcase-state.ts':'c111eab91dedeafc5f7a87670eb328f569c1aa6093db15524c70d0b1f7b3a044',
+ 'src/server/demo/showcase-state.ts':'41ba667cd1204559792b3ba5eb0ca3baecbf4a50568224fd9a6e202323e1671b',
 })
 function verifyStabilityBytes(path,bytes){
  assert.equal(createHash('sha256').update(bytes).digest('hex'),stabilityPins[path],path)

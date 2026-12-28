@@ -20,6 +20,7 @@ SQL
 printf "CREATE ROLE pap_h47_runtime LOGIN PASSWORD '%s';\n" "$(openssl rand -hex 32)" | sql postgres
 sql pap_h47_showcase <deploy/h47/synthetic-schema.sql
 sql pap_h47_showcase <scripts/stability/003-clinical.sql
+sql pap_h47_showcase <scripts/stability/004-longitudinal.sql
 sql pap_h47_showcase <<'SQL'
 INSERT INTO h47_showcase.workspaces(scope,generation,state) VALUES (repeat('a',64),gen_random_uuid(),'{"synthetic":true}');
 SQL

@@ -28,6 +28,7 @@ type DemoContext = {
   appendNote: (encounterId: string, note: SoapNote) => Promise<void>
   reset: () => Promise<void>
   durable: boolean
+  saveProfile: (patch: Partial<DemoProfile>) => Promise<void>
   updateProfile: (patch: Partial<DemoProfile>) => void
   mainMenuOpen: boolean
   conversationMenuOpen: boolean
@@ -275,6 +276,10 @@ export function DemoProvider({ children, snapshot, initialDay }: { initialDay: s
       try { writeDemoPhoto('') } catch {}
       await resetAppointments().catch(() => {})
       window.dispatchEvent(new Event('pap:vitrine-reset'))
+    },
+    async saveProfile(patch){
+      if(!snapshot)throw Error('PROFILE_STORE_UNAVAILABLE')
+      await persist({kind:'profile',data:editDemoProfile(state.profile,patch),operationId:crypto.randomUUID()})
     },
     updateProfile: patch => setState(current => ({ ...current, profile: editDemoProfile(current.profile, patch) })),
     mainMenuOpen, conversationMenuOpen,

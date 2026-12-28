@@ -1,3 +1,4 @@
+import {readChart,writeChart,readProfile,writeProfile} from './workspace-longitudinal'
 import {createWorkspacePatient,hydratePatients,patientProjection} from './workspace-records'
 import {workspaceCommit} from './workspace-commit'
 import {appendWorkspaceNote,saveWorkspaceRegistration,readWorkspaceRecords,workspacePayload} from './workspace-records'
@@ -33,6 +34,11 @@ const request = z.discriminatedUnion('kind', [
   }).strict() }),
   z.strictObject({ ...identity, kind: z.literal('soap'), encounterId: z.uuid(), note: soapNote }),
   z.strictObject({ ...identity, kind: z.literal('reset') }),
+  z.strictObject({ ...identity, kind:z.literal('profile'),data:z.strictObject({
+    name:z.string().trim().min(1).max(100),email:z.string().max(100),phone:z.string().max(100),
+    profession:z.string().max(100),professionalRegistration:z.string().max(100),initials:z.string().max(100),
+    municipality:z.string().max(100),uf:z.string().max(2),unit:z.string().max(160),
+  }) }),
   z.strictObject({ ...identity, kind: z.literal('create'), data: reviewPatientInput }),
   z.strictObject({ ...identity, kind: z.literal('issue'), patientId: z.string().max(80) }),
   z.strictObject({ ...identity, kind: z.literal('revoke'), subject: z.uuid() }),
@@ -159,7 +165,12 @@ async function workspace(userId: string, input?: unknown,
     const [row] = await client.$queryRaw<Workspace[]>`SELECT generation,revision,state,operations,cards,events
       FROM h47_showcase.workspaces WHERE scope=${scope} FOR UPDATE`
     await client.$queryRaw`SELECT set_config('pap.generation',${row.generation},true)`
+    const baseProfile=row.state.profile
+    const history=row.events
+    row.state.profile=await readProfile(client)??baseProfile
+    row.events=[...await readChart(client),...history]
     const refs=await hydratePatients(client,scope,row.state.patients)
+    const historicalVisits=structuredClone(row.state.encounters)
     const relational=await readWorkspaceRecords(client,scope,row.state.encounters)
     if (change) {
       const fingerprint = checksum((clinical ? actorHash : '') + JSON.stringify(change))
@@ -167,6 +178,7 @@ async function workspace(userId: string, input?: unknown,
       if (prior && prior !== fingerprint) throw new ShowcaseStateError(409, 'SYNTHETIC_OPERATION_CONFLICT')
       if (!prior) {
         if (row.generation !== change.generation) throw new ShowcaseStateError(409, 'SYNTHETIC_GENERATION_CHANGED')
+        let changedPatient:string|undefined
         if (change.kind === 'reset') {
           refs.clear()
           relational.clear()
@@ -177,7 +189,10 @@ async function workspace(userId: string, input?: unknown,
           row.events = []
         } else {
           if (Object.keys(row.operations).length >= 250) throw new ShowcaseStateError(409, 'SYNTHETIC_WORKSPACE_LIMIT')
-          if (change.kind === 'registration') {
+          if(change.kind==='profile'){
+            row.state.profile=editDemoProfile(baseProfile,change.data)
+            await writeProfile(client,row.state.profile,row.revision+1)
+          }else if (change.kind === 'registration') {
             // Persist only a verified fixture identity or an explicitly fictitious identifier.
             const { cpf, nomeCompleto, dataNascimento } = change.data
             const existing = row.state.patients.find(patient => normalizeIdentifier(patient.cpf) === normalizeIdentifier(cpf))
@@ -199,6 +214,7 @@ async function workspace(userId: string, input?: unknown,
             const visit=row.state.encounters.at(-1)!
             const record=await saveWorkspaceRegistration(client,scope,visit,row.revision+1,payload)
             relational.set(visit.id,record.encounterId)
+            changedPatient=visit.paciente.id
             refs.set(visit.paciente.id,record.patientId)
           } else if (change.kind === 'create') {
             const patient = row.state.patients.find(item => normalizeIdentifier(item.cpf) === change.data.document)
@@ -206,6 +222,7 @@ async function workspace(userId: string, input?: unknown,
               throw new ShowcaseStateError(409, 'SYNTHETIC_IDENTITY_CONFLICT')
             }
             const patientId = patient?.id ?? 'demo-patient-' + row.state.next
+            changedPatient=patientId
             refs.set(patientId,await createWorkspacePatient(client,scope,change.data))
             if (!patient) row.state = addSyntheticIdentity(row.state, showcaseIdentity({
               id: patientId, nome: change.data.name, dataNascimento: change.data.birthDate, cpf: change.data.document,
@@ -230,6 +247,7 @@ async function workspace(userId: string, input?: unknown,
             if (change.command.operationId !== change.operationId) throw new ShowcaseStateError(400, 'SYNTHETIC_OPERATION_CONFLICT')
             row.events = appendShowcaseChart(row.events, row.state, change.patientId, change.command,
               await listShowcaseDocuments(client, scope, row.generation))
+            await writeChart(client,row.events[0],row.revision+1)
           } else {
             const encounter = row.state.encounters.find(item => item.id === change.encounterId)
             if (!encounter?.registration || change.operationId !== change.note.id) {
@@ -239,21 +257,25 @@ async function workspace(userId: string, input?: unknown,
             const validated = chartData.safeParse({ kind: 'soap', encounterId: encounter.id, author: note.author, content: note.content })
             if (!validated.success) throw new ShowcaseStateError(400, 'INVALID_SYNTHETIC_SOAP')
             const key=relational.get(encounter.id)
-            if(key) await appendWorkspaceNote(client,key,row.revision+1,note)
+            await appendWorkspaceNote(client,key??encounter.id,row.revision+1,note,!key)
             encounter.registration.soapNotes = [...encounter.registration.soapNotes ?? [], note]
           }
         }
         row.operations[change.operationId] = fingerprint
         row.revision++
-        const persisted={...row.state,patients:patientProjection(row.state.patients,refs),encounters:row.state.encounters.filter(e=>!relational.has(e.id))}
+        const persisted={...row.state,profile:change.kind==='reset'?row.state.profile:baseProfile,patients:await patientProjection(client,row.state.patients,refs,row.revision,changedPatient),encounters:change.kind==='reset'?row.state.encounters:historicalVisits}
         const [stored] = await client.$queryRaw<Workspace[]>`UPDATE h47_showcase.workspaces
           SET generation=${row.generation}::uuid,revision=${row.revision}::int,state=${JSON.stringify(persisted)}::jsonb,
           operations=${JSON.stringify(row.operations)}::jsonb,cards=${JSON.stringify(row.cards)}::jsonb,
-          events=${JSON.stringify(row.events)}::jsonb WHERE scope=${scope} RETURNING generation,revision,state,operations,cards,events`
+          events=${JSON.stringify(change.kind==='reset'?[]:history)}::jsonb WHERE scope=${scope} RETURNING generation,revision,state,operations,cards,events`
         if(!stored) throw new ShowcaseStateError(409,'SYNTHETIC_WORKSPACE_CONFLICT')
         Object.assign(row,stored)
+        if(change.kind!=='reset'){
+          row.state.profile=await readProfile(client)??baseProfile
+          row.events=[...await readChart(client),...history]
+        }
         await hydratePatients(client,scope,row.state.patients)
-        if(relational.size) await readWorkspaceRecords(client,scope,row.state.encounters)
+        if(change.kind!=='reset') await readWorkspaceRecords(client,scope,row.state.encounters)
       }
     }
     if (resource) await resource(client, scope, row)

@@ -220,3 +220,63 @@ test('R32 explicit session scope, stale writes and revoked unit isolation',async
   assert.deepEqual(await showcaseState((await requireWorkspaceSession(token)).userId),state)
   assert.equal(await db.auditEvent.count({where:{sessionId:first.session.session.id,actorUserId:first.user.id,action:'CLINICAL_UNIT_SELECTED'}}),3)
 })
+
+test('P01 profile is private within the same unit and revocation serializes with writes', async t=>{
+  await setup()
+  t.after(()=>db.$disconnect())
+  const a=await actor(),peer=await actor('PROFESSIONAL',a.unit.id)
+  const token=a.session.token
+  const initial=await withWorkspaceSession(token,s=>showcaseState(s.userId))
+  const command={kind:'profile',operationId:crypto.randomUUID(),generation:initial.generation,
+    data:{...initial.state.profile,name:'Perfil Sintético'}}
+  const saved=await withWorkspaceSession(token,async s=>{
+    // A distinct connection attempts the real revocation inside a bounded transaction.
+    await assert.rejects(db.$transaction(async tx=>{
+      await tx.$executeRaw`SET LOCAL lock_timeout='250ms'`
+      await tx.$executeRaw`UPDATE memberships SET status='SUSPENDED' WHERE "userId"=${a.user.id}`
+    }), (e:unknown)=>JSON.stringify(e).includes('55P03')||String(e).includes('lock timeout'))
+    return showcaseState(s.userId,command)
+  })
+  assert.equal(saved.state.profile.name,command.data.name)
+  assert.deepEqual(await withWorkspaceSession(token,s=>showcaseState(s.userId)),saved)
+  const readPeer=()=>withWorkspaceSession(peer.session.token,s=>showcaseState(s.userId))
+  const before=await readPeer()
+  assert.equal(before.generation,saved.generation)
+  assert.deepEqual(before.state.profile,initial.state.profile)
+  assert.equal((await db.membership.updateMany({where:{userId:a.user.id},data:{status:'SUSPENDED'}})).count,1)
+  let invoked=false
+  await assert.rejects(withWorkspaceSession(token,s=>{
+    invoked=true
+    return showcaseState(s.userId,{...command,operationId:crypto.randomUUID()})
+  }),{status:403})
+  assert.equal(invoked,false)
+  assert.deepEqual(await readPeer(),before)
+})
+
+test('P01 SOAP appends to a historical visit without rewriting the original snapshot',async t=>{
+  await setup()
+  t.after(()=>db.$disconnect())
+  assert.ok(localClinicalLab())
+  const seed=await actor('COMMERCIAL'), owner=await actor('COMMERCIAL')
+  const {state}=await showcaseState(seed.user.id)
+  const visit=state.encounters[0]
+  visit.id=crypto.randomUUID()
+  const generation=crypto.randomUUID()
+  const {createHash}=await import('node:crypto')
+  const scope=createHash('sha256').update('pap-h47-showcase:'+owner.user.id).digest('hex')
+  const {Client}=await import('pg')
+  const client=new Client({connectionString:process.env.PAP_H47_DATABASE_URL})
+  await client.connect()
+  try{
+    await client.query("SELECT set_config('pap.h47_scope',$1,false),set_config('pap.generation',$2,false)",[scope,generation])
+    await client.query('INSERT INTO h47_showcase.workspaces(scope,generation,state) VALUES ($1,$2,$3)',[scope,generation,state])
+    const operationId=crypto.randomUUID()
+    const command={kind:'soap',generation,operationId,encounterId:visit.id,note:{id:operationId,
+      author:'enfermagem',recordedAt:new Date().toISOString(),content:{subjective:'Nota sintética',objective:'',assessment:'',plan:''}}}
+    const after=await withWorkspaceSession(owner.session.token,s=>showcaseState(s.userId,command))
+    assert.equal(after.state.encounters[0].registration?.soapNotes?.at(-1)?.id,operationId)
+    assert.deepEqual(await showcaseState(owner.user.id,command),after)
+    assert.deepEqual((await client.query('SELECT state FROM h47_showcase.workspaces WHERE scope=$1',[scope])).rows[0].state,state)
+    assert.equal((await client.query('SELECT id FROM h47_showcase.encounter_notes WHERE historical_id=$1',[visit.id])).rowCount,1)
+  }finally{await client.end()}
+})

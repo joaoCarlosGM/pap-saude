@@ -33,6 +33,7 @@ test('H47 persists and isolates synthetic activity, handles retries and resets a
     psql("CREATE ROLE pap_h47_runtime LOGIN PASSWORD '" + runtimePassword + "';")
     psql(readFileSync('deploy/h47/synthetic-schema.sql', 'utf8'))
     psql(readFileSync('scripts/stability/003-clinical.sql', 'utf8'))
+    psql(readFileSync('scripts/stability/004-longitudinal.sql', 'utf8'))
     const port = JSON.parse(docker(['inspect', '--format', '{{json .NetworkSettings.Ports}}', container]))['5432/tcp'][0].HostPort
     process.env.PAP_H47_DATABASE_URL = 'postgresql://pap_h47_runtime:' + runtimePassword + '@127.0.0.1:' + port + '/pap_h47_showcase'
 

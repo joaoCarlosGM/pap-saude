@@ -8,12 +8,14 @@ import {
 
 import ProfileAvatar from "./ProfileAvatar"
 import ProfilePhotoEditor from "./ProfilePhotoEditor"
-import { useState } from "react"
+import { useState, useSyncExternalStore } from "react"
 import { useDemo } from "@/features/vitrine-premium/components/demo/DemoProvider"
 import { Button } from "@/features/vitrine-premium/components/ui/button"
 import Input from "@/features/vitrine-premium/components/ui/Input"
 
 import type { UserProfileSettings } from "@/features/vitrine-premium/types/configuracao"
+
+const subscribe = () => () => {}
 
 type Props = {
   profile: UserProfileSettings
@@ -26,8 +28,11 @@ export default function ProfileSettings({
   profile,
   onChange,
 }: Props) {
+  const ready=useSyncExternalStore(subscribe,()=>true,()=>false)
   const [saved,setSaved]=useState(false)
-  const {state,updateProfile,requestReset}=useDemo()
+  const [failed,setFailed]=useState(false)
+  const [saving,setSaving]=useState(false)
+  const {state,updateProfile,saveProfile,requestReset}=useDemo()
   function updateField(
     field: keyof UserProfileSettings,
     value: string,
@@ -39,8 +44,9 @@ export default function ProfileSettings({
   }
 
   return (
-    <section>
-      {saved&&<p role="status" className="mb-3 text-sm text-emerald-700">Preferências do perfil demonstrativo atualizadas na memória desta navegação.</p>}
+    <fieldset disabled={!ready||saving} aria-busy={!ready||saving} onChange={()=>{setSaved(false);setFailed(false)}}>
+      {saved&&<p role="status" className="mb-3 text-sm text-emerald-700">Perfil salvo.</p>}
+      {failed&&<p role="alert">Não foi possível confirmar a gravação do perfil.</p>}
       <div>
         <h2 className="text-base font-semibold text-slate-900">
           Informações do perfil
@@ -149,12 +155,18 @@ export default function ProfileSettings({
       >
         <Button
           type="button"
-          onClick={()=>setSaved(true)}
+          disabled={saving}
+          onClick={async()=>{
+            setSaving(true)
+            setSaved(false)
+            setFailed(false)
+            try{await saveProfile(profile);setSaved(true)}catch{setFailed(true)}finally{setSaving(false)}
+          }}
           className="w-full sm:w-auto"
         >
           Salvar alterações demonstrativas
         </Button>
       </div>
-    </section>
+    </fieldset>
   )
 }
