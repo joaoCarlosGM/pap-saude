@@ -55,6 +55,7 @@ test('no root operational route literal in synthetic components; only explicit C
 })
 // Exact R03 changes. New handlers are pinned as well as historical routes.
 const stabilityPins = Object.freeze({
+ 'src/server/demo/commercial-access.service.ts':'567480397dcbbdb7bf7d0b1bc02d1379590a146b41933764889b9be59880f9ee',
  'src/server/courses/context.ts':'1c9e9efc043ec90ed328ac21a5b5e1bbefa1dfc57bf590ad10c3d663472f8578',
  'src/server/clinical-registration/registration.validation.ts':'5b2358a490c980e3ea2dbd341c5b8036ae515285f1492e8cb8065c28a3c4d1a0',
  'src/server/clinical-registration/registration.service.ts':'2a19b8027dcafda7639713e7582b43ca25263b8a8e9f2c795e4df8ea9547fdbc',
@@ -67,9 +68,9 @@ const stabilityPins = Object.freeze({
  'deploy/admin-beta/Dockerfile.tools':'3aa3f3d90beff7744062d20a06f8056b150607d71464c112a79b4c3ae73cae66',
  'src/server/email/templates.ts':'af317f0303934d7663c9c10e3893c9550a522c8487d7ddf403f8350fcaf36df2',
 
- 'src/app/api/showcase-state/cartao/[id]/route.ts':'9db6a859563e42d241b725b8e4525299ed06914634a6399041b17cf0333d5821',
- 'src/app/api/showcase-state/documento/[id]/route.ts':'c5121d1f78138f118b1b1b0c3d1f662d2fa65eb02af4d0cd0cc0cdaa10f65a44',
- 'src/app/api/showcase-state/route.ts':'973f7e79c68aefeb0bcf907d4d8ccfd5a0f79b467a928d12678ec6858143177b',
+ 'src/app/api/showcase-state/cartao/[id]/route.ts':'3943e07f590e734239bf11c91b5c662ed79042d0d2316230fdc8ac8421e15ed3',
+ 'src/app/api/showcase-state/documento/[id]/route.ts':'2fdfad4202b6ed5994c98bcf06e4b0ae9603099bf7918f908d07fb4e4a31af03',
+ 'src/app/api/showcase-state/route.ts':'908dbdb58a00a162e3659f1116168bafd425d6049c3a84a4981f7ceee1d3da0d',
  'src/features/vitrine-premium/lib/demo/assessment-presentation.ts':'3ca96db0bf85a70b435832016967a4f5d46d6e137087da0fd751b9e4fd91edd9',
  'src/features/vitrine-premium/lib/demo/data.ts':'a7bd7c1cfc6bce3c0d46a63931e95190430424a4ae2b99aa08990f5824e1688b',
  'src/features/vitrine-premium/lib/demo/meows.ts':'75589c115357a5d16dadf09388b371401ad9fa9dcce7cb6dc35f2778238df66a',
@@ -77,7 +78,7 @@ const stabilityPins = Object.freeze({
  'src/features/vitrine-premium/types/meows.ts':'0593fedfe1852513d09868e69b921cc37a7932e9913174915d66d467fbca1c0b',
  'src/proxy.ts':'daef83edd49c65194b13b65d8006f74279b60d309499b7a9ba8c8b617555c7cc',
  'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
- 'src/server/demo/clinical-workspace.ts':'a9c5ca12048b785330a971d9b8e41e3942061bc7f0b6eebb446252efb695430b',
+ 'src/server/demo/clinical-workspace.ts':'f408a8c622fa055a6f08d5d94ada0cc97f259b391cb6221b8fef53bd710d760b',
  'src/server/demo/commercial-page-session.ts':'d303353922c20bfac7a38495aa7e28a6445b67fe36d81974c2ebb49efdf06b72',
  'src/server/demo/showcase-state.ts':'0a1b65a9740c7c1d55446045ae9f7d7f99d79b8b2b96b92778e2d2b75878dd2b',
 })

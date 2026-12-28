@@ -20,16 +20,7 @@ export async function requireCommercialSession(token: string | null | undefined)
     try {
         return await db.$transaction(async (tx) => {
             const actor = await validateSession(token, { updateLastSeen: false, client: tx });
-            const grants = await tx.roleAssignment.findMany({
-                where: { userId: actor.user.id, organizationId: null, role: { system: true, key: { in: ["COMMERCIAL", "PAP_ADMIN", "PAP_MANAGER"] } } },
-                select: { role: { select: { key: true, permissions: { select: { permission: { select: { key: true } } } } } } },
-            });
-            const definition = getSystemRoleDefinition("COMMERCIAL");
-            if (!definition?.permissions.includes("commercial.read") || !grants.some(g => g.role.key === "COMMERCIAL" && g.role.permissions.some(p => p.permission.key === "commercial.read")))
-                throw new CommercialAccessError(403);
-            try { await requireOperationalMfa(actor, tx); }
-            catch (error) { if (error instanceof OperationalMfaRequiredError) throw new CommercialMfaRequiredError(); throw error; }
-            return { userId: actor.user.id, displayName: actor.user.displayName };
+            return authorizeCommercialActor(tx,actor)
         }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead });
     }
     catch (error) {
@@ -38,4 +29,17 @@ export async function requireCommercialSession(token: string | null | undefined)
             throw new CommercialAccessError(401);
         throw error;
     }
+}
+
+export async function authorizeCommercialActor(tx: Prisma.TransactionClient, actor: Awaited<ReturnType<typeof validateSession>>) {
+    const grants = await tx.roleAssignment.findMany({
+        where: { userId: actor.user.id, organizationId: null, role: { system: true, key: { in: ["COMMERCIAL", "PAP_ADMIN", "PAP_MANAGER"] } } },
+        select: { role: { select: { key: true, permissions: { select: { permission: { select: { key: true } } } } } } },
+    });
+    const definition = getSystemRoleDefinition("COMMERCIAL");
+    if (!definition?.permissions.includes("commercial.read") || !grants.some(g => g.role.key === "COMMERCIAL" && g.role.permissions.some(p => p.permission.key === "commercial.read")))
+        throw new CommercialAccessError(403);
+    try { await requireOperationalMfa(actor, tx); }
+    catch (error) { if (error instanceof OperationalMfaRequiredError) throw new CommercialMfaRequiredError(); throw error; }
+    return { userId: actor.user.id, displayName: actor.user.displayName };
 }

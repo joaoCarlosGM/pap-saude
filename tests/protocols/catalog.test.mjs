@@ -1,5 +1,9 @@
 import {createHash} from 'node:crypto';
 const reviewed={
+ 'src/server/demo/commercial-access.service.ts':'567480397dcbbdb7bf7d0b1bc02d1379590a146b41933764889b9be59880f9ee',
+ 'src/app/api/showcase-state/route.ts':'908dbdb58a00a162e3659f1116168bafd425d6049c3a84a4981f7ceee1d3da0d',
+ 'src/app/api/showcase-state/documento/[id]/route.ts':'2fdfad4202b6ed5994c98bcf06e4b0ae9603099bf7918f908d07fb4e4a31af03',
+ 'src/app/api/showcase-state/cartao/[id]/route.ts':'3943e07f590e734239bf11c91b5c662ed79042d0d2316230fdc8ac8421e15ed3',
  'src/server/demo/showcase-state.ts':'0a1b65a9740c7c1d55446045ae9f7d7f99d79b8b2b96b92778e2d2b75878dd2b',
  'src/server/clinical-registration/registration.validation.ts':'5b2358a490c980e3ea2dbd341c5b8036ae515285f1492e8cb8065c28a3c4d1a0',
  'src/server/clinical-registration/registration.service.ts':'2a19b8027dcafda7639713e7582b43ca25263b8a8e9f2c795e4df8ea9547fdbc',
@@ -22,7 +26,7 @@ const reviewed={
  'src/features/vitrine-premium/lib/demo/motion.ts':'2d4a7db13c31bda1482ea240d44d1bc2bc968c23f3a52e8581ce7f8487b226bd',
  'src/features/vitrine-premium/types/meows.ts':'0593fedfe1852513d09868e69b921cc37a7932e9913174915d66d467fbca1c0b',
  'src/server/demo/commercial-page-session.ts':'d303353922c20bfac7a38495aa7e28a6445b67fe36d81974c2ebb49efdf06b72',
- 'src/server/demo/clinical-workspace.ts':'a9c5ca12048b785330a971d9b8e41e3942061bc7f0b6eebb446252efb695430b',
+ 'src/server/demo/clinical-workspace.ts':'f408a8c622fa055a6f08d5d94ada0cc97f259b391cb6221b8fef53bd710d760b',
  'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
 };
 test('R03 reviewed source bytes',()=>{for(const [path,hash] of Object.entries(reviewed))assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),hash,path)});

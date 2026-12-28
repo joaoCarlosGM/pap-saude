@@ -1,4 +1,4 @@
-import { requireWorkspaceSession } from '@/server/demo/clinical-workspace'
+import { withWorkspaceSession } from '@/server/demo/clinical-workspace'
 import { cookies } from 'next/headers'
 import type { NextRequest } from 'next/server'
 
@@ -12,9 +12,9 @@ const headers = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer',
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   if (!showcasePersistenceEnabled()) return new Response(null, { status: 404, headers })
   try {
-    const { userId } = await requireWorkspaceSession((await cookies()).get(SESSION_COOKIE_NAME)?.value)
+    const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value
     const { id } = await params
-    const result = await loadShowcaseCard(userId, id)
+    const result = await withWorkspaceSession(token, s => loadShowcaseCard(s.userId, id))
     if (!result) return new Response(null, { status: 404, headers })
     const query = request.nextUrl.searchParams
     const pdf = query.get('format') === 'pdf'
