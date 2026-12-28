@@ -685,7 +685,15 @@ model ObstetricData {
   uterineHeightCm Decimal?   @db.Decimal(5, 2)
   fetalHeartRate  Int?
   fetalMovement   Boolean?
-  edema           EdemaGrade @default(NONE)
+  edema           EdemaGrade?
+  recordVersion   Int        @default(2)
+  source          String     @default("CLINICAL")
+  movementDetail  String?
+  bleedingDetail  String?
+  edemaObservation String?
+  originalMovement String?
+  originalBleeding String?
+  originalEdema    String?
   bleeding        Boolean?
   weightKg        Decimal?   @db.Decimal(6, 2)
   complaints      String?

@@ -20,8 +20,10 @@ test('Beta entrypoint rejects old/local databases, unsafe origins, missing flags
  for(const override of [{PAP_ADMIN_BETA_ONLY:'0'},{DATABASE_URL:'postgresql://pap_beta_runtime:synthetic@pap-postgres:5432/pap_admin_beta'},{DATABASE_URL:'postgresql://pap_beta_runtime:synthetic@127.0.0.1:15436/pap_p0_unified_rc'},{PAP_LOCAL_PROFILE:'unified'},{PAP_EMAIL_PROVIDER:'resend'},{PAP_PUBLIC_URL:'http://admin-beta.papsaude.com.br'}])assert.throws(()=>betaConfiguration({...env,...override},'web'));
 });
 test('migration manifest is exact; infrastructure pins Alpine, deployment quarantine and local database isolation',()=>{
- const manifest=JSON.parse(readFileSync('deploy/admin-beta/migration-manifest.json','utf8'));assert.equal(manifest.migrations.length,36);
- for(const item of manifest.migrations){const path=`prisma/migrations/${item.name}/migration.sql`;assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),item.sha256);assert.equal(readFileSync(path,'utf8'),execFileSync('git',['show',`ea6b5f969701:${path}`],{encoding:'utf8'}));}
+ const manifest=JSON.parse(readFileSync('deploy/admin-beta/migration-manifest.json','utf8'));assert.equal(manifest.migrations.length,37);
+ assert.deepEqual(manifest.migrations.slice(0,36),JSON.parse(execFileSync('git',['show','f724539:deploy/admin-beta/migration-manifest.json'],{encoding:'utf8'})).migrations)
+ assert.deepEqual(manifest.migrations[36],{name:'20261228010000_r03_observations',sha256:'2d5433d0e8f1989c9f40a387451d97491b4f5374d9d4714fac01e31f08555bb1'})
+ for(const item of manifest.migrations){const path=`prisma/migrations/${item.name}/migration.sql`;assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),item.sha256);if(item!==manifest.migrations[36])assert.equal(readFileSync(path,'utf8'),execFileSync('git',['show',`ea6b5f969701:${path}`],{encoding:'utf8'}));}
  assert.equal(readFileSync('deploy/admin-beta/runtime-acl.psql','utf8'),readFileSync('scripts/db/f04-role-separation.sql','utf8'));
  for(const path of ['Dockerfile','.github/workflows/ci.yml','docker-compose.yml']){
    const original=execFileSync('git',['show',`ea6b5f969701:${path}`],{encoding:'utf8'});

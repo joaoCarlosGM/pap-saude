@@ -1,3 +1,4 @@
+import { observationFields } from "@/lib/obstetric-observation";
 import type { RegistrationData } from "@/types/registration";
 
 function optionalNumber(value: string, field: string) {
@@ -49,18 +50,6 @@ function mapProteinuria(value: string) {
   return mapping[value];
 }
 
-function optionalBoolean(value: string, field: string) {
-  if (!value) return undefined;
-  if (value === "true") {
-    return true;
-  }
-
-  if (value === "false") {
-    return false;
-  }
-
-  throw new Error(`${field} inválido.`);
-}
 
 function validateOptionalNumber(
   value: number | undefined,
@@ -126,9 +115,7 @@ export function validateClinicalRegistrationLocally(data: RegistrationData) {
   const obstetricData = {
     uterineHeightCm: optionalNumber(data.alturaUterina, "Altura uterina"),
     fetalHeartRate: optionalNumber(data.bcf, "BCF"),
-    fetalMovement: optionalBoolean(data.movimentacaoFetal, "Movimentação fetal"),
-    edema: data.edema || "NONE",
-    bleeding: optionalBoolean(data.sangramentoVaginal, "Sangramento"),
+    ...observationFields(data),
     weightKg: optionalNumber(data.pesoAtual, "Peso"),
     complaints: chiefComplaint,
     notes,
@@ -136,8 +123,5 @@ export function validateClinicalRegistrationLocally(data: RegistrationData) {
   validateOptionalNumber(obstetricData.uterineHeightCm, "Altura uterina", 0, 2, true, 999.99);
   validateOptionalNumber(obstetricData.fetalHeartRate, "BCF", 0, 0, false, 2_147_483_647);
   validateOptionalNumber(obstetricData.weightKg, "Peso", 0, 2, false, 9999.99);
-  if (!["NONE", "ONE_PLUS", "TWO_PLUS", "THREE_PLUS", "FOUR_PLUS"].includes(obstetricData.edema)) {
-    throw new Error("Edema inválido.");
-  }
 
 }

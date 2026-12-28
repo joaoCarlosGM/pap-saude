@@ -111,6 +111,8 @@ export default function ObstetricStep({
             >
               <option value="">Não informado</option>
               <option value="true">Presente</option>
+              <option value="reduzida">Reduzida</option>
+              <option value="nao_avaliado">Não avaliado</option>
               <option value="false">Ausente</option>
             </select>
           </div>
@@ -134,7 +136,8 @@ export default function ObstetricStep({
               }
               className="h-11 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-pink-500 focus:ring-2 focus:ring-pink-100"
             >
-              <option value="">Ausente</option>
+              <option value="">Não informado</option>
+              <option value="nao_avaliado">Não avaliado</option>
               <option value="NONE">Ausente</option>
               <option value="ONE_PLUS">+</option>
               <option value="TWO_PLUS">++</option>
@@ -165,6 +168,10 @@ export default function ObstetricStep({
               <option value="">Não informado</option>
               <option value="false">Ausente</option>
               <option value="true">Presente</option>
+              <option value="leve">Leve</option>
+              <option value="moderado">Moderado</option>
+              <option value="intenso">Intenso</option>
+              <option value="nao_avaliado">Não avaliado</option>
             </select>
           </div>
 

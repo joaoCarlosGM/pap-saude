@@ -1,3 +1,4 @@
+import {registrationRepository} from '../registration-repository'
 import type { Prisma } from "@prisma/client";
 import { inClinicalWriteTransaction, lockEditableEncounter } from "./clinical-write-transaction";
 import {
@@ -101,7 +102,7 @@ async function createEncounterInTransaction(
     client,
   );
 
-  return client.encounter.create({
+  return registrationRepository(client).encounter({
     data: {
       patientId:
         input.patientId,

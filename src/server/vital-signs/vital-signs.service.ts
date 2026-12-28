@@ -1,3 +1,4 @@
+import {registrationRepository} from '../registration-repository'
 import { AccessDeniedError } from "../iam/authorization.errors";
 import { PERMISSIONS } from "../iam/permissions";
 import { requireClinicalProvenanceScope, recordClinicalMeasurementProvenance } from "../clinical-revision/clinical-provenance.service";
@@ -106,7 +107,7 @@ async function createVitalSignsInTransaction(
     recordedAt,
   );
 
-  const result = await client.vitalSigns.create({
+  const result = await registrationRepository(client).vitals({
     data: {
       encounterId:
         input.encounterId,
