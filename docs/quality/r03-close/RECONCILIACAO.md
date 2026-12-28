@@ -31,3 +31,20 @@ ANVISA SUBMISSION AUTHORIZED: NO
 CTO LOCAL HOMOLOGATION: PENDING
 PAP GEST: OUT OF SCOPE
 MEOWS 5C REGULATORY ADAPTATION: OUT OF SCOPE
+
+## Correção posterior à classificação — G11 / R38
+
+Implementada, aguardando teste com as imagens da PR. Commit b92332f3ee6e9915f408f878d02b6afeb143f8bf. O impedimento de R39 permanece. O diagnóstico anterior de conversão pelo Skopeo não explicava a repetição da falha sem Skopeo. As linhas de exportação do BuildKit no job 161649726479 distinguem o índice, o manifesto linux/amd64 e a configuração.
+
+- scripts/stability/oci-review.mjs verifica o índice aninhado e as atestações vinculadas ao manifesto. Docker clássico continua exigindo que o ID seja o digest da configuração.
+- scripts/stability/export-layout.mjs preserva os bytes do grafo, comparando configuração e camadas com manifest.json do Docker.
+- scripts/stability/image-inventory.sh e seal-review.sh usam a mesma exportação para o SBOM e o pacote. Nenhum novo upload foi executado nesta etapa.
+
+|Comando local em b92332f|Esperado e observado|Saída|
+|---|---|---|
+|node --test --test-reporter=tap tests/stability/oci-review.test.mjs|4/4 em layouts de teste. Rejeição de identidades erradas, adulteração, ambiguidade e divergência de camadas|0|
+|eslint scripts/stability/{export-layout,oci-review}.mjs tests/stability/oci-review.test.mjs|Sem diagnóstico|0|
+|bash -n scripts/stability/image-inventory.sh|Sintaxe válida|0|
+|bash -n scripts/stability/seal-review.sh|Sintaxe válida|0|
+
+[Resultados TAP](evidencias/cicd/oci-b92332f.tap). Não houve execução da suíte completa, construção de candidata nem homologação. O checkout contém commits locais posteriores ao HEAD auditado. A publicação na branch dispararia a suíte integral via pull_request.synchronize.
