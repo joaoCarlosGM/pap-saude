@@ -5,7 +5,7 @@ import {join} from 'node:path'
 import {execFileSync} from 'node:child_process'
 
 const sha = bytes => 'sha256:'+createHash('sha256').update(bytes).digest('hex')
-async function hash(path) {
+export async function hash(path) {
   const digest=createHash('sha256')
   let size=0
   for await(const chunk of createReadStream(path)){digest.update(chunk);size+=chunk.length}
