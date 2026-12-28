@@ -15,6 +15,48 @@ import {createPregnancy} from "../../src/server/pregnancies/pregnancy.service";
 import {createEncounter,startEncounter,completeEncounter} from "../../src/server/encounters/encounter.service";
 import {createVitalSigns} from "../../src/server/vital-signs/vital-signs.service";
 type Account={unit?:number;email:string;password:string;role:SystemRoleKey|"PROFESSIONAL_B"};
+import type {Prisma} from "@prisma/client";
+import {activeUnitScope} from "../../src/server/iam/unit-scope";
+
+async function grantLabCourse(tx:Prisma.TransactionClient,learnerId:string,organizationId:string,actorUserId:string){
+      const role=await tx.role.create({data:{
+        key:"R03_LAB_LEARNER",name:"Aluno sintético",system:true,
+        permissions:{create:["course.progress.own.read","course.progress.own.write"].map(key=>({permission:{connect:{key}}}))},
+      }})
+      await tx.membership.create({data:{organizationId,userId:learnerId,status:"ACTIVE"}})
+      const grant=await tx.roleAssignment.create({data:{userId:learnerId,organizationId,roleId:role.id}})
+      await tx.auditEvent.create({data:{action:"LOCAL_LMS_GRANTED",actorUserId,organizationId,resourceType:"ROLE_ASSIGNMENT",resourceId:grant.id}})
+}
+
+// Only the original disposable R03 bootstrap may receive the one-time upgrade.
+// Never recreate a revoked grant, reactivate a membership or repair a role in place.
+async function upgradeCourse(seedId:string){
+  await db.$transaction(async tx=>{
+    const marker=await tx.auditEvent.findFirstOrThrow({where:{action:"LOCAL_UNIFIED_SEEDED",resourceType:"LOCAL_LAB",resourceId:seedId}})
+    const after=marker.after as Record<string,unknown>|null
+    if(after?.synthetic!==true||after.profile!=="r03-close"||after.users!==13||!marker.actorUserId)throw Error("FOREIGN_LAB")
+    if(await tx.auditEvent.findFirst({where:{action:"LOCAL_LMS_GRANTED"}}))return
+    if(await tx.role.findUnique({where:{key:"R03_LAB_LEARNER"}}))throw Error("EXISTING_LAB_ROLE")
+    const account=(name:string)=>tx.user.findUniqueOrThrow({
+      where:{email:name+"@unified.synthetic.invalid",isActive:true},
+      include:{roleAssignments:{include:{role:true}},memberships:true}
+    })
+    const admin=await account("pap_admin")
+    const sales=await account("commercial")
+    const professional=await account("professional")
+    const unitId=professional.roleAssignments[0]?.organizationId
+    if(admin.id!==marker.actorUserId||!admin.roleAssignments.some(a=>a.role.system&&a.role.key==="PAP_ADMIN"&&!a.organizationId)||
+       sales.createdAt>marker.occurredAt||sales.memberships.length||sales.roleAssignments.length!==1||
+       !sales.roleAssignments[0].role.system||sales.roleAssignments[0].role.key!=="COMMERCIAL"||sales.roleAssignments[0].organizationId||
+       professional.createdAt>marker.occurredAt||!unitId||professional.roleAssignments.length!==1||
+       professional.roleAssignments[0].role.key!=="PROFESSIONAL"||
+       !professional.memberships.some(m=>m.organizationId===unitId&&m.status==="ACTIVE"))throw Error("CHANGED_LAB")
+    const unit=await tx.organization.findUniqueOrThrow({where:{id:unitId},include:{parent:{include:{parent:true}}}})
+    if(!activeUnitScope(unit)||unit.name!=="UBS Sintética 1"||unit.createdAt>marker.occurredAt)throw Error("CHANGED_UNIT")
+    await grantLabCourse(tx,sales.id,unitId,admin.id)
+  },{isolationLevel:"Serializable"})
+}
+
 async function main(){
   const close=process.env.PAP_LOCAL_PROFILE==="r03-close";
   if(!close && process.env.PAP_LOCAL_PROFILE!=="p0-unified-rc")throw Error("UNIFIED_PROFILE_ONLY");
@@ -34,7 +76,10 @@ async function main(){
     }
     writeFileSync(path,JSON.stringify(seed,null,2)+"\n",{flag:"wx",mode:0o600});
   }
-  if(await db.auditEvent.findFirst({where:{action:"LOCAL_UNIFIED_SEEDED",resourceId:seed.id}})){console.log("Fixture existente preservada; nenhuma senha, MFA ou registro foi modificado.");return;}
+  if(await db.auditEvent.findFirst({where:{action:"LOCAL_UNIFIED_SEEDED",resourceId:seed.id}})){
+    if(close)await upgradeCourse(seed.id)
+    console.log("Fixture existente preservada. Senhas e MFA inalterados.")
+    return;}
   if(await db.user.count()||await db.organization.count())throw Error("FOREIGN_OR_PARTIAL_SEED_REFUSED");
   await bootstrapSystemIam();
   const hashes:string[]=[];
@@ -59,13 +104,7 @@ async function main(){
     if(close){
       const learner=users[seed.accounts.findIndex(a=>a.role==="COMMERCIAL")]
       const organizationId=units[0].id
-      const role=await tx.role.create({data:{
-        key:"R03_LAB_LEARNER",name:"Aluno sintético",system:true,
-        permissions:{create:["course.progress.own.read","course.progress.own.write"].map(key=>({permission:{connect:{key}}}))},
-      }})
-      await tx.membership.create({data:{organizationId,userId:learner.id,status:"ACTIVE"}})
-      const grant=await tx.roleAssignment.create({data:{userId:learner.id,organizationId,roleId:role.id}})
-      await tx.auditEvent.create({data:{action:"LOCAL_LMS_GRANTED",actorUserId:users[0].id,organizationId,resourceType:"ROLE_ASSIGNMENT",resourceId:grant.id}})
+      await grantLabCourse(tx,learner.id,organizationId,users[0].id)
     }
     for(let i=0;i<(close?5:3);i++){
       const unit=units[[0,0,1,2,3][i]],author=users[[4,4,6,9,11][i]];
