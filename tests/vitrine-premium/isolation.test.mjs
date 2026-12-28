@@ -55,6 +55,11 @@ test('no root operational route literal in synthetic components; only explicit C
 })
 // Exact R03 changes. New handlers are pinned as well as historical routes.
 const stabilityPins = Object.freeze({
+ 'src/app/selecionar-ubs/UnitPicker.tsx':'0a77f80915568e9a0294b322121276ff99062fe8010f1bd609a73b16bdc1201a',
+ 'src/features/vitrine-premium/components/demo/DemoProvider.tsx':'9b25a0fc04197df02f151eeeee81af1bc8a82c8dddb1b5c6ea5a4aebcde94869',
+ 'src/app/(showcase)/vitrine/pacientes/[id]/page.tsx':'0570ca7f9307f5f51cdcd2e5939cc1a7846228b473ab878d639946c39c97d708',
+ 'src/app/(showcase)/vitrine/layout.tsx':'f04bd6a9e5afc124135863eab47e1c744f2d257f10f638db72418522a21db050',
+ 'src/app/selecionar-ubs/page.tsx':'ea9b9b0b9cafadb4b34c2ce5f5019edd722ccc0713600f7056412b3a76aa6139',
  'src/lib/clinical-api/registration-preflight.ts':'1bdead4c325c6ddac527b3fca6930acb2690fc044180b5d3a27c1736b01ae19b',
  'src/features/vitrine-premium/components/registro/steps/VitalSignsStep.tsx':'89c0d679c764828c2fd06c1ac46ea41155f2d4366070655fec3fce6089932a99',
  'src/features/vitrine-premium/components/registro/steps/ResultStep.tsx':'e4ea3db3aa7cffd97f6f3816f2a780be8b20d69fb69b12c1681f1cd6d443a285',
@@ -85,8 +90,8 @@ const stabilityPins = Object.freeze({
  'src/features/vitrine-premium/types/meows.ts':'0593fedfe1852513d09868e69b921cc37a7932e9913174915d66d467fbca1c0b',
  'src/proxy.ts':'daef83edd49c65194b13b65d8006f74279b60d309499b7a9ba8c8b617555c7cc',
  'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
- 'src/server/demo/clinical-workspace.ts':'f408a8c622fa055a6f08d5d94ada0cc97f259b391cb6221b8fef53bd710d760b',
- 'src/server/demo/commercial-page-session.ts':'d303353922c20bfac7a38495aa7e28a6445b67fe36d81974c2ebb49efdf06b72',
+ 'src/server/demo/clinical-workspace.ts':'b23ac2fa87cba4dbab95fca4ca8b0fc937c1325e126ff1deaa63f8e33e0f17df',
+ 'src/server/demo/commercial-page-session.ts':'295317b220196ba1b49525a113130fe57e94db643c8d3a49f3e5aadc7d7850cd',
  'src/server/demo/showcase-state.ts':'bd091bd2f85371300f86ede9a968fe3f9f6a5e7d2494011a0f3ae0c241a8a875',
 })
 function verifyStabilityBytes(path,bytes){

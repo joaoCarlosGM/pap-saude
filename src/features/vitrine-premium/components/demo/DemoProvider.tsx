@@ -160,7 +160,13 @@ export function DemoProvider({ children, snapshot, initialDay }: { initialDay: s
     async refresh() {
       const response = await fetch(showcaseStatePath, { cache: 'no-store', credentials: 'same-origin' })
       if (!response.ok) throw Error('SYNTHETIC_WORKSPACE_UNAVAILABLE')
-      return acceptSnapshot(await response.json()).ledgers
+      const next: ShowcaseSnapshot = await response.json()
+      if (next.generation !== registrySnapshot.generation) {
+        // A switch in another tab must never merge a different unit into this chart.
+        window.location.replace('/vitrine/dashboard')
+        throw Error('SYNTHETIC_GENERATION_CHANGED')
+      }
+      return acceptSnapshot(next).ledgers
     },
     async issue(patientId, operationId) {
       const updated = await persist({ kind: 'issue', patientId, operationId })

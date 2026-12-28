@@ -2,7 +2,8 @@ import {verifyWorkspaceContract} from '../helpers/workspace-contract'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { assessRegistration } from '../../src/server/demo/clinical-assessment'
-import { localClinicalLab,requireWorkspaceSession } from '../../src/server/demo/clinical-workspace'
+import {assignSystemRole} from '../../src/server/iam/role-assignment.service'
+import {localClinicalLab,requireWorkspaceSession,selectWorkspaceUnit,workspaceUnits,withWorkspaceSession,UnitChoiceRequired} from '../../src/server/demo/clinical-workspace'
 import { actor,setup } from './fixture'
 import { db } from '../../src/server/db/client'
 import { createSession } from '../../src/server/auth/session.service'
@@ -155,4 +156,34 @@ test('P01 equivalent observations persist across Prisma and both synthetic store
     assert.equal(saved?.registration?.temperatura,'37,5')
     assert.equal(saved?.score,null)
   }
+})
+
+test('R32 explicit session scope, stale writes and revoked unit isolation',async t=>{
+  await setup()
+  t.after(()=>db.$disconnect())
+  const first=await actor(), second=await actor(), outsider=await actor(), sales=await actor('COMMERCIAL')
+  const token=first.session.token
+  const initial=await requireWorkspaceSession(token)
+  const state=await showcaseState(initial.userId)
+  await db.membership.create({data:{userId:first.user.id,organizationId:second.unit.id,status:'ACTIVE'}})
+  await assignSystemRole({userId:first.user.id,roleKey:'PROFESSIONAL',organizationId:second.unit.id})
+  await assert.rejects(requireWorkspaceSession(token),UnitChoiceRequired)
+  assert.deepEqual((await workspaceUnits(token)).map(u=>u.id).sort(),[first.unit.id,second.unit.id].sort())
+  await assert.rejects(selectWorkspaceUnit(token,outsider.unit.id),{status:403})
+  await assert.rejects(selectWorkspaceUnit(sales.session.token,second.unit.id),{status:403})
+  await selectWorkspaceUnit(token,first.unit.id)
+  assert.equal((await requireWorkspaceSession(token)).userId,initial.userId)
+  await selectWorkspaceUnit(token,second.unit.id)
+  await assert.rejects(withWorkspaceSession(token,async()=>assert.fail('stale upload'),initial.userId),{status:403})
+  const now=await requireWorkspaceSession(token)
+  assert.equal(now.unit?.id,second.unit.id)
+  const peer=await requireWorkspaceSession(second.session.token)
+  assert.deepEqual(await showcaseState(now.userId),await showcaseState(peer.userId))
+  assert.notEqual((await showcaseState(now.userId)).generation,state.generation)
+  await db.membership.updateMany({where:{userId:first.user.id,organizationId:second.unit.id},data:{status:'SUSPENDED'}})
+  await assert.rejects(requireWorkspaceSession(token),UnitChoiceRequired)
+  await assert.rejects(selectWorkspaceUnit(token,second.unit.id),{status:403})
+  await selectWorkspaceUnit(token,first.unit.id)
+  assert.deepEqual(await showcaseState((await requireWorkspaceSession(token)).userId),state)
+  assert.equal(await db.auditEvent.count({where:{sessionId:first.session.session.id,actorUserId:first.user.id,action:'CLINICAL_UNIT_SELECTED'}}),3)
 })
