@@ -37,3 +37,11 @@ Linux amd64, PostgreSQL 16 descartável em loopback, Node 24. [Resultados filtra
 |d8e9c2b|Seed histórico 99fc078 seguido por duas execuções do seed atual em outro banco descartável|13 usuários, uma concessão auditada e um vínculo vigente nas duas leituras. Após corrigir o nome do campo temporal para occurredAt, repetido em base limpa. TypeScript sem erros e lint dos arquivos alterados aprovado.|
 
 Portas 25443 e 25444 para os contratos sintéticos, 25445 para acesso comercial e 16436 para LMS. Clusters parados ao terminar. Sem build Docker, sem CI novo. O CI 52284399047 informado pelo CTO cobre cd1f861. Não comprova estes commits. Permanecem pendentes cobertura, execução integral da matriz e revalidação visual.
+
+### R32 · 28/12/2026 · PASS local
+
+[Resultados](evidencias/tests/r32-561b911.txt) e [tela de escolha](evidencias/screenshots/r32-561b911.png). Linux, PostgreSQL sintético, duas UBS em municípios distintos e uma conta profissional com ambos os vínculos. Nenhum ambiente anterior foi reiniciado.
+
+- d5b491e. `tsx --test --test-concurrency=1 tests/stability/clinical.test.ts tests/stability/registration-access.test.ts` aprovou 7 casos, incluindo recusa de unidade sem vínculo, bloqueio comercial, suspensão e contagem dos três eventos de seleção. Isolamento 9 PASS e catálogo 14 PASS. TypeScript e lint com saída 0.
+- 561b911. `tsx tests/stability/unit-browser.ts` contra Next dev Webpack local em 127.0.0.1 porta 3118. O formulário original falhou ao submeter com origem nula. A seleção passou a usar ação autenticada após hidratação, mantendo as verificações de origem e MFA. Chromium 375 × 820, teclado e ponteiro. URL da carteirinha 200 → 404 vazio → 200, bytes idênticos. Comando obsoleto 409 e destino inalterado. Zero pageerrors, saída 0. Sessão verificada de fixture, sem comprovar login de navegador para R11. Aviso Webpack sobre createRequire em synthetic-pdf.ts permanece para avaliação. A revisão 561b911 altera somente o teste em relação a d5b491e.
+- Este resultado não substitui a validação da futura imagem ou o aceite do CTO. Histórico preservado no Git em 508d8da.

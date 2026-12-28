@@ -1,0 +1,11 @@
+PASS R32 Chromium 375px, Enter, two units, same PNG URL 200/404/200 and byte equality, stale request 409, unchanged destination, no pageerrors
+✔ R03 operational policy is shared and never released by the synthetic client (2.541937ms)
+✔ R03 isolated stores, sessions, replay and reset (1276.508347ms)
+✔ R03 identical persisted chart, cards, attachments and appointment contracts in both contexts (3836.050047ms)
+✔ R03 scoped commands reject unknown resources, stale agenda updates and actor substitution (669.871128ms)
+✔ P01 equivalent observations persist across Prisma and both synthetic stores (1244.480645ms)
+✔ R32 explicit session scope, stale writes and revoked unit isolation (1327.751091ms)
+✔ P01 active sessions must retain registration rights and an active institutional chain (3133.402538ms)
+r32iso:ℹ pass 9
+r32prot:ℹ pass 14
+cb3ac99394f81e0f279ba0566a3d00d8430c1e7867eff5445eec6b3332bc5209  evidencias/screenshots/r32-561b911.png

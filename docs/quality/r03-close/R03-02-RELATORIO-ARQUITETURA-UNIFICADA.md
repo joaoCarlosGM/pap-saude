@@ -77,3 +77,9 @@ sequenceDiagram
 cf0943a exige seleção institucional explícita nos novos atendimentos. O pré-validador e o servidor deixaram de presumir ALERT. A API interpreta descrições antigas somente ao ler o histórico ou reproduzir uma operação já registrada. Nenhuma pontuação clínica foi liberada. O estado JSON do fluxo sintético e as tabelas Prisma institucionais permanecem distintos. Ainda faltam um repositório único, a troca de UBS e a representação sem perda de detalhes obstétricos.
 
 d8e9c2b atualiza apenas o seed R03 local identificado por auditoria, contas sintéticas e escopo ativo. Uma concessão anterior registrada impede recriação após revogação. O LMS usa os serviços institucionais de publicação, matrícula, progresso, avaliação e certificado sintético. A nova verificação de logout usa login por senha e MFA por código de recuperação. Falta homologação no navegador da revisão consolidada.
+
+### R32 · d5b491e e 561b911 · 28/12/2026
+
+A lacuna de troca de unidade descrita acima foi tratada no laboratório local. O servidor exige escolha explícita entre vínculos profissionais ativos quando há várias UBS. A seleção é registrada por sessão em evento CLINICAL_UNIT_SELECTED. Uma sessão nova não herda a escolha. Cada leitura ou escrita revalida a autorização e o escopo. Suspender o vínculo escolhido exige nova escolha, sem redirecionar comandos para outra UBS. O mesmo profissional voltou ao estado anterior sem perda. O perfil comercial não pode selecionar uma UBS. A página de escolha e a ação de servidor exigem o ambiente sintético isolado. Não existe autorização para ativação em produção.
+
+O estoque sintético continua em JSON e o institucional em Prisma. O controle de escopo não elimina essa divergência. Restam testes de concorrência entre várias abas e sessões durante revogação de acesso e mudanças de UBS.
