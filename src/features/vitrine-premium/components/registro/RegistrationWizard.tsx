@@ -1,5 +1,6 @@
 "use client"
 
+import { isConsciousness } from '@/lib/consciousness'
 import Link from "next/link"
 import AgendaPanel from "../agenda/AgendaPanel"
 import { useDemo } from "@/features/vitrine-premium/components/demo/DemoProvider"
@@ -89,8 +90,13 @@ export default function RegistrationWizard({heading}:{heading:ReactNode}) {
   const [registration, setRegistration] =
     useState<RegistrationData>(initialRegistration)
 
+  function stepErrors(step: number) {
+    const found = registrationErrors(registration,step)
+    if (step === 3 && !isConsciousness(registration.nivelConsciencia)) found.push('Selecione o nível de consciência.')
+    return found
+  }
   const nextStep = () => {
-    const found=registrationErrors(registration,currentStep);setErrors(found);if(found.length)return
+    const found=stepErrors(currentStep);setErrors(found);if(found.length)return
     setCurrentStep((step) => Math.min(step + 1, 5))
   }
 
@@ -119,7 +125,7 @@ export default function RegistrationWizard({heading}:{heading:ReactNode}) {
 
   const saveRegistration = async () => {
     if(saved||savingRef.current)return
-    const found = [1, 2, 3, 4, 5].flatMap(step => registrationErrors(registration, step))
+    const found = [1, 2, 3, 4, 5].flatMap(stepErrors)
     if (found.length) {setErrors(found); return}
     const signature=JSON.stringify(registration)
     if(attempt.current.signature!==signature)attempt.current={signature,id:crypto.randomUUID()}

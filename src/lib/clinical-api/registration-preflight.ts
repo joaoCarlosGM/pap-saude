@@ -113,7 +113,7 @@ export function validateClinicalRegistrationLocally(data: RegistrationData) {
     respiratoryRate: requiredNumber(data.frequenciaRespiratoria, "Frequência respiratória"),
     temperature: optionalNumber(data.temperatura, "Temperatura"),
     oxygenSaturation: optionalNumber(data.saturacaoO2, "Saturação O2"),
-    consciousness: data.nivelConsciencia || "ALERT",
+    consciousness: data.nivelConsciencia,
     urineOutputMl: optionalNumber(data.debitoUrinario, "Débito urinário"),
     proteinuria: mapProteinuria(data.proteinuria),
   };

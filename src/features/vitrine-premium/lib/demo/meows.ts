@@ -1,3 +1,4 @@
+import { consciousnessLabels } from '../../../../lib/consciousness'
 import type {MeowsResult,MeowsParameter,MeowsParameterKey} from '../../types/meows'
 export type DemoMeowsInput = {
   paSistolica?:string; paDiastolica?:string; frequenciaCardiaca?:string
@@ -35,7 +36,7 @@ export function validateMeasures(input:DemoMeowsInput):MeowsResult {
       oxygenValue=`O₂ suplementar ${input.oxygenFlow.trim()} L/min`
     }
   } else invalid('OXIGENIO','Modo de oxigênio inválido.')
-  const descriptions:Record<string,string>={alerta:'Alerta',confusa:'Confusa',sonolenta:'Sonolenta',inconsciente:'Inconsciente'}
+  const descriptions:Record<string,string>={...consciousnessLabels,alerta:'Alerta',confusa:'Confusa',sonolenta:'Sonolenta',inconsciente:'Inconsciente'}
 
   if(absent(input.nivelConsciencia)||input.nivelConsciencia==='desconhecido')missing.push('CONSCIENCIA')
   else if(!Object.hasOwn(descriptions,input.nivelConsciencia!))invalid('CONSCIENCIA','Selecione um estado de consciência reconhecido.')

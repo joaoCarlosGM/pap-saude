@@ -47,6 +47,8 @@ const invalidInputs: Array<[string, Partial<RegistrationData>]> = [
   ["fractional saturation", { saturacaoO2: "98.1" }],
   ["negative urine output", { debitoUrinario: "-1" }],
   ["urine output storage overflow", { debitoUrinario: "2147483648" }],
+  ["missing consciousness", { nivelConsciencia: "" }],
+  ["legacy consciousness", { nivelConsciencia: "alerta" }],
   ["unsupported consciousness", { nivelConsciencia: "UNKNOWN" }],
   ["unsupported proteinuria", { proteinuria: "UNKNOWN" }],
   ["prototype property is not proteinuria", { proteinuria: "__proto__" }],

@@ -41,7 +41,7 @@ async function journey(page:Page,width:number) {
   await next();
   for(const [id,value] of Object.entries({"pa-sistolica":"120","pa-diastolica":"80","frequencia-cardiaca":"90","frequencia-respiratoria":"16","saturacao-o2":"98"}))
     await page.locator("#"+id).fill(value);
-  await page.locator("#nivel-consciencia").selectOption("alerta");
+  await page.locator("#nivel-consciencia").selectOption("ALERT");
   {
     await page.locator("#oxygen-mode").selectOption("air");
     await page.locator("#temperatura").fill("37.55");

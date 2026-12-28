@@ -38,7 +38,7 @@ test('R03 isolated stores, sessions, replay and reset',async t=>{
   const s=await showcaseState(a.userId), other=await showcaseState(b.userId)
   assert.deepEqual(s.state,other.state)
   assert.notEqual(s.generation,other.generation)
-  const command={kind:'registration',generation:s.generation,operationId:crypto.randomUUID(),data:s.state.encounters[0].registration}
+  const command={kind:'registration',generation:s.generation,operationId:crypto.randomUUID(),data:{...s.state.encounters[0].registration,nivelConsciencia:'ALERT'}}
   await assert.rejects(()=>showcaseState(b.userId,command))
   await assert.rejects(()=>showcaseState(a.userId,{...command,data:{...command.data,score:0}}))
   const [first,retry]=await Promise.all([showcaseState(a.userId,command),showcaseState(a.userId,command)])
@@ -130,24 +130,26 @@ test('P01 equivalent observations persist across Prisma and both synthetic store
   const measures = {paSistolica:'120',paDiastolica:'80',frequenciaCardiaca:'90',
     frequenciaRespiratoria:'16',temperatura:'37.5',saturacaoO2:'98'}
   const input = {...pro.identity,payload:{
-    ...measures,cpf:'00000000001',nomeCompleto:'Paciente Sintética P01',dataNascimento:'1995-01-02',
+    ...measures,cpf:'000'+(await import('node:crypto')).randomInt(100000000).toString().padStart(8,'0'),nomeCompleto:'Paciente Sintética P01',dataNascimento:'1995-01-02',
     primeiroAtendimento:true,dum:'',nivelConsciencia:'ALERT',debitoUrinario:'',proteinuria:'',
     alturaUterina:'',bcf:'',movimentacaoFetal:'',edema:'',sangramentoVaginal:'',pesoAtual:'',
     queixasPrincipais:'Acompanhamento pré-natal',observacoesProfissional:'',
   }}
   const result = await clinicalRegistrationService.submit(input)
   assert.equal(result.replayed,false)
+  const otherUnit = await actor()
+  await assert.rejects(clinicalRegistrationService.submit({...otherUnit.identity,payload:input.payload}), {code:'REGISTRATION_PATIENT_REQUIRES_REVIEW'})
   assert.equal((await clinicalRegistrationService.submit(input)).replayed,true)
   const {encounterId} = result.registration
   const stored = await db.vitalSigns.findUniqueOrThrow({where:{encounterId},
-    select:{systolicBp:true,diastolicBp:true,heartRate:true,respiratoryRate:true,temperature:true,oxygenSaturation:true}})
+    select:{consciousness:true,systolicBp:true,diastolicBp:true,heartRate:true,respiratoryRate:true,temperature:true,oxygenSaturation:true}})
   assert.equal(stored.temperature?.toNumber(),37.5)
   for(const subject of [pro,sales]){
     const {userId} = await requireWorkspaceSession(subject.session.token)
     const {state,generation} = await showcaseState(userId)
     const operationId = crypto.randomUUID()
     await showcaseState(userId,{kind:'registration',generation,operationId,
-      data:{...state.encounters[0].registration,...measures,temperatura:'37,5'}})
+      data:{...state.encounters[0].registration,...measures,nivelConsciencia:'ALERT',temperatura:'37,5'}})
     const saved = (await showcaseState(userId)).state.encounters.find(e=>e.id===operationId)
     assert.deepEqual(saved?.vitalSigns,{...stored,temperature:stored.temperature?.toNumber()})
     assert.equal(saved?.registration?.temperatura,'37,5')

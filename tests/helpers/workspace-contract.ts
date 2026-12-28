@@ -10,9 +10,14 @@ export async function verifyWorkspaceContract(alice:string,bob:string){
     const other = await showcaseState(bob)
     assert.deepEqual(initial.state, other.state)
     assert.notEqual(initial.generation, other.generation)
-    const { registration } = initial.state.encounters[0]
-    assert.ok(registration)
+    const historical = initial.state.encounters[0].registration
+    assert.ok(historical)
+    const registration = {...historical,nivelConsciencia:'VOICE'}
     const change = { kind: 'registration', generation: initial.generation, operationId: randomUUID(), data: registration }
+    for (const nivelConsciencia of ['', 'confusa','sonolenta','alerta','inconsciente']) {
+      await assert.rejects(showcaseState(alice,{...change,operationId:randomUUID(),data:{...registration,nivelConsciencia}}),/INVALID_SYNTHETIC_REGISTRATION/)
+    }
+    assert.deepEqual(await showcaseState(alice),initial)
     const [first, retry] = await Promise.all([showcaseState(alice, change), showcaseState(alice, change)])
     assert.deepEqual(first, retry)
     assert.equal(first.state.encounters.length, initial.state.encounters.length + 1)
@@ -24,6 +29,7 @@ export async function verifyWorkspaceContract(alice:string,bob:string){
     const saved = (await showcaseState(alice)).state.encounters.at(-1)
     assert.equal(saved?.id,change.operationId)
     assert.deepEqual(saved?.vitalSigns, {
+      consciousness:'VOICE',
       systolicBp:Number(registration.paSistolica),diastolicBp:Number(registration.paDiastolica),
       heartRate:Number(registration.frequenciaCardiaca),respiratoryRate:Number(registration.frequenciaRespiratoria),
       temperature:registration.temperatura ? Number(registration.temperatura.replace(',','.')) : null,

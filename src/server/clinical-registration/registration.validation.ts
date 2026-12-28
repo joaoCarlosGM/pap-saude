@@ -42,6 +42,10 @@ function optionalBoolean(value: string): boolean | null {
   throw new RegistrationInputError();
 }
 
+export function registrationConsciousness(value: string) {
+  return normalizeConsciousness(value as ConsciousnessState);
+}
+
 export function normalizeRegistrationVitals(input: Pick<RegistrationData,
   "paSistolica" | "paDiastolica" | "frequenciaCardiaca" | "frequenciaRespiratoria" | "temperatura" | "saturacaoO2">) {
   return {
@@ -75,7 +79,7 @@ export function validateRegistrationPayload(value: unknown) {
       chiefComplaint: normalizeChiefComplaint(input.queixasPrincipais),
       vitalSigns: {
         ...normalizeRegistrationVitals(input),
-        consciousness: normalizeConsciousness((input.nivelConsciencia || ConsciousnessState.ALERT) as ConsciousnessState),
+        consciousness: registrationConsciousness(input.nivelConsciencia),
         urineOutputMl: integerStorage(normalizeUrineOutput(numeric(input.debitoUrinario))),
         proteinuria: normalizeProteinuria((input.proteinuria || ProteinuriaResult.NOT_PERFORMED) as ProteinuriaResult),
       },

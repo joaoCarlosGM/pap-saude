@@ -1,5 +1,6 @@
 'use client'
 
+import { consciousnessLabels } from "@/lib/consciousness"
 import {Activity,ClipboardList,Droplet,Gauge,HeartPulse,Lightbulb, Thermometer,TrendingUp,Wind} from 'lucide-react'
 import {ProteinuriaFields} from '../RecordFields'
 import {RegistrationCardHeading,RegistrationFooter,RegistrationHeading,registrationCard,registrationField} from '../RegistrationLayout'
@@ -68,8 +69,9 @@ export default function VitalSignsStep({data,onChange,onNext,onBack,history}:Pro
             <ProteinuriaFields data={data} onChange={onChange} segmented/>
             <div className="grid min-w-0 gap-2 border-t border-slate-200 pt-4 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
               <label htmlFor="nivel-consciencia" className="text-sm font-medium">Nível de Consciência</label>
-              <select id="nivel-consciencia" className={registrationField} value={data.nivelConsciencia} onChange={event=>onChange({nivelConsciencia:event.target.value})}>
-                <option value="">Selecione</option><option value="alerta">Alerta</option><option value="confusa">Confusa</option><option value="sonolenta">Sonolenta</option><option value="inconsciente">Inconsciente</option>
+              <select id="nivel-consciencia" required className={registrationField} value={data.nivelConsciencia} onChange={event=>onChange({nivelConsciencia:event.target.value})}>
+                <option value="">Selecione</option>
+                {Object.entries(consciousnessLabels).map(([key,label]) => <option key={key} value={key}>{label}</option>)}
               </select>
             </div>
           </div>

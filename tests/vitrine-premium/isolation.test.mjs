@@ -43,7 +43,7 @@ test('Premium runtime dependency graph never imports operational code, database 
    : path === root+'lib/demo/persistence.ts' ? text.replace("'/api/showcase-state'", "''") : text;
   assert.ok(!/\bfetch\s*\(|\/api\/|@\/server\/|@\/lib\/clinical|prisma|postgresql:\/\//i.test(inspected),path)
   if(path === root+'lib/demo/persistence.ts') assert.ok(text.includes("showcaseStatePath = '/api/showcase-state'"));
-  for(const match of text.matchAll(/(?:from\s*|import\s*)['"](@\/[^'"]+)/g))assert.ok(match[1].startsWith('@/features/vitrine-premium/')||['@/components/premium/HelpCard','@/components/premium/RouteHero','@/components/premium/premium.css','@/components/courses/CourseCatalog','@/components/courses/LessonBlockRenderer','@/lib/courses/schema','@/lib/courses/types'].includes(match[1]),`${path}: ${match[1]}`)
+  for(const match of text.matchAll(/(?:from\s*|import\s*)['"](@\/[^'"]+)/g))assert.ok(match[1].startsWith('@/features/vitrine-premium/')||['@/lib/consciousness','@/components/premium/HelpCard','@/components/premium/RouteHero','@/components/premium/premium.css','@/components/courses/CourseCatalog','@/components/courses/LessonBlockRenderer','@/lib/courses/schema','@/lib/courses/types'].includes(match[1]),`${path}: ${match[1]}`)
  }
 })
 test('no root operational route literal in synthetic components; only explicit Commercial return escapes namespace',()=>{
@@ -55,11 +55,18 @@ test('no root operational route literal in synthetic components; only explicit C
 })
 // Exact R03 changes. New handlers are pinned as well as historical routes.
 const stabilityPins = Object.freeze({
+ 'src/lib/clinical-api/registration-preflight.ts':'1bdead4c325c6ddac527b3fca6930acb2690fc044180b5d3a27c1736b01ae19b',
+ 'src/features/vitrine-premium/components/registro/steps/VitalSignsStep.tsx':'89c0d679c764828c2fd06c1ac46ea41155f2d4366070655fec3fce6089932a99',
+ 'src/features/vitrine-premium/components/registro/steps/ResultStep.tsx':'e4ea3db3aa7cffd97f6f3816f2a780be8b20d69fb69b12c1681f1cd6d443a285',
+ 'src/features/vitrine-premium/components/registro/RegistrationWizard.tsx':'1c220cc30e917c753c6e96c72ed1093113668b5ce4384ee50da484e28e0b0d64',
+ 'src/features/vitrine-premium/components/atendimentos/AtendimentoDetailsModal.tsx':'ccf3d905a34257d5dd9ed83645ed91c5ac7331e83fc01c40cafaf79dd97da15d',
+ 'src/components/registro/steps/VitalSignsStep.tsx':'35e1062c58e7a37d856314f01620382f13c59feef652a174506a4a6d61002d20',
+ 'src/lib/consciousness.ts':'09dfd06e14560a427f4a542cb3644f15590322289785793a40dc43fabd8ff959',
  'src/server/demo/commercial-access.service.ts':'567480397dcbbdb7bf7d0b1bc02d1379590a146b41933764889b9be59880f9ee',
  'src/server/courses/context.ts':'1c9e9efc043ec90ed328ac21a5b5e1bbefa1dfc57bf590ad10c3d663472f8578',
- 'src/server/clinical-registration/registration.validation.ts':'5b2358a490c980e3ea2dbd341c5b8036ae515285f1492e8cb8065c28a3c4d1a0',
+ 'src/server/clinical-registration/registration.validation.ts':'e25d87e35043883e5c4b03f9bbac4a63316770e8e63dd5db7676d8e34d20a3c8',
  'src/server/clinical-registration/registration.service.ts':'2a19b8027dcafda7639713e7582b43ca25263b8a8e9f2c795e4df8ea9547fdbc',
- 'src/features/vitrine-premium/types/atendimento.ts':'7786e3dca3824544be5fc476cad391ab6fc2f068d6a1bb560e3239064e0839cd',
+ 'src/features/vitrine-premium/types/atendimento.ts':'0c1e80bb670a4beb58ce2d2503fbb9615ffc0a3675a141b73ddc085e34707221',
  'src/server/iam/unit-scope.ts':'ab03614fd6cbdd0af88e45c4cfcf3653066a2867df157c7ab629aedeffb4bbd2',
  'src/server/iam/registration-access.ts':'1c0e59493b40a3a10513caea00eaaa7f15bf9e6b7a8b68a87c2afdffde716dcc',
  'src/lib/r03-lab.ts':'5d158dc82944149519d92fd41c1e532e30f9e11b09b729b09593069d011163de',
@@ -73,14 +80,14 @@ const stabilityPins = Object.freeze({
  'src/app/api/showcase-state/route.ts':'908dbdb58a00a162e3659f1116168bafd425d6049c3a84a4981f7ceee1d3da0d',
  'src/features/vitrine-premium/lib/demo/assessment-presentation.ts':'3ca96db0bf85a70b435832016967a4f5d46d6e137087da0fd751b9e4fd91edd9',
  'src/features/vitrine-premium/lib/demo/data.ts':'a7bd7c1cfc6bce3c0d46a63931e95190430424a4ae2b99aa08990f5824e1688b',
- 'src/features/vitrine-premium/lib/demo/meows.ts':'75589c115357a5d16dadf09388b371401ad9fa9dcce7cb6dc35f2778238df66a',
+ 'src/features/vitrine-premium/lib/demo/meows.ts':'b92450284081533dc14f21cc9d043894db5424f68c2ef7059f62680eecb7e40a',
  'src/features/vitrine-premium/lib/demo/motion.ts':'2d4a7db13c31bda1482ea240d44d1bc2bc968c23f3a52e8581ce7f8487b226bd',
  'src/features/vitrine-premium/types/meows.ts':'0593fedfe1852513d09868e69b921cc37a7932e9913174915d66d467fbca1c0b',
  'src/proxy.ts':'daef83edd49c65194b13b65d8006f74279b60d309499b7a9ba8c8b617555c7cc',
  'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
  'src/server/demo/clinical-workspace.ts':'f408a8c622fa055a6f08d5d94ada0cc97f259b391cb6221b8fef53bd710d760b',
  'src/server/demo/commercial-page-session.ts':'d303353922c20bfac7a38495aa7e28a6445b67fe36d81974c2ebb49efdf06b72',
- 'src/server/demo/showcase-state.ts':'0a1b65a9740c7c1d55446045ae9f7d7f99d79b8b2b96b92778e2d2b75878dd2b',
+ 'src/server/demo/showcase-state.ts':'bd091bd2f85371300f86ede9a968fe3f9f6a5e7d2494011a0f3ae0c241a8a875',
 })
 function verifyStabilityBytes(path,bytes){
  assert.equal(createHash('sha256').update(bytes).digest('hex'),stabilityPins[path],path)
@@ -107,6 +114,10 @@ test('Beta1 preserves authentication, clinical contracts, KPIs and all historica
      assert.equal(before(file),execFileSync('git',['show','cd1f861:'+file],{encoding:'utf8'}))
     }else assert.equal(readFileSync(file,'utf8'),before(file),file)
    }
+  }else if(path==='src/lib/clinical-api'){
+   const preflight=path+'/registration-preflight.ts'
+   assert.equal(readFileSync(preflight,'utf8'),before(preflight).replace('data.nivelConsciencia || "ALERT"','data.nivelConsciencia'))
+   assert.equal(execFileSync('git',['diff',base,'--',path,':(exclude,literal)'+preflight],{encoding:'utf8'}),'')
   }else if(path==='src/server/auth'){
    const historicalAuth=execFileSync('git',['ls-tree','-r','--name-only',base,'--',path],{encoding:'utf8'}).trim().split('\n');
    assert.deepEqual(files(path+'/').sort(),historicalAuth.sort(),'auth file inventory remains frozen');

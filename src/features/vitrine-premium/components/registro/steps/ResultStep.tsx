@@ -1,5 +1,6 @@
 "use client"
 
+import { describeConsciousness } from "@/lib/consciousness"
 import {datingLabels,resolveDating,unitCivilDay} from "../../../lib/gestational-dating"
 import {formatDemoDate} from "../../../lib/demo/validation"
 import {SoapHistory} from "../SoapNotes"
@@ -39,7 +40,7 @@ export default function ResultStep({
     ['Procedência da datação', data.dating?.source==='ultrasound' ? `${data.dating.exam} · ${data.dating.evidence}` : data.dating?.source==='due-date' ? `${data.dating.origin} · ${data.dating.evidence}` : undefined],
     ['Oxigenação', data.oxygenMode === 'supplemental' ? `Oxigênio suplementar${data.oxygenFlow ? ' · '+data.oxygenFlow+' L/min' : ''}` : data.oxygenMode === 'air' ? 'Ar ambiente' : undefined], ['Pressão sistólica', data.paSistolica], ['Pressão diastólica', data.paDiastolica],
     ['Frequência cardíaca', data.frequenciaCardiaca], ['Frequência respiratória', data.frequenciaRespiratoria],
-    ['Temperatura', data.temperatura], ['Saturação de O₂', data.saturacaoO2], ['Nível de consciência', data.nivelConsciencia],
+    ['Temperatura', data.temperatura], ['Saturação de O₂', data.saturacaoO2], ['Nível de consciência', describeConsciousness(data.nivelConsciencia)],
     ['Débito urinário', data.debitoUrinario], ['Proteinúria qualitativa', details.proteinuria],
     ['Modalidade do teste qualitativo', details.method], ['Proteinúria laboratorial', details.lab],
     ['Altura uterina', data.alturaUterina], ['BCF', data.bcf], ['Movimentação fetal', data.movimentacaoFetal],

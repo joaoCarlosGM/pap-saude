@@ -1,4 +1,4 @@
-import { normalizeRegistrationVitals } from '../clinical-registration/registration.validation'
+import { normalizeRegistrationVitals, registrationConsciousness } from '../clinical-registration/registration.validation'
 import {localClinicalLab} from './clinical-workspace'
 import {assessRegistration} from './clinical-assessment'
 import { createHash, randomUUID } from 'node:crypto'
@@ -180,9 +180,9 @@ async function workspace(userId: string, input?: unknown,
             try {
               const data = change.data
               if (data.saturacaoO2?.trim() && !/^\d{1,3}$/.test(data.saturacaoO2.trim())) throw new Error('INVALID_MEASURE')
-              const vitalSigns = normalizeRegistrationVitals({
+              const vitalSigns = { consciousness: registrationConsciousness(data.nivelConsciencia), ...normalizeRegistrationVitals({
                 ...data, temperatura: data.temperatura.replace(',', '.'), saturacaoO2: data.saturacaoO2 ?? '',
-              })
+              }) }
               row.state = saveDemo(row.state, change.data, {
                 assessment: assessRegistration(change.data), at: new Date().toISOString(), agendaIdentity: randomUUID(), encounterId: change.operationId,
               })

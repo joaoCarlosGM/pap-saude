@@ -26,6 +26,7 @@ export type Atendimento = {
   assessmentSource?: "ILLUSTRATIVE_FIXTURE" | "PAP_MEOWS_DEMO"
   assessment?: MeowsResult
   vitalSigns?: {
+    consciousness?: keyof typeof import('../../../lib/consciousness').consciousnessLabels
     systolicBp: number
     diastolicBp: number
     heartRate: number

@@ -22,7 +22,7 @@ async function main(){
       const account=await actor(role)
       const {userId}=await requireWorkspaceSession(account.session.token)
       const first=await showcaseState(userId)
-      const command={kind:'registration',generation:first.generation,operationId:randomUUID(),data:first.state.encounters[0].registration}
+      const command={kind:'registration',generation:first.generation,operationId:randomUUID(),data:{...first.state.encounters[0].registration,nivelConsciencia:'ALERT'}}
       const saved=await showcaseState(userId,command)
       assert.equal(saved.state.encounters.length,first.state.encounters.length+1)
       assert.equal(saved.state.encounters.at(-1)?.score,null)
