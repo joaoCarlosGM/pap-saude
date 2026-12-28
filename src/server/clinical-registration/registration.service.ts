@@ -4,9 +4,8 @@ import { AuditOutcome, Prisma, type ClinicalRegistrationOperation } from "@prism
 import { db } from "../db/client";
 import { validateSession } from "../auth/session.service";
 import { InvalidSessionError, ExpiredSessionError, RevokedSessionError, InactiveSessionUserError } from "../auth/session.errors";
-import { requirePermission } from "../iam/authorization.service";
+import { requireRegistrationAccess } from "../iam/registration-access";
 import { AccessDeniedError } from "../iam/authorization.errors";
-import { PERMISSIONS } from "../iam/permissions";
 import { createPatient, findPatientByCpf } from "../patients/patient.service";
 import { PatientCpfConflictError } from "../patients/patient.errors";
 import { hasActivePatientOrganizationLink, linkPatientToOrganization } from "../patients/patient-organization.service";
@@ -24,7 +23,6 @@ export class RegistrationOperationError extends Error {
 export type RegistrationStage = "AUTHORIZED" | "CLAIMED" | "PATIENT" | "PREGNANCY" | "ENCOUNTER" | "STARTED" | "VITALS" | "OBSTETRICS" | "EVALUATED" | "COMPLETED" | "FINALIZED";
 export type RegistrationIdentity = { sessionToken: string; organizationId: string; operationKey: string };
 type Actor = { userId: string; sessionId: string; organizationId: string };
-const permissions = [PERMISSIONS.PATIENT_READ, PERMISSIONS.PATIENT_CREATE, PERMISSIONS.PREGNANCY_READ, PERMISSIONS.PREGNANCY_CREATE, PERMISSIONS.ENCOUNTER_READ, PERMISSIONS.ENCOUNTER_CREATE, PERMISSIONS.ENCOUNTER_UPDATE, PERMISSIONS.VITAL_SIGNS_CREATE, PERMISSIONS.OBSTETRIC_DATA_CREATE, PERMISSIONS.MEOWS_READ, PERMISSIONS.MEOWS_EVALUATE] as const;
 
 function identity(input: RegistrationIdentity) {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.operationKey)) throw new RegistrationInputError();
@@ -44,7 +42,7 @@ async function authorize(input: RegistrationIdentity, tx: Prisma.TransactionClie
     }
     throw error;
   }
-  for (const permission of permissions) await requirePermission({ userId: actor.user.id, organizationId: input.organizationId, permission }, tx);
+  await requireRegistrationAccess(tx, actor.user.id, input.organizationId);
   return { userId: actor.user.id, sessionId: actor.session.id, organizationId: input.organizationId };
 }
 function selector(actor: Actor, keyHash: string) {

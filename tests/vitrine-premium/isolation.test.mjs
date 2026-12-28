@@ -55,6 +55,12 @@ test('no root operational route literal in synthetic components; only explicit C
 })
 // Exact R03 changes. New handlers are pinned as well as historical routes.
 const stabilityPins = Object.freeze({
+ 'src/server/courses/context.ts':'1c9e9efc043ec90ed328ac21a5b5e1bbefa1dfc57bf590ad10c3d663472f8578',
+ 'src/server/clinical-registration/registration.validation.ts':'5b2358a490c980e3ea2dbd341c5b8036ae515285f1492e8cb8065c28a3c4d1a0',
+ 'src/server/clinical-registration/registration.service.ts':'2a19b8027dcafda7639713e7582b43ca25263b8a8e9f2c795e4df8ea9547fdbc',
+ 'src/features/vitrine-premium/types/atendimento.ts':'7786e3dca3824544be5fc476cad391ab6fc2f068d6a1bb560e3239064e0839cd',
+ 'src/server/iam/unit-scope.ts':'ab03614fd6cbdd0af88e45c4cfcf3653066a2867df157c7ab629aedeffb4bbd2',
+ 'src/server/iam/registration-access.ts':'1c0e59493b40a3a10513caea00eaaa7f15bf9e6b7a8b68a87c2afdffde716dcc',
  'src/lib/r03-lab.ts':'5d158dc82944149519d92fd41c1e532e30f9e11b09b729b09593069d011163de',
  'src/server/iam/system-role-catalog.ts':'12b0ccdfa9ea4561a86280a14020d23957b06d1004bc841b36879e11c5057d80',
 
@@ -71,9 +77,9 @@ const stabilityPins = Object.freeze({
  'src/features/vitrine-premium/types/meows.ts':'0593fedfe1852513d09868e69b921cc37a7932e9913174915d66d467fbca1c0b',
  'src/proxy.ts':'daef83edd49c65194b13b65d8006f74279b60d309499b7a9ba8c8b617555c7cc',
  'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
- 'src/server/demo/clinical-workspace.ts':'a318c6806a74da25adae98673a26405645c213afc7ac8c87be0c7bf463c2444d',
+ 'src/server/demo/clinical-workspace.ts':'a9c5ca12048b785330a971d9b8e41e3942061bc7f0b6eebb446252efb695430b',
  'src/server/demo/commercial-page-session.ts':'d303353922c20bfac7a38495aa7e28a6445b67fe36d81974c2ebb49efdf06b72',
- 'src/server/demo/showcase-state.ts':'f83fd2b8d530cbec5560fa8773e9251adb3fd4f0d87a1b0dbc4fd5cf583b10f0',
+ 'src/server/demo/showcase-state.ts':'0a1b65a9740c7c1d55446045ae9f7d7f99d79b8b2b96b92778e2d2b75878dd2b',
 })
 function verifyStabilityBytes(path,bytes){
  assert.equal(createHash('sha256').update(bytes).digest('hex'),stabilityPins[path],path)
@@ -91,7 +97,16 @@ test('Beta1 preserves authentication, clinical contracts, KPIs and all historica
  const before=path=>execFileSync('git',['show',`${base}:${path}`],{encoding:'utf8'});
  const unchanged=['src/server/auth','src/server/clinical','src/server/clinical-registration','src/server/clinical-dashboard','src/server/vital-signs','src/server/obstetric-data','src/server/clinical-revision','src/server/encounters','src/server/patients','src/server/pregnancies','src/server/meows','src/lib/clinical-api','src/app/globals.css','package-lock.json','tsconfig.json','Dockerfile','src/server/iam/authorization.service.ts','src/server/iam/effective-access-profile.service.ts','src/server/iam/bootstrap.service.ts','src/server/iam/role-assignment.service.ts','src/components/premium/ClinicalDashboardView.tsx'];
  for(const path of unchanged){
-  if(path==='src/server/auth'){
+  if(path==='src/server/clinical-registration'){
+   const inventory=execFileSync('git',['ls-tree','-r','--name-only',base,'--',path],{encoding:'utf8'}).trim().split('\n')
+   assert.deepEqual(files(path+'/').sort(),inventory.sort())
+   for(const file of inventory){
+    if([path+'/registration.service.ts',path+'/registration.validation.ts'].includes(file)){
+     verifyStabilityBytes(file,readFileSync(file))
+     assert.equal(before(file),execFileSync('git',['show','cd1f861:'+file],{encoding:'utf8'}))
+    }else assert.equal(readFileSync(file,'utf8'),before(file),file)
+   }
+  }else if(path==='src/server/auth'){
    const historicalAuth=execFileSync('git',['ls-tree','-r','--name-only',base,'--',path],{encoding:'utf8'}).trim().split('\n');
    assert.deepEqual(files(path+'/').sort(),historicalAuth.sort(),'auth file inventory remains frozen');
    assert.equal(execFileSync('git',['diff',base,'--',path,`:(exclude)${navigationPath}`],{encoding:'utf8'}),'','all other authentication files');

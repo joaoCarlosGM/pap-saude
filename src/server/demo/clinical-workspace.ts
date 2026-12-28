@@ -1,3 +1,5 @@
+import { requireRegistrationAccess } from '../iam/registration-access'
+import { AccessDeniedError } from '../iam/authorization.errors'
 import { validateSession } from '../auth/session.service'
 import { requireOperationalMfa, OperationalMfaRequiredError } from '../auth/operational-mfa.service'
 import { getEffectiveAccessProfile } from '../iam/effective-access-profile.service'
@@ -27,6 +29,12 @@ export async function requireWorkspaceSession(token: string | undefined) {
     }
     try { await requireOperationalMfa(session,tx) } catch(error) {
       if (error instanceof OperationalMfaRequiredError) throw new CommercialMfaRequiredError()
+      throw error
+    }
+    try {
+      await requireRegistrationAccess(tx, session.user.id, role.organization!.id)
+    } catch (error) {
+      if (error instanceof AccessDeniedError) throw new CommercialAccessError(403)
       throw error
     }
     return {userId:'clinical:'+role.organization!.id+':'+session.user.id,displayName:session.user.displayName}

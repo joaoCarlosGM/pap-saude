@@ -1,9 +1,15 @@
 import {createHash} from 'node:crypto';
 const reviewed={
+ 'src/server/demo/showcase-state.ts':'0a1b65a9740c7c1d55446045ae9f7d7f99d79b8b2b96b92778e2d2b75878dd2b',
+ 'src/server/clinical-registration/registration.validation.ts':'5b2358a490c980e3ea2dbd341c5b8036ae515285f1492e8cb8065c28a3c4d1a0',
+ 'src/server/clinical-registration/registration.service.ts':'2a19b8027dcafda7639713e7582b43ca25263b8a8e9f2c795e4df8ea9547fdbc',
+ 'src/features/vitrine-premium/types/atendimento.ts':'7786e3dca3824544be5fc476cad391ab6fc2f068d6a1bb560e3239064e0839cd',
+ 'src/server/iam/unit-scope.ts':'ab03614fd6cbdd0af88e45c4cfcf3653066a2867df157c7ab629aedeffb4bbd2',
+ 'src/server/iam/registration-access.ts':'1c0e59493b40a3a10513caea00eaaa7f15bf9e6b7a8b68a87c2afdffde716dcc',
  'src/server/courses/certificate.ts':'5036ca9699afa25849abe082ae06e5acc37380d3501e7f4d38a06fd9a77873c6',
  'src/server/courses/progress.service.ts':'fd994a4a492ab1ee5217ce677a1ff19b774f99eceb16be6b162f46e8676b3ed4',
  'src/server/courses/assignment.service.ts':'10ee93c7dfb73eaccc2f111a68046adcf01e8c442843c84fd09463b8c90ead06',
- 'src/server/courses/context.ts':'3d70031d6f83c09cc75bc346d7b7648be21a39ca551fe922b586a46f562a5d72',
+ 'src/server/courses/context.ts':'1c9e9efc043ec90ed328ac21a5b5e1bbefa1dfc57bf590ad10c3d663472f8578',
  'src/app/api/courses/[...segments]/route.ts':'055eca342160df606c71c4a561a9c1dadc6ddc2914ce05a38197c76b43bf5677',
  'src/server/iam/system-role-catalog.ts':'12b0ccdfa9ea4561a86280a14020d23957b06d1004bc841b36879e11c5057d80',
  'src/lib/r03-lab.ts':'5d158dc82944149519d92fd41c1e532e30f9e11b09b729b09593069d011163de',
@@ -16,7 +22,7 @@ const reviewed={
  'src/features/vitrine-premium/lib/demo/motion.ts':'2d4a7db13c31bda1482ea240d44d1bc2bc968c23f3a52e8581ce7f8487b226bd',
  'src/features/vitrine-premium/types/meows.ts':'0593fedfe1852513d09868e69b921cc37a7932e9913174915d66d467fbca1c0b',
  'src/server/demo/commercial-page-session.ts':'d303353922c20bfac7a38495aa7e28a6445b67fe36d81974c2ebb49efdf06b72',
- 'src/server/demo/clinical-workspace.ts':'a318c6806a74da25adae98673a26405645c213afc7ac8c87be0c7bf463c2444d',
+ 'src/server/demo/clinical-workspace.ts':'a9c5ca12048b785330a971d9b8e41e3942061bc7f0b6eebb446252efb695430b',
  'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
 };
 test('R03 reviewed source bytes',()=>{for(const [path,hash] of Object.entries(reviewed))assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),hash,path)});

@@ -120,3 +120,37 @@ test('R03 scoped commands reject unknown resources, stale agenda updates and act
     await assert.rejects(send('create',{data:{...identity,birthDate:'1997-08-14'}}),/IDENTITY_CONFLICT/)
   }
 })
+
+test('P01 equivalent observations persist across Prisma and both synthetic stores', async t => {
+  await setup()
+  t.after(()=>db.$disconnect())
+  const {clinicalRegistrationService} = await import('../../src/server/clinical-registration/registration.service')
+  const pro = await actor()
+  const sales = await actor('COMMERCIAL')
+  const measures = {paSistolica:'120',paDiastolica:'80',frequenciaCardiaca:'90',
+    frequenciaRespiratoria:'16',temperatura:'37.5',saturacaoO2:'98'}
+  const input = {...pro.identity,payload:{
+    ...measures,cpf:'00000000001',nomeCompleto:'Paciente Sintética P01',dataNascimento:'1995-01-02',
+    primeiroAtendimento:true,dum:'',nivelConsciencia:'ALERT',debitoUrinario:'',proteinuria:'',
+    alturaUterina:'',bcf:'',movimentacaoFetal:'',edema:'',sangramentoVaginal:'',pesoAtual:'',
+    queixasPrincipais:'Acompanhamento pré-natal',observacoesProfissional:'',
+  }}
+  const result = await clinicalRegistrationService.submit(input)
+  assert.equal(result.replayed,false)
+  assert.equal((await clinicalRegistrationService.submit(input)).replayed,true)
+  const {encounterId} = result.registration
+  const stored = await db.vitalSigns.findUniqueOrThrow({where:{encounterId},
+    select:{systolicBp:true,diastolicBp:true,heartRate:true,respiratoryRate:true,temperature:true,oxygenSaturation:true}})
+  assert.equal(stored.temperature?.toNumber(),37.5)
+  for(const subject of [pro,sales]){
+    const {userId} = await requireWorkspaceSession(subject.session.token)
+    const {state,generation} = await showcaseState(userId)
+    const operationId = crypto.randomUUID()
+    await showcaseState(userId,{kind:'registration',generation,operationId,
+      data:{...state.encounters[0].registration,...measures,temperatura:'37,5'}})
+    const saved = (await showcaseState(userId)).state.encounters.find(e=>e.id===operationId)
+    assert.deepEqual(saved?.vitalSigns,{...stored,temperature:stored.temperature?.toNumber()})
+    assert.equal(saved?.registration?.temperatura,'37,5')
+    assert.equal(saved?.score,null)
+  }
+})

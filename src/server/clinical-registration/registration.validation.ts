@@ -42,6 +42,18 @@ function optionalBoolean(value: string): boolean | null {
   throw new RegistrationInputError();
 }
 
+export function normalizeRegistrationVitals(input: Pick<RegistrationData,
+  "paSistolica" | "paDiastolica" | "frequenciaCardiaca" | "frequenciaRespiratoria" | "temperatura" | "saturacaoO2">) {
+  return {
+    systolicBp: integerStorage(normalizePositiveInteger("systolicBp", numeric(input.paSistolica, true)!))!,
+    diastolicBp: integerStorage(normalizePositiveInteger("diastolicBp", numeric(input.paDiastolica, true)!))!,
+    heartRate: integerStorage(normalizePositiveInteger("heartRate", numeric(input.frequenciaCardiaca, true)!))!,
+    respiratoryRate: integerStorage(normalizePositiveInteger("respiratoryRate", numeric(input.frequenciaRespiratoria, true)!))!,
+    temperature: decimalStorage(normalizeTemperature(numeric(input.temperatura)), 999.9),
+    oxygenSaturation: normalizeOxygenSaturation(numeric(input.saturacaoO2)),
+  };
+}
+
 /** Reuses the authoritative domain validators; introduces no medical thresholds. */
 export function validateRegistrationPayload(value: unknown) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new RegistrationInputError();
@@ -62,12 +74,7 @@ export function validateRegistrationPayload(value: unknown) {
       },
       chiefComplaint: normalizeChiefComplaint(input.queixasPrincipais),
       vitalSigns: {
-        systolicBp: integerStorage(normalizePositiveInteger("systolicBp", numeric(input.paSistolica, true)!))!,
-        diastolicBp: integerStorage(normalizePositiveInteger("diastolicBp", numeric(input.paDiastolica, true)!))!,
-        heartRate: integerStorage(normalizePositiveInteger("heartRate", numeric(input.frequenciaCardiaca, true)!))!,
-        respiratoryRate: integerStorage(normalizePositiveInteger("respiratoryRate", numeric(input.frequenciaRespiratoria, true)!))!,
-        temperature: decimalStorage(normalizeTemperature(numeric(input.temperatura)), 999.9),
-        oxygenSaturation: normalizeOxygenSaturation(numeric(input.saturacaoO2)),
+        ...normalizeRegistrationVitals(input),
         consciousness: normalizeConsciousness((input.nivelConsciencia || ConsciousnessState.ALERT) as ConsciousnessState),
         urineOutputMl: integerStorage(normalizeUrineOutput(numeric(input.debitoUrinario))),
         proteinuria: normalizeProteinuria((input.proteinuria || ProteinuriaResult.NOT_PERFORMED) as ProteinuriaResult),

@@ -1,3 +1,4 @@
+import {activeUnitScope} from '../iam/unit-scope';
 import {lockCourseActorRows,lockCourseScope} from './transaction-locks';
 import {createHash} from 'node:crypto';
 import {Prisma} from '@prisma/client';
@@ -30,7 +31,15 @@ export async function withCourseActor<T>(token:string,action:(tx:Prisma.Transact
  });
 }
 export async function coursePermission(tx:Prisma.TransactionClient,userId:string,permission:PermissionKey,organizationId?:string){
- if(organizationId){await lockCourseScope(tx,organizationId);const org=await tx.organization.findUnique({where:{id:organizationId},include:{parent:{include:{parent:true}}}});if(!org?.isActive||org.status!=='ACTIVE'||(org.parent&&(!org.parent.isActive||org.parent.status!=='ACTIVE'))||(org.parent?.parent&&(!org.parent.parent.isActive||org.parent.parent.status!=='ACTIVE')))fail('COURSE_SCOPE_UNAVAILABLE',403);}
+ if(organizationId){
+   await lockCourseScope(tx,organizationId)
+   const org=await tx.organization.findUnique({where:{id:organizationId},include:{parent:{include:{parent:true}}}})
+   if(!org) fail('COURSE_SCOPE_UNAVAILABLE',403)
+   const available=org.type==='HEALTH_UNIT'
+     ? activeUnitScope(org)
+     : [org,org.parent,org.parent?.parent].every(scope=>!scope||(scope.isActive&&scope.status==='ACTIVE'))
+   if(!available) fail('COURSE_SCOPE_UNAVAILABLE',403)
+ }
  await requirePermission({userId,permission,organizationId},tx);
 }
 export async function requireUnit(tx:Prisma.TransactionClient,userId:string,organizationId:string,permission:PermissionKey){

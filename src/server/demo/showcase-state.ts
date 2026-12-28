@@ -1,3 +1,4 @@
+import { normalizeRegistrationVitals } from '../clinical-registration/registration.validation'
 import {localClinicalLab} from './clinical-workspace'
 import {assessRegistration} from './clinical-assessment'
 import { createHash, randomUUID } from 'node:crypto'
@@ -177,9 +178,17 @@ async function workspace(userId: string, input?: unknown,
             if (!known && (!synthetic.success || existing)) throw new ShowcaseStateError(400, 'SYNTHETIC_IDENTITY_REQUIRED')
             if (change.data.soapNotes?.length) throw new ShowcaseStateError(400, 'UNEXPECTED_SOAP_NOTES')
             try {
+              const data = change.data
+              if (data.saturacaoO2?.trim() && !/^\d{1,3}$/.test(data.saturacaoO2.trim())) throw new Error('INVALID_MEASURE')
+              const vitalSigns = normalizeRegistrationVitals({
+                ...data, temperatura: data.temperatura.replace(',', '.'), saturacaoO2: data.saturacaoO2 ?? '',
+              })
               row.state = saveDemo(row.state, change.data, {
                 assessment: assessRegistration(change.data), at: new Date().toISOString(), agendaIdentity: randomUUID(), encounterId: change.operationId,
               })
+              const saved = row.state.encounters.at(-1)
+              if (!saved || saved.id !== change.operationId) throw new Error('ENCOUNTER_ID_MISMATCH')
+              saved.vitalSigns = vitalSigns
             } catch { throw new ShowcaseStateError(400, 'INVALID_SYNTHETIC_REGISTRATION') }
           } else if (change.kind === 'create') {
             const patient = row.state.patients.find(item => normalizeIdentifier(item.cpf) === change.data.document)

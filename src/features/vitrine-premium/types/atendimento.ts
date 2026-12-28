@@ -25,6 +25,14 @@ export type Atendimento = {
 
   assessmentSource?: "ILLUSTRATIVE_FIXTURE" | "PAP_MEOWS_DEMO"
   assessment?: MeowsResult
+  vitalSigns?: {
+    systolicBp: number
+    diastolicBp: number
+    heartRate: number
+    respiratoryRate: number
+    temperature: number | null
+    oxygenSaturation: number | null
+  }
   registration?: RegistrationData
   score: number | null
   classificacao: ClassificacaoAtendimento

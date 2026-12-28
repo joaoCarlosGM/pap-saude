@@ -21,6 +21,16 @@ export async function verifyWorkspaceContract(alice:string,bob:string){
     await assert.rejects(showcaseState(bob, change), /SYNTHETIC_GENERATION_CHANGED/)
     await assert.rejects(showcaseState(alice, { ...change, data: { ...registration, nomeCompleto: 'Pessoa Real' } }), /SYNTHETIC_OPERATION_CONFLICT/)
     await assert.rejects(showcaseState(alice, { ...change, operationId: randomUUID(), data: { ...registration, nomeCompleto: 'Pessoa Real' } }), /SYNTHETIC_IDENTITY_REQUIRED/)
+    const saved = (await showcaseState(alice)).state.encounters.at(-1)
+    assert.equal(saved?.id,change.operationId)
+    assert.deepEqual(saved?.vitalSigns, {
+      systolicBp:Number(registration.paSistolica),diastolicBp:Number(registration.paDiastolica),
+      heartRate:Number(registration.frequenciaCardiaca),respiratoryRate:Number(registration.frequenciaRespiratoria),
+      temperature:registration.temperatura ? Number(registration.temperatura.replace(',','.')) : null,
+      oxygenSaturation:registration.saturacaoO2 ? Number(registration.saturacaoO2) : null,
+    })
+    await assert.rejects(showcaseState(alice,{...change,operationId:randomUUID(),data:{...registration,saturacaoO2:'1e2'}}),/INVALID_SYNTHETIC_REGISTRATION/)
+    assert.deepEqual(await showcaseState(alice),first)
     const noteId = randomUUID()
     const withNote = await showcaseState(alice, { kind: 'soap', generation: first.generation, operationId: noteId,
       encounterId: change.operationId, note: { id: noteId, recordedAt: '2026-12-08T11:00:00Z', author: 'enfermagem',
