@@ -45,3 +45,18 @@ Portas 25443 e 25444 para os contratos sintéticos, 25445 para acesso comercial 
 - d5b491e. `tsx --test --test-concurrency=1 tests/stability/clinical.test.ts tests/stability/registration-access.test.ts` aprovou 7 casos, incluindo recusa de unidade sem vínculo, bloqueio comercial, suspensão e contagem dos três eventos de seleção. Isolamento 9 PASS e catálogo 14 PASS. TypeScript e lint com saída 0.
 - 561b911. `tsx tests/stability/unit-browser.ts` contra Next dev Webpack local em 127.0.0.1 porta 3118. O formulário original falhou ao submeter com origem nula. A seleção passou a usar ação autenticada após hidratação, mantendo as verificações de origem e MFA. Chromium 375 × 820, teclado e ponteiro. URL da carteirinha 200 → 404 vazio → 200, bytes idênticos. Comando obsoleto 409 e destino inalterado. Zero pageerrors, saída 0. Sessão verificada de fixture, sem comprovar login de navegador para R11. Aviso Webpack sobre createRequire em synthetic-pdf.ts permanece para avaliação. A revisão 561b911 altera somente o teste em relação a d5b491e.
 - Este resultado não substitui a validação da futura imagem ou o aceite do CTO. Histórico preservado no Git em 508d8da.
+
+## P01 · revisão incremental de 28/12/2026 · NO-GO
+
+Referência c99a1c5 sobre f724539. Linux, PostgreSQL descartável em loopback 25443 e 25444, dados sintéticos. [Resultados sanitizados e comandos](evidencias/tests/p01-relacional.json). Os ensaios foram feitos durante a implementação. Não constituem uma execução integral da candidata.
+
+| Requisito | Resultado observado frente ao esperado | Estado |
+|---|---|---|
+| P01 upgrade | 17 linhas anteriores preservaram IDs, vínculo, movimento, sangramento, edema e updatedAt. Versão 1 sem detalhamento inferido. DDL sintético reaplicado em ambos os bancos | PASS no recorte |
+| P01 contrato | 52 casos de cliente e observações, 21 de integração institucional e 6 de laboratório aprovados. Incluem conflitos, concorrência, rollback e autorização | PASS no recorte |
+| P01 SQL | Reexecução ampliada de um dos seis casos. Leitura independente nos dois bancos confirmou vínculo, campos originais, ausência de duplicação da consulta e recusa em outro escopo. Falha do verificador pré-commit reverteu a operação | PASS |
+| R28 | Parada dos dois PostgreSQL, recusa offline e igualdade dos estados após reinício. Falta reinício da pilha completa com imagem candidata | NOT RUN integral |
+| P01 integridade | 9 testes de isolamento, 14 de catálogo e 1 do manifesto. As 36 migrations anteriores continuam comparadas com Git. A 37ª tem hash próprio. Arquivos alterados têm verificações exatas de bytes | PASS |
+| P08 | tsc --noEmit --incremental false, ESLint nos arquivos alterados e git diff --check retornaram 0. Cobertura e CI final pendentes | NOT RUN integral |
+
+A primeira tentativa offline encontrou P1001 genérico. A correção consulta o transporte apenas em falha de conexão, sem repetir gravações. O manifesto primeiro tentou buscar a migration nova em commit anterior à criação dela. A verificação corrigida compara também a lista histórica completa. O driver pg emitiu aviso sobre consultas concorrentes no mesmo cliente. Investigar antes de atualizar para pg 9. A imagem PostgreSQL com o digest exato da suíte H47 não estava disponível localmente. Nenhuma substituição de digest, download ou build Docker. Preservados os estados da matriz histórica.

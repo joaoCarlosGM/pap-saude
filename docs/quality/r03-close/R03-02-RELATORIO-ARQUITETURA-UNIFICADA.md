@@ -83,3 +83,41 @@ d8e9c2b atualiza apenas o seed R03 local identificado por auditoria, contas sint
 A lacuna de troca de unidade descrita acima foi tratada no laboratório local. O servidor exige escolha explícita entre vínculos profissionais ativos quando há várias UBS. A seleção é registrada por sessão em evento CLINICAL_UNIT_SELECTED. Uma sessão nova não herda a escolha. Cada leitura ou escrita revalida a autorização e o escopo. Suspender o vínculo escolhido exige nova escolha, sem redirecionar comandos para outra UBS. O mesmo profissional voltou ao estado anterior sem perda. O perfil comercial não pode selecionar uma UBS. A página de escolha e a ação de servidor exigem o ambiente sintético isolado. Não existe autorização para ativação em produção.
 
 O estoque sintético continua em JSON e o institucional em Prisma. O controle de escopo não elimina essa divergência. Restam testes de concorrência entre várias abas e sessões durante revogação de acesso e mudanças de UBS.
+
+## P01 · revisão incremental de 28/12/2026 · NO-GO
+
+Base f724539. Implementações 33a049d e c99a1c5 em Linux com PostgreSQL local descartável. Escopo limitado ao cadastro e à consulta obstétrica. A lista exata de arquivos é reproduzível com `git diff --name-only f724539 c99a1c5`.
+
+A API institucional e o adaptador de laboratório passam pelo validador de registro e pelo repositório Prisma em `src/server/registration-repository.ts`. O primeiro conserva a transação institucional. O segundo usa exclusivamente o banco sintético selecionado pelo servidor. A identificação do paciente cadastrado é reidratada por vínculo ativo. Atendimento, sinais vitais, observações e novas notas SOAP de consultas relacionais têm linhas próprias. A consulta mantém o texto de origem, estado da política e versão do protocolo. Nenhuma política clínica foi liberada.
+
+```mermaid
+sequenceDiagram
+  participant A as API do laboratório
+  participant I as IAM
+  participant S as Banco sintético do contexto
+  A->>I: Validar sessão, MFA, perfil e unidade, manter travas
+  A->>S: Abrir transação, definir escopo e travar workspace
+  A->>S: Validar geração e operação, inserir grafo e revisão
+  A->>I: Revalidar sessão dentro da transação IAM
+  alt Sessão válida
+    A->>S: Commit local
+    A->>I: Encerrar transação IAM
+  else Falha antes do commit
+    A->>S: Rollback local
+  end
+```
+
+As políticas de linha e chaves compostas vinculam escopo, geração e registro. O perfil comercial permanece separado por usuário. No laboratório profissional a chave de compartilhamento é a UBS. A revalidação usa o contexto assíncrono da rota. Um chamador interno direto não recebe automaticamente essa proteção. Não existe commit distribuído. Uma queda após a última verificação pode deixar a gravação sintética confirmada sem resposta. Reconciliar pelo identificador original da operação antes de repetir. A prova de falha injetada não esgota as corridas de revogação.
+
+### Decisões para revisão clínica · PENDING CTO APPROVAL
+
+| Campo | Persistência | Decisão humana pendente |
+|---|---|---|
+| Movimentação | Presente, reduzida, ausente e não avaliada em detalhe. Booleano legado separado | Confirmar vocabulário e distinção entre reduzida e ausente |
+| Sangramento | Ausente, leve, moderado, intenso ou não avaliado. Booleano não gera intensidade | Validar definições e aplicabilidade |
+| Edema | Ausência explícita e graus de 1+ a 4+ conservam a grafia original. Branco e não avaliado permanecem distintos | Confirmar escalas e localização. NONE antigo pode refletir o padrão anterior |
+| Consciência | Seleção institucional explícita nos novos registros. Descrições antigas sem conversão | Validar apresentação retrospectiva sem equivalências inferidas |
+
+A migration 37 mantém as linhas prévias em v1 LEGACY e separa novas observações v2 por origem. A compatibilidade da assinatura antiga serve apenas para repetição de operações já concluídas. Nenhuma alteração no motor científico. Revisão clínica ainda não realizada.
+
+**Limites de aceite** — O workspace ainda guarda extensões do formulário, projeções do perfil e eventos de prontuário e agenda em JSON. Registros históricos continuam legíveis no formato anterior. O esquema sintético tem DDL próprio, sem equivalência integral de todos os módulos e vínculos institucionais. Faltam a convergência dessas operações, o ensaio de repetição com assinatura v1 real em base descartável e a prova integral de revogação concorrente. G02 permanece aberto.
