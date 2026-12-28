@@ -51,3 +51,29 @@ end
 O contrato tests/helpers/workspace-contract.ts passou nas integrações sintéticas. A API institucional ficou bloqueada no laboratório. Ainda é preciso convergir os repositórios e provar a migração de escopos sem exposição cruzada. MEOWS preservado.
 
 **Aceite R03.2 — FAIL**
+
+## Revisão 02 · 28/12/2026 · P01 e P02 · NO-GO
+
+Complemento local a cd1f861. [Evidências por revisão](evidencias/tests/p01-p02-regressao.csv) e [método](R03-06-RELATORIO-TESTES-E-REGRESSAO.md). Os contratos anteriores permanecem históricos.
+
+```mermaid
+sequenceDiagram
+  participant U as Profissional ou comercial
+  participant API as API showcase-state
+  participant IAM as Prisma IAM
+  participant S as PostgreSQL sintético
+  U->>API: POST com sessão e origem
+  API->>IAM: Validar sessão e contexto
+  API->>API: Ler corpo limitado
+  API->>IAM: Revalidar sujeito, MFA e permissões sob bloqueio
+  API->>S: Gravar no escopo derivado pelo servidor
+  S-->>API: Confirmar transação com auditoria
+  API->>IAM: Liberar bloqueios
+  API-->>U: Responder
+```
+
+813ef48 protege leitura, comandos, cartão e documento com bloqueios compartilhados de sessão, usuário, fatores, vínculos e concessões. A unidade clínica inclui seus ancestrais. A recusa de revogação concorrente foi observada para suspensão de vínculo. Transações em bancos distintos ainda não têm confirmação atômica distribuída. Queda de conexão e inclusão simultânea de novo vínculo exigem provas próprias.
+
+cf0943a exige seleção institucional explícita nos novos atendimentos. O pré-validador e o servidor deixaram de presumir ALERT. A API interpreta descrições antigas somente ao ler o histórico ou reproduzir uma operação já registrada. Nenhuma pontuação clínica foi liberada. O estado JSON do fluxo sintético e as tabelas Prisma institucionais permanecem distintos. Ainda faltam um repositório único, a troca de UBS e a representação sem perda de detalhes obstétricos.
+
+d8e9c2b atualiza apenas o seed R03 local identificado por auditoria, contas sintéticas e escopo ativo. Uma concessão anterior registrada impede recriação após revogação. O LMS usa os serviços institucionais de publicação, matrícula, progresso, avaliação e certificado sintético. A nova verificação de logout usa login por senha e MFA por código de recuperação. Falta homologação no navegador da revisão consolidada.

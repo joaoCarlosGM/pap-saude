@@ -21,3 +21,19 @@ Contrato compartilhado em tests/helpers/workspace-contract.ts com 4 integraçõe
 Cobertura global NOT RUN. chart abaixo de 90/85. Reprodução local limitada por checksum Prisma HTTP 403 e disco Docker VFS. PostgreSQL local aplicou 36 migrations SQL. CI confirmou upgrade, replay, restauração e reinício com sete sessões MFA. H47 FAIL conforme relatório 03. Os totais locais são transcrição dos ensaios durante a implementação, sem logs brutos recuperáveis aqui. Reexecutar antes do aceite.
 
 **Aceite R03.6 — FAIL**
+
+## Revisão 02 · 28/12/2026 · Ensaios direcionados · NO-GO
+
+Linux amd64, PostgreSQL 16 descartável em loopback, Node 24. [Resultados filtrados](evidencias/tests/p01-p02-regressao.csv). As linhas são verificações individuais, não casos homologados. Cada arquivo alterado pode ser recuperado com git show --stat no SHA indicado. Saída 0 nos ensaios aprovados abaixo, exceto as primeiras tentativas identificadas em separado.
+
+| Base | Procedimento | Esperado e observado |
+|---|---|---|
+|813ef48|tsx --test tests/stability/registration-access.test.ts e, em pap_beta1_test separado, tsx --test tests/commercial-beta/access.test.ts|1 + 4 PASS. Segunda conexão encontrou 55P03 enquanto o vínculo estava protegido. Após suspensão, recusa 403. Origem de teste configurada em 127.0.0.1 porta 3110 após erro inicial de ativação MFA.|
+|cf0943a|tsx --test tests/p0-remediation/clinical-registration-client.test.ts e clinical-registration.integration.test.ts no mesmo diretório|49 + 21 PASS. Recusa de campo ausente, transações, autorização e reversão. Banco pap_p0_registration_test.|
+|cf0943a|tsx --test tests/stability/clinical.test.ts e tsx tests/stability/restart.ts com before, offline, after|Quatro testes passaram antes de colisão com CPF sintético de outra UBS. Após isolar o CPF, o quinto passou com nova asserção 409 entre UBS. Dois bancos parados e religados, recusa offline e hashes preservados.|
+|cf0943a|node --test tests/vitrine-premium/{meows,meows-integration,isolation}.test.mjs e node --import ./tests/protocols/load.mjs --test tests/protocols/catalog.test.mjs|A dependência pura de rótulos inicialmente falhou no controle de isolamento. Após fixar o hash e autorizar o módulo específico, 9 testes de isolamento passaram. Contratos do catálogo 14 PASS. Motor científico inalterado.|
+|6fd3ff9|tsx --test --test-name-pattern="migration manifest" tests/admin-beta-deployment/deployment.test.ts|1 PASS. Manifesto e alterações exatas do Compose.|
+|d8e9c2b|tsx scripts/local/seed-unified.ts e tsx tests/stability/lab-courses.ts em pap_r03_close com marcador descartável|Duas contas retomaram a aula após logout e MFA. Certificado restrito ao titular aprovado. Após reinício, SQL associou 2 matrículas, 4 aulas concluídas, 2 aprovações e 2 eventos de acesso pelo titular. Nova execução do seed preservou a revogação.|
+|d8e9c2b|Seed histórico 99fc078 seguido por duas execuções do seed atual em outro banco descartável|13 usuários, uma concessão auditada e um vínculo vigente nas duas leituras. Após corrigir o nome do campo temporal para occurredAt, repetido em base limpa. TypeScript sem erros e lint dos arquivos alterados aprovado.|
+
+Portas 25443 e 25444 para os contratos sintéticos, 25445 para acesso comercial e 16436 para LMS. Clusters parados ao terminar. Sem build Docker, sem CI novo. O CI 52284399047 informado pelo CTO cobre cd1f861. Não comprova estes commits. Permanecem pendentes cobertura, execução integral da matriz e revalidação visual.

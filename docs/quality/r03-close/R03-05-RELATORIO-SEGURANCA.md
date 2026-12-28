@@ -9,3 +9,11 @@ Examinar dependências, isolamento e trilha. Antes de 59cb58c, aplicação com 3
 detect-secrets --no-verify gerou 2.549 sinais em 171 arquivos (2.391 hexadecimais, 75 Basic Auth, 52 palavras-chave, 31 base64, 26 sinais em src). Não houve verificação integral de validade. Sem valores publicados. Repetir triagem privada, análise estática e controles CSRF, XSS, autorização entre municípios, recuperação e cookies. Não há atestado de ausência de segredos ou de segurança global.
 
 **Aceite R03.5 — BLOCKED**
+
+## Revisão 02 · 28/12/2026 · P06 · NO-GO
+
+6fd3ff9. Linux, análise estática contextual do resultado privado detect-secrets já gerado, sem nova varredura ou autenticação externa. [Classificação das 2.549 ocorrências em 171 arquivos](evidencias/security/P06-triagem.csv). O número da linha de origem foi preservado. A coluna de comparação utiliza 342a42d, onde os 2.391 sinais hexadecimais coincidem com os identificadores registrados. Essa referência não prova a revisão exata da varredura. Não se publicaram os valores ou suas impressões individuais.
+
+Foram separados 2.391 hashes ou referências, 75 URIs de laboratório ou teste, 29 integridades SHA512, 30 fixtures, 22 identificadores, referências e verificações de tipo, uma senha fixa de desenvolvimento e um sinal não reconciliado em ci.yml, linha original 58. A classificação contextual não verifica validade. O sinal do CI continua pendente. A versão de origem exata ou o diff local da época permitiria verificar essa divergência.
+
+No docker-compose.yml local, PostgreSQL exige POSTGRES_PASSWORD fornecida no ambiente e escuta somente no loopback. A alteração não muda a senha de um volume existente. Não houve rotação, remoção de dados ou alteração de infraestrutura. Não reutilizar o valor histórico. Antes de iniciar com volume antigo, revisar sua credencial localmente. A verificação do manifesto confirmou o delta exato permitido. O Compose não foi executado. G07 ainda requer avaliação da candidata.
