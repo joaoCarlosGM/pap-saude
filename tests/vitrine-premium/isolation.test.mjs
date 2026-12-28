@@ -55,12 +55,26 @@ test('no root operational route literal in synthetic components; only explicit C
 })
 // Exact R03 changes. New handlers are pinned as well as historical routes.
 const stabilityPins = Object.freeze({
+ 'src/server/vital-signs/vital-signs.service.ts':'3032f1d4f1866ce2149b5d299a440a354d6267baea3746cdd0c7204093412e7f',
+ 'src/server/obstetric-data/obstetric-data.types.ts':'02e5243954d3f22dec8427f61de8c111828bed33d8d13e84c04f9f307f699745',
+ 'src/server/obstetric-data/obstetric-data.service.ts':'f4138cf7abce555a0e8affce013a39619b4aa1fd8e4b9794a12fa14d5a5276dd',
+ 'src/server/encounters/encounter.service.ts':'20626c47cbcc2333b76e7c7f3ee5da10c834e8438157b22eac8ade0d3efd4b86',
+ 'src/server/demo/showcase-documents.ts':'c9c7c5147ded0115302186b5c9cd934c5d2b3d375dbf989fa62de3e53c0b8f93',
+ 'src/components/registro/steps/ObstetricStep.tsx':'6be95e0408773adda4abd98a55db8d082571067268a80512528652f2cf37a1be',
+ 'prisma/schema.prisma':'663e1d7523d62f8f60249b6210bd0f7ed010616bea716d24f8126e41d88eb6fa',
+ 'deploy/admin-beta/migration-manifest.json':'aba3d1db8c5c4e30835d90cf507f1027a381265627f9182098740014255dd606',
+ 'src/server/registration-repository.ts':'7da5268d1a260a0959d4ffa9c40b439029bd97dc1ab04e8501eb95d0c68edba0',
+ 'src/server/demo/workspace-records.ts':'8f4f186809158236ea1cdf075d5005e4da15ba19d5b105fe385bd1417eba645f',
+ 'src/server/demo/workspace-commit.ts':'6e4de8e69a21c40462810492fc63e4f8b7af6b67f1a29f95b610acc815b3b39f',
+ 'src/lib/obstetric-observation.ts':'e5a528a4e10592b17fadd288dec47c232e4e496e9babbf609ec824c4d2bd9da8',
+ 'scripts/stability/003-clinical.sql':'5dbd7b55ab92e4343f53a397da6e8032a9b495d57ea6464564ab23ead3c8cb79',
+ 'prisma/migrations/20261228010000_r03_observations/migration.sql':'2d5433d0e8f1989c9f40a387451d97491b4f5374d9d4714fac01e31f08555bb1',
  'src/app/selecionar-ubs/UnitPicker.tsx':'0a77f80915568e9a0294b322121276ff99062fe8010f1bd609a73b16bdc1201a',
  'src/features/vitrine-premium/components/demo/DemoProvider.tsx':'9b25a0fc04197df02f151eeeee81af1bc8a82c8dddb1b5c6ea5a4aebcde94869',
  'src/app/(showcase)/vitrine/pacientes/[id]/page.tsx':'0570ca7f9307f5f51cdcd2e5939cc1a7846228b473ab878d639946c39c97d708',
  'src/app/(showcase)/vitrine/layout.tsx':'f04bd6a9e5afc124135863eab47e1c744f2d257f10f638db72418522a21db050',
  'src/app/selecionar-ubs/page.tsx':'ea9b9b0b9cafadb4b34c2ce5f5019edd722ccc0713600f7056412b3a76aa6139',
- 'src/lib/clinical-api/registration-preflight.ts':'1bdead4c325c6ddac527b3fca6930acb2690fc044180b5d3a27c1736b01ae19b',
+ 'src/lib/clinical-api/registration-preflight.ts':'df36dc3e32f0bbfe018432274d1c8a2214830d4b1bb376c8b5e5d4ba42f26ca4',
  'src/features/vitrine-premium/components/registro/steps/VitalSignsStep.tsx':'89c0d679c764828c2fd06c1ac46ea41155f2d4366070655fec3fce6089932a99',
  'src/features/vitrine-premium/components/registro/steps/ResultStep.tsx':'e4ea3db3aa7cffd97f6f3816f2a780be8b20d69fb69b12c1681f1cd6d443a285',
  'src/features/vitrine-premium/components/registro/RegistrationWizard.tsx':'1c220cc30e917c753c6e96c72ed1093113668b5ce4384ee50da484e28e0b0d64',
@@ -69,8 +83,8 @@ const stabilityPins = Object.freeze({
  'src/lib/consciousness.ts':'09dfd06e14560a427f4a542cb3644f15590322289785793a40dc43fabd8ff959',
  'src/server/demo/commercial-access.service.ts':'567480397dcbbdb7bf7d0b1bc02d1379590a146b41933764889b9be59880f9ee',
  'src/server/courses/context.ts':'1c9e9efc043ec90ed328ac21a5b5e1bbefa1dfc57bf590ad10c3d663472f8578',
- 'src/server/clinical-registration/registration.validation.ts':'e25d87e35043883e5c4b03f9bbac4a63316770e8e63dd5db7676d8e34d20a3c8',
- 'src/server/clinical-registration/registration.service.ts':'2a19b8027dcafda7639713e7582b43ca25263b8a8e9f2c795e4df8ea9547fdbc',
+ 'src/server/clinical-registration/registration.validation.ts':'84f8c7a560054991e395cb9caf51ba2134ff09933281fd05c50c45e3f6b7e845',
+ 'src/server/clinical-registration/registration.service.ts':'2b6491df2413d4df16f29f94a3b406aa6561eb2f08b3007a57484091b0c3780e',
  'src/features/vitrine-premium/types/atendimento.ts':'0c1e80bb670a4beb58ce2d2503fbb9615ffc0a3675a141b73ddc085e34707221',
  'src/server/iam/unit-scope.ts':'ab03614fd6cbdd0af88e45c4cfcf3653066a2867df157c7ab629aedeffb4bbd2',
  'src/server/iam/registration-access.ts':'1c0e59493b40a3a10513caea00eaaa7f15bf9e6b7a8b68a87c2afdffde716dcc',
@@ -90,9 +104,9 @@ const stabilityPins = Object.freeze({
  'src/features/vitrine-premium/types/meows.ts':'0593fedfe1852513d09868e69b921cc37a7932e9913174915d66d467fbca1c0b',
  'src/proxy.ts':'daef83edd49c65194b13b65d8006f74279b60d309499b7a9ba8c8b617555c7cc',
  'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
- 'src/server/demo/clinical-workspace.ts':'b23ac2fa87cba4dbab95fca4ca8b0fc937c1325e126ff1deaa63f8e33e0f17df',
+ 'src/server/demo/clinical-workspace.ts':'39ce9c53fe4335efe3b596890f0ab9f41bdebd629a325b160cde9b23dba59a04',
  'src/server/demo/commercial-page-session.ts':'295317b220196ba1b49525a113130fe57e94db643c8d3a49f3e5aadc7d7850cd',
- 'src/server/demo/showcase-state.ts':'bd091bd2f85371300f86ede9a968fe3f9f6a5e7d2494011a0f3ae0c241a8a875',
+ 'src/server/demo/showcase-state.ts':'c111eab91dedeafc5f7a87670eb328f569c1aa6093db15524c70d0b1f7b3a044',
 })
 function verifyStabilityBytes(path,bytes){
  assert.equal(createHash('sha256').update(bytes).digest('hex'),stabilityPins[path],path)
@@ -110,18 +124,19 @@ test('Beta1 preserves authentication, clinical contracts, KPIs and all historica
  const before=path=>execFileSync('git',['show',`${base}:${path}`],{encoding:'utf8'});
  const unchanged=['src/server/auth','src/server/clinical','src/server/clinical-registration','src/server/clinical-dashboard','src/server/vital-signs','src/server/obstetric-data','src/server/clinical-revision','src/server/encounters','src/server/patients','src/server/pregnancies','src/server/meows','src/lib/clinical-api','src/app/globals.css','package-lock.json','tsconfig.json','Dockerfile','src/server/iam/authorization.service.ts','src/server/iam/effective-access-profile.service.ts','src/server/iam/bootstrap.service.ts','src/server/iam/role-assignment.service.ts','src/components/premium/ClinicalDashboardView.tsx'];
  for(const path of unchanged){
-  if(path==='src/server/clinical-registration'){
+  if(['src/server/clinical-registration','src/server/vital-signs','src/server/obstetric-data','src/server/encounters'].includes(path)){
    const inventory=execFileSync('git',['ls-tree','-r','--name-only',base,'--',path],{encoding:'utf8'}).trim().split('\n')
    assert.deepEqual(files(path+'/').sort(),inventory.sort())
    for(const file of inventory){
-    if([path+'/registration.service.ts',path+'/registration.validation.ts'].includes(file)){
+    if(Object.hasOwn(stabilityPins,file)){
      verifyStabilityBytes(file,readFileSync(file))
      assert.equal(before(file),execFileSync('git',['show','cd1f861:'+file],{encoding:'utf8'}))
     }else assert.equal(readFileSync(file,'utf8'),before(file),file)
    }
   }else if(path==='src/lib/clinical-api'){
    const preflight=path+'/registration-preflight.ts'
-   assert.equal(readFileSync(preflight,'utf8'),before(preflight).replace('data.nivelConsciencia || "ALERT"','data.nivelConsciencia'))
+   verifyStabilityBytes(preflight,readFileSync(preflight))
+   assert.equal(execFileSync('git',['show','f724539:'+preflight],{encoding:'utf8'}),before(preflight).replace('data.nivelConsciencia || "ALERT"','data.nivelConsciencia'))
    assert.equal(execFileSync('git',['diff',base,'--',path,':(exclude,literal)'+preflight],{encoding:'utf8'}),'')
   }else if(path==='src/server/auth'){
    const historicalAuth=execFileSync('git',['ls-tree','-r','--name-only',base,'--',path],{encoding:'utf8'}).trim().split('\n');
@@ -144,7 +159,9 @@ test('Beta1 preserves authentication, clinical contracts, KPIs and all historica
  const old=before('prisma/schema.prisma'),current=readFileSync('prisma/schema.prisma','utf8');
  const blocks=text=>new Map([...text.matchAll(/^(model|enum) (\w+) \{[\s\S]*?^\}/gm)].map(m=>[m[2],m[0]]));
  const baseline=blocks(old),updated=blocks(current),normalize=text=>text.replace(/^.*\b(?:Course|CourseVersion|CourseAsset|CoursePublication|CourseAudience|CourseAssignment|CourseEnrollment)\??(?:\[\])?.*$/gm,'').replace(/(invitationId String)\?/, '$1').replace(/(invitation AccessInvitation)\?/, '$1').replace(/^.*course(?:Enrollment|Publication)Id String\?.*$/gm,'').replace(/\s+/g,' ').trim();
- for(const [name,block]of baseline)assert.equal(normalize(updated.get(name)||''),normalize(block),`existing schema ${name}`);
+ verifyStabilityBytes('prisma/schema.prisma',Buffer.from(current))
+ const prior=blocks(execFileSync('git',['show','f724539:prisma/schema.prisma'],{encoding:'utf8'}))
+ for(const [name,block]of baseline)assert.equal(normalize((name==='ObstetricData'?prior:updated).get(name)||''),normalize(block),`existing schema ${name}`);
  const newModels=[...updated.keys()].filter(n=>!baseline.has(n));assert.deepEqual(newModels.sort(),['Course','CourseVersion','CourseModule','CourseLesson','CourseAsset','CourseAssessment','CourseQuestion','CoursePublication','CourseAudience','CourseAssignment','CourseEnrollment','CourseProgress','CourseAttempt'].sort());
  const sql=readFileSync('prisma/migrations/20261030090000_beta1_courses_lms/migration.sql','utf8');
  for(const [,table]of sql.matchAll(/ALTER TABLE "?([a-z_]+)"?/g))assert.ok(table.startsWith('course_')||table==='courses'||table==='user_notifications',table);

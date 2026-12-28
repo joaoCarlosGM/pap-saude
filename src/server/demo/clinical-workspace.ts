@@ -1,3 +1,4 @@
+import {workspaceCommit} from './workspace-commit'
 import { lockCourseActorRows, lockCourseScope } from '../courses/transaction-locks'
 import { InvalidSessionError, ExpiredSessionError, RevokedSessionError, InactiveSessionUserError } from '../auth/session.errors'
 import { requireRegistrationAccess } from '../iam/registration-access'
@@ -54,7 +55,10 @@ async function resolveWorkspace<T>(token:string|undefined,action:(subject:Subjec
       await lockCourseActorRows(tx,session.user.id,session.session.id)
       const execute = (subject: Subject) => {
         if (expectedId !== undefined && expectedId !== subject.userId) throw new CommercialAccessError(403)
-        return action(subject)
+        return workspaceCommit.run(async()=>{
+          const current=await validateSession(token,{client:tx,updateLastSeen:false})
+          if(current.session.id!==session.session.id || current.user.id!==session.user.id) throw new CommercialAccessError(403)
+        },()=>action(subject))
       }
       if (!lab) return execute(await authorizeCommercialActor(tx,session))
       const profile = await getEffectiveAccessProfile(session.user.id,tx)

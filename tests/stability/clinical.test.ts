@@ -130,10 +130,11 @@ test('P01 equivalent observations persist across Prisma and both synthetic store
   const sales = await actor('COMMERCIAL')
   const measures = {paSistolica:'120',paDiastolica:'80',frequenciaCardiaca:'90',
     frequenciaRespiratoria:'16',temperatura:'37.5',saturacaoO2:'98'}
+  const observations={movimentacaoFetal:'reduzida',edema:'nao_avaliado',sangramentoVaginal:'moderado'} as const
   const input = {...pro.identity,payload:{
     ...measures,cpf:'000'+(await import('node:crypto')).randomInt(100000000).toString().padStart(8,'0'),nomeCompleto:'Paciente Sintética P01',dataNascimento:'1995-01-02',
     primeiroAtendimento:true,dum:'',nivelConsciencia:'ALERT',debitoUrinario:'',proteinuria:'',
-    alturaUterina:'',bcf:'',movimentacaoFetal:'',edema:'',sangramentoVaginal:'',pesoAtual:'',
+    alturaUterina:'',bcf:'',...observations,pesoAtual:'',
     queixasPrincipais:'Acompanhamento pré-natal',observacoesProfissional:'',
   }}
   const result = await clinicalRegistrationService.submit(input)
@@ -145,15 +146,47 @@ test('P01 equivalent observations persist across Prisma and both synthetic store
   const stored = await db.vitalSigns.findUniqueOrThrow({where:{encounterId},
     select:{consciousness:true,systolicBp:true,diastolicBp:true,heartRate:true,respiratoryRate:true,temperature:true,oxygenSaturation:true}})
   assert.equal(stored.temperature?.toNumber(),37.5)
+  const o=await db.obstetricData.findUniqueOrThrow({where:{encounterId}})
+  assert.deepEqual([o.recordVersion,o.source,o.fetalMovement,o.bleeding,o.edema,o.movementDetail,o.bleedingDetail,o.edemaObservation],
+    [2,'CLINICAL',null,null,null,'reduzida','moderado','nao_avaliado'])
   for(const subject of [pro,sales]){
     const {userId} = await requireWorkspaceSession(subject.session.token)
     const {state,generation} = await showcaseState(userId)
     const operationId = crypto.randomUUID()
-    await showcaseState(userId,{kind:'registration',generation,operationId,
-      data:{...state.encounters[0].registration,...measures,nivelConsciencia:'ALERT',temperatura:'37,5'}})
+    const command={kind:'registration',generation,operationId,
+      data:{...state.encounters[0].registration,...measures,...observations,nivelConsciencia:'ALERT',temperatura:'37,5'}}
+    const {workspaceCommit}=await import('../../src/server/demo/workspace-commit')
+    await assert.rejects(workspaceCommit.run(async()=>{throw new Error('IAM offline')},()=>showcaseState(userId,command)),/IAM offline/)
+    assert.deepEqual((await showcaseState(userId)).state,state)
+    await withWorkspaceSession(subject.session.token,session=>showcaseState(session.userId,command),userId)
     const saved = (await showcaseState(userId)).state.encounters.find(e=>e.id===operationId)
     assert.deepEqual(saved?.vitalSigns,{...stored,temperature:stored.temperature?.toNumber()})
     assert.equal(saved?.registration?.temperatura,'37,5')
+    for(const [key,value] of Object.entries(observations)) assert.equal(saved?.registration?.[key as keyof typeof observations],value)
+    const {Client}=await import('pg')
+    const {createHash}=await import('node:crypto')
+    assert.ok(localClinicalLab())
+    const client=new Client({connectionString:subject===pro?process.env.PAP_R03_CLINICAL_URL:process.env.PAP_H47_DATABASE_URL})
+    const scope=createHash('sha256').update(subject===pro?'pap-r03-unit:'+pro.unit.id:'pap-h47-showcase:'+userId).digest('hex')
+    await client.connect()
+    try{
+      await client.query('BEGIN READ ONLY')
+      await client.query("SELECT set_config('pap.h47_scope',$1,true),set_config('pap.generation',$2,true)",[scope,generation])
+      const {rows}=await client.query(`SELECT o."recordVersion",o.source,o."originalMovement",o."originalBleeding",o."originalEdema",
+        o."fetalMovement",o.bleeding,o.edema,o."movementDetail",o."bleedingDetail",o."edemaObservation",
+        NOT EXISTS (SELECT FROM jsonb_array_elements(w.state->'encounters') e WHERE e->>'id'=l.external_id) AS unique_visit,
+        EXISTS (SELECT FROM jsonb_array_elements(w.state->'patients') p WHERE p->>'patientKey'=v."patientId"
+          AND NOT (p ?| array['nome','cpf','dataNascimento'])) AS linked
+        FROM h47_showcase.encounter_links l JOIN h47_showcase.encounters v ON v.id=l.id
+        JOIN h47_showcase.obstetric_data o ON o."encounterId"=v.id
+        JOIN h47_showcase.workspaces w ON w.scope=l.scope WHERE l.external_id=$1`,[operationId])
+      assert.deepEqual(rows,[{recordVersion:2,source:'SYNTHETIC',originalMovement:'reduzida',originalBleeding:'moderado',
+        originalEdema:'nao_avaliado',fetalMovement:null,bleeding:null,edema:null,movementDetail:'reduzida',
+        bleedingDetail:'moderado',edemaObservation:'nao_avaliado',unique_visit:true,linked:true}])
+      await client.query("SELECT set_config('pap.h47_scope',$1,true)",[createHash('sha256').update(crypto.randomUUID()).digest('hex')])
+      assert.equal((await client.query('SELECT id FROM h47_showcase.encounter_links WHERE external_id=$1',[operationId])).rowCount,0)
+      await client.query('ROLLBACK')
+    }finally{await client.end()}
     assert.equal(saved?.score,null)
   }
 })
