@@ -42,19 +42,38 @@ async function run(){
       return response.json()
     }
     const old=await read()
+    const operationId=crypto.randomUUID()
+    const issue=await context.request.post(endpoint,{headers:{origin},data:{
+      kind:'issue',generation:old.generation,operationId,patientId:old.state.patients[0].id,
+    }})
+    assert.equal(issue.status(),200)
+    const url=endpoint+'/cartao/'+operationId
+    const original=await context.request.get(url)
+    assert.equal(original.status(),200)
+    assert.equal(original.headers()['content-type'],'image/png')
+    assert.equal((await original.body()).subarray(1,4).toString(),'PNG')
     await switcher.click()
     await page.getByRole('button',{name:'UBS Sintética Beta'}).click()
     await expect(switcher).toContainText('Beta',{timeout:60000})
     const current=await read()
     assert.notEqual(current.generation,old.generation)
+    const foreign=await context.request.get(url)
+    assert.equal(foreign.status(),404)
+    assert.equal((await foreign.body()).length,0)
     const stale=await context.request.post(endpoint,{headers:{origin},data:{
       kind:'registration',operationId:crypto.randomUUID(),generation:old.generation,
       data:{...old.state.encounters[0].registration,nivelConsciencia:'ALERT'},
     }})
     assert.equal(stale.status(),409)
     assert.deepEqual(await read(),current)
+    await switcher.click()
+    await page.getByRole('button',{name:'UBS Sintética Alfa'}).click()
+    await expect(switcher).toContainText('Alfa',{timeout:60000})
+    const restored=await context.request.get(url)
+    assert.equal(restored.status(),200)
+    assert.deepEqual(await restored.body(),await original.body())
     assert.deepEqual(errors,[])
-    console.log('PASS R32 Chromium 375px, Enter, two units, stale request 409, unchanged destination, no pageerrors')
+    console.log('PASS R32 Chromium 375px, Enter, two units, same PNG URL 200/404/200 and byte equality, stale request 409, unchanged destination, no pageerrors')
   } finally {await browser.close()}
 }
 run().finally(()=>db.$disconnect())
