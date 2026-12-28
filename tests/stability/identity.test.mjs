@@ -17,6 +17,15 @@ test('staging has no web build, checks both model and running digest',()=>{
   assert.match(source,/'--no-build','--pull','never'/)
   assert.doesNotMatch(source,/['"]build['"]|docker build/)
 })
-test('operational methodology and migrations unchanged from PR 8',()=>{
-  execFileSync('git',['diff','--exit-code','b622ba720e6afc548485d596fdc2b28759ab08a8','--','src/server/meows','prisma'])
+test('operational methodology and historical migrations unchanged; pin P01 schema and migration',()=>{
+  const base='b622ba720e6afc548485d596fdc2b28759ab08a8'
+  const observations='33a049d7f4926e0733fd3b6b97bbd1527d20ebe7'
+  const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
+  git('diff','--exit-code',base,'--','src/server/meows')
+  assert.deepEqual(git('diff','--name-only',base,observations,'--','prisma').split('\n'),[
+    'prisma/migrations/20261228010000_r03_observations/migration.sql','prisma/schema.prisma',
+  ])
+  assert.equal(git('rev-parse',observations+':prisma'),'cb306290b6ae1409730ed5d635cc6695116879ff')
+  git('diff','--exit-code',observations,'--','prisma')
+  assert.equal(git('ls-files','--others','--exclude-standard','--','prisma','src/server/meows'),'')
 })
