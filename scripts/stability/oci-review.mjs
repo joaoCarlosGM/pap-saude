@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {createReadStream,readFileSync,writeFileSync} from 'node:fs'
+import {createReadStream,lstatSync,readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {execFileSync} from 'node:child_process'
 
@@ -12,11 +12,14 @@ export async function hash(path) {
   return {digest:'sha256:'+digest.digest('hex'),size}
 }
 const json = path => JSON.parse(readFileSync(path,'utf8'))
-export async function verifyLayout(root,revision,localId) {
+export async function verifyLayout(root,revision,localId,files=new Set()) {
   assert.match(revision,/^[a-f0-9]{40}$/)
   async function blob(desc,parse=true){
     assert.match(desc.digest,/^sha256:[a-f0-9]{64}$/)
-    const file=join(root,'blobs','sha256',desc.digest.slice(7))
+    const relative=join('blobs','sha256',desc.digest.slice(7))
+    const file=join(root,relative)
+    assert.ok(lstatSync(file).isFile())
+    files.add(relative)
     assert.deepEqual(await hash(file),{digest:desc.digest,size:desc.size})
     if(parse)return json(file)
   }
@@ -24,18 +27,41 @@ export async function verifyLayout(root,revision,localId) {
   const index=json(indexFile)
   assert.equal(index.schemaVersion,2)
   assert.equal(index.manifests.length,1)
-  const [platform]=index.manifests
-  assert.equal(platform.mediaType,'application/vnd.oci.image.manifest.v1+json')
+  const [entry]=index.manifests
+  const indexed=entry.mediaType==='application/vnd.oci.image.index.v1+json'
+  const manifestType='application/vnd.oci.image.manifest.v1+json'
+  let platform=entry
+  if(indexed){
+    assert.equal(entry.digest,localId,'local ID must match the exported BuildKit index')
+    const graph=await blob(entry)
+    assert.equal(graph.schemaVersion,2)
+    const selected=graph.manifests.filter(d=>d.platform?.os==='linux' && d.platform.architecture==='amd64')
+    assert.equal(selected.length,1,'expected one linux/amd64 image')
+    platform=selected[0]
+    for(const desc of graph.manifests){
+      if(desc===platform)continue
+      assert.equal(desc.mediaType,manifestType)
+      assert.equal(desc.annotations?.['vnd.docker.reference.type'],'attestation-manifest')
+      assert.equal(desc.annotations?.['vnd.docker.reference.digest'],platform.digest)
+      const attestation=await blob(desc)
+      assert.equal(attestation.schemaVersion,2)
+      await blob(attestation.config,false)
+      for(const layer of attestation.layers)await blob(layer,false)
+    }
+  }
+  assert.equal(platform.mediaType,manifestType)
   const manifest=await blob(platform)
   assert.equal(manifest.schemaVersion,2)
-  assert.equal(manifest.config.digest,localId)
+  if(!indexed)assert.equal(manifest.config.digest,localId,'classic Docker config ID mismatch')
   const config=await blob(manifest.config)
   assert.equal(config.config.Labels['org.opencontainers.image.revision'],revision)
   assert.equal(config.os+'/'+config.architecture,'linux/amd64')
   assert.ok(manifest.layers.length>0)
   assert.equal(config.rootfs.diff_ids.length,manifest.layers.length)
   for(const layer of manifest.layers)await blob(layer,false)
-  return {indexDigest:sha(readFileSync(indexFile)),platformManifest:platform.digest,localId,platform:'linux/amd64',created:config.created}
+  return {layoutDigest:sha(readFileSync(indexFile)),indexDigest:indexed?entry.digest:null,
+    platformManifest:platform.digest,configDigest:manifest.config.digest,
+    layerDigests:manifest.layers.map(d=>d.digest),localId,localIdKind:indexed?'index':'config',platform:'linux/amd64',created:config.created}
 }
 
 async function review([mode,dir,commit]){

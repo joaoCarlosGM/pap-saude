@@ -25,9 +25,89 @@ test('OCI binds every blob, local config, platform and revision independently',a
   writeFileSync(join(root,'index.json'),JSON.stringify(index))
   const report=await verifyLayout(root,sha,config.digest)
   assert.notEqual(report.indexDigest,report.platformManifest)
+  assert.notEqual(report.layoutDigest,report.platformManifest)
   assert.equal(report.platformManifest,platform.digest)
   await assert.rejects(verifyLayout(root,sha,platform.digest))
   await assert.rejects(verifyLayout(root,'b'.repeat(40),config.digest))
   writeFileSync(join(blobs,layer.digest.slice(7)),'tampered')
   await assert.rejects(verifyLayout(root,sha,config.digest))
+})
+
+import {exportLayout} from '../../scripts/stability/export-layout.mjs'
+import {readFileSync,existsSync} from 'node:fs'
+
+function fixture(t) {
+  const source=mkdtempSync(join(tmpdir(),'pap-native-'))
+  t.after(()=>rmSync(source,{recursive:true,force:true}))
+  const target=join(source,'export')
+  const revision='b'.repeat(40)
+  const blobs=join(source,'blobs','sha256')
+  mkdirSync(blobs,{recursive:true})
+  const file=descriptor=>join(blobs,descriptor.digest.slice(7))
+  function put(body,mediaType) {
+    const bytes=Buffer.from(JSON.stringify(body,null,2))
+    const descriptor={digest:'sha256:'+createHash('sha256').update(bytes).digest('hex'),size:bytes.length,mediaType}
+    writeFileSync(file(descriptor),bytes)
+    return descriptor
+  }
+  const manifestType='application/vnd.oci.image.manifest.v1+json'
+  const mediaType='application/vnd.oci.image.index.v1+json'
+  const layer=put('test layer','application/vnd.oci.image.layer.v1.tar')
+  const config=put({architecture:'amd64',os:'linux',config:{Labels:{'org.opencontainers.image.revision':revision}},
+    rootfs:{diff_ids:[layer.digest]}},'application/vnd.oci.image.config.v1+json')
+  const platform={...put({schemaVersion:2,mediaType:manifestType,config,layers:[layer]},manifestType),platform:{os:'linux',architecture:'amd64'}}
+  const proof=put({predicate:'fixture'},'application/vnd.in-toto+json')
+  const attestation={...put({schemaVersion:2,config:put({},'application/vnd.oci.image.config.v1+json'),layers:[proof]},manifestType),
+    annotations:{'vnd.docker.reference.type':'attestation-manifest','vnd.docker.reference.digest':platform.digest}}
+  const index=put({schemaVersion:2,mediaType,manifests:[attestation,platform]},mediaType)
+  const layout=entry=>writeFileSync(join(source,'index.json'),JSON.stringify({schemaVersion:2,mediaType,manifests:[entry]}))
+  layout(index)
+  const docker=join(source,'manifest.json')
+  const name=d=>'blobs/sha256/'+d.digest.slice(7)
+  writeFileSync(docker,JSON.stringify([{Config:name(config),Layers:[name(layer)]}]))
+  return {source,target,revision,index,proof,platform,config,file,docker,layout,put,mediaType,attestation}
+}
+
+test('Docker with containerd keeps the exact index, platform, config and provenance bytes',async t=>{
+  const f=fixture(t)
+  const unused=f.put('not referenced','text/plain')
+  await exportLayout(f.source,f.target,f.revision,f.index.digest)
+  const result=await verifyLayout(f.target,f.revision,f.index.digest)
+  assert.equal(result.localIdKind,'index')
+  assert.equal(result.indexDigest,f.index.digest)
+  assert.equal(result.platformManifest,f.platform.digest)
+  assert.equal(result.configDigest,f.config.digest)
+  assert.notEqual(result.layoutDigest,result.indexDigest)
+  assert.ok(!existsSync(join(f.target,'blobs','sha256',unused.digest.slice(7))))
+  for(const d of [f.index,f.platform,f.config,f.proof]){
+    assert.deepEqual(readFileSync(f.file(d)),readFileSync(join(f.target,'blobs','sha256',d.digest.slice(7))))
+  }
+  for(const wrong of [f.config,f.platform])await assert.rejects(verifyLayout(f.target,f.revision,wrong.digest))
+  writeFileSync(f.file(f.proof),'different attestation')
+  await assert.rejects(verifyLayout(f.source,f.revision,f.index.digest))
+})
+test('Docker classic still requires the config ID, never the platform ID',async t=>{
+  const f=fixture(t)
+  f.layout(f.platform)
+  await exportLayout(f.source,f.target,f.revision,f.config.digest)
+  const report=await verifyLayout(f.target,f.revision,f.config.digest)
+  assert.equal(report.localIdKind,'config')
+  assert.equal(report.indexDigest,null)
+  assert.equal(report.platformManifest,f.platform.digest)
+  await assert.rejects(verifyLayout(f.target,f.revision,f.platform.digest))
+})
+test('reject ambiguous platform, unrelated provenance and mismatching Docker layers',async t=>{
+  const f=fixture(t)
+  for(const manifests of [[f.platform,f.platform],[f.platform,{...f.attestation,annotations:{}}]]){
+    const bad=f.put({schemaVersion:2,manifests},f.mediaType)
+    f.layout(bad)
+    await assert.rejects(exportLayout(f.source,f.target,f.revision,bad.digest))
+    assert.ok(!existsSync(f.target))
+  }
+  f.layout(f.index)
+  const compatibility=JSON.parse(readFileSync(f.docker))
+  compatibility[0].Layers=[]
+  writeFileSync(f.docker,JSON.stringify(compatibility))
+  await assert.rejects(exportLayout(f.source,f.target,f.revision,f.index.digest))
+  assert.ok(!existsSync(f.target))
 })
