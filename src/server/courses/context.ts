@@ -20,6 +20,12 @@ export async function withCourseActor<T>(token:string,action:(tx:Prisma.Transact
   // serializes before or after this operation, never between check and write.
   await lockCourseActorRows(tx,id,preliminary.session.id);
   const actor=await validateSession(token,{updateLastSeen:false,client:tx});await requireOperationalMfa(actor,tx);
+  const labRole=await tx.roleAssignment.findFirst({where:{userId:id,role:{key:'R03_LAB_LEARNER'}},select:{id:true}})
+  if(labRole){
+    const profile=await getEffectiveAccessProfile(id,tx)
+    if(!profile?.roles.some(role=>role.key==='COMMERCIAL' && role.permissions.includes('commercial.read')) ||
+      !profile.roles.some(role=>role.key==='R03_LAB_LEARNER'))fail('COURSE_LAB_GRANT_REVOKED',403)
+  }
   const result=await action(tx,id);await validateSession(token,{updateLastSeen:false,client:tx});return result;
  });
 }

@@ -55,6 +55,9 @@ test('no root operational route literal in synthetic components; only explicit C
 })
 // Exact R03 changes. New handlers are pinned as well as historical routes.
 const stabilityPins = Object.freeze({
+ 'src/lib/r03-lab.ts':'5d158dc82944149519d92fd41c1e532e30f9e11b09b729b09593069d011163de',
+ 'src/server/iam/system-role-catalog.ts':'12b0ccdfa9ea4561a86280a14020d23957b06d1004bc841b36879e11c5057d80',
+
  'deploy/admin-beta/Dockerfile.tools':'3aa3f3d90beff7744062d20a06f8056b150607d71464c112a79b4c3ae73cae66',
  'src/server/email/templates.ts':'af317f0303934d7663c9c10e3893c9550a522c8487d7ddf403f8350fcaf36df2',
 
@@ -68,7 +71,7 @@ const stabilityPins = Object.freeze({
  'src/features/vitrine-premium/types/meows.ts':'0593fedfe1852513d09868e69b921cc37a7932e9913174915d66d467fbca1c0b',
  'src/proxy.ts':'daef83edd49c65194b13b65d8006f74279b60d309499b7a9ba8c8b617555c7cc',
  'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
- 'src/server/demo/clinical-workspace.ts':'ce80dd5de3c85e541bbce6d8bc12aeab7aaa816a3c9c3d770ab0df9ba7f2c150',
+ 'src/server/demo/clinical-workspace.ts':'a318c6806a74da25adae98673a26405645c213afc7ac8c87be0c7bf463c2444d',
  'src/server/demo/commercial-page-session.ts':'d303353922c20bfac7a38495aa7e28a6445b67fe36d81974c2ebb49efdf06b72',
  'src/server/demo/showcase-state.ts':'f83fd2b8d530cbec5560fa8773e9251adb3fd4f0d87a1b0dbc4fd5cf583b10f0',
 })
@@ -104,8 +107,8 @@ test('Beta1 preserves authentication, clinical contracts, KPIs and all historica
   else assert.equal(execFileSync('git',['diff',base,'--',path],{encoding:'utf8'}),'',path);
  }
  const historical=execFileSync('git',['ls-tree','-r','--name-only',base,'--','prisma/migrations'],{encoding:'utf8'}).trim().split('\n');assert.equal(historical.filter(p=>p.endsWith('/migration.sql')).length,35);
- for(const path of historical)Object.hasOwn(stabilityPins,path)?verifyStabilityBytes(path,readFileSync(path)):assert.equal(readFileSync(path,'utf8'),before(path),path);
- for(const path of execFileSync('git',['ls-tree','-r','--name-only',base,'--','src/app/api'],{encoding:'utf8'}).trim().split('\n'))Object.hasOwn(stabilityPins,path)?verifyStabilityBytes(path,readFileSync(path)):assert.equal(readFileSync(path,'utf8'),before(path),path);
+ for(const path of historical)if(Object.hasOwn(stabilityPins,path))verifyStabilityBytes(path,readFileSync(path));else assert.equal(readFileSync(path,'utf8'),before(path),path);
+ for(const path of execFileSync('git',['ls-tree','-r','--name-only',base,'--','src/app/api'],{encoding:'utf8'}).trim().split('\n'))if(Object.hasOwn(stabilityPins,path))verifyStabilityBytes(path,readFileSync(path));else assert.equal(readFileSync(path,'utf8'),before(path),path);
  const old=before('prisma/schema.prisma'),current=readFileSync('prisma/schema.prisma','utf8');
  const blocks=text=>new Map([...text.matchAll(/^(model|enum) (\w+) \{[\s\S]*?^\}/gm)].map(m=>[m[2],m[0]]));
  const baseline=blocks(old),updated=blocks(current),normalize=text=>text.replace(/^.*\b(?:Course|CourseVersion|CourseAsset|CoursePublication|CourseAudience|CourseAssignment|CourseEnrollment)\??(?:\[\])?.*$/gm,'').replace(/(invitationId String)\?/, '$1').replace(/(invitation AccessInvitation)\?/, '$1').replace(/^.*course(?:Enrollment|Publication)Id String\?.*$/gm,'').replace(/\s+/g,' ').trim();
@@ -115,7 +118,15 @@ test('Beta1 preserves authentication, clinical contracts, KPIs and all historica
  for(const [,table]of sql.matchAll(/ALTER TABLE "?([a-z_]+)"?/g))assert.ok(table.startsWith('course_')||table==='courses'||table==='user_notifications',table);
  assert.doesNotMatch(sql,/\b(?:UPDATE|DELETE FROM|INSERT INTO|TRUNCATE)\s+"?(?:users|sessions|mfa_factors|mfa_recovery_codes|patients|encounters|role_assignments)\b/i);
  const clean=text=>text.replace(/^.*(?:PERMISSIONS\.COURSE_|COURSE_\w+:|ORGANIZATION_MUNICIPALITY_CREATE|\/\/ Narrow delegated inclusion|\/\/ LMS:).*$/gm,'').replace(/\s+/g,' ').trim();
- for(const path of ['src/server/iam/permissions.ts','src/server/iam/system-role-catalog.ts'])assert.equal(clean(readFileSync(path,'utf8')),clean(before(path)),`existing IAM catalog ${path}`);
+ for(const path of ['src/server/iam/permissions.ts','src/server/iam/system-role-catalog.ts']){
+   let actual=readFileSync(path,'utf8')
+   if(path.endsWith('system-role-catalog.ts')){
+    verifyStabilityBytes(path,Buffer.from(actual))
+    actual=actual.replace('import {r03CourseLab} from "../../lib/r03-lab"\n','')
+      .replace("): SystemRoleDefinition | (Omit<SystemRoleDefinition,\"key\"> & {key:\"R03_LAB_LEARNER\"}) | undefined {\n  if (key === \"R03_LAB_LEARNER\" && r03CourseLab()) {\n    return {\n      key, name:\"Aluno sint\u00e9tico\", description:\"Somente matr\u00edcula pr\u00f3pria no laborat\u00f3rio local R03\",\n      scope:\"HEALTH_UNIT\",\n      permissions:[PERMISSIONS.COURSE_PROGRESS_OWN_READ, PERMISSIONS.COURSE_PROGRESS_OWN_WRITE],\n    }\n  }\n",'): SystemRoleDefinition | undefined {\n')
+   }
+   assert.equal(clean(actual),clean(before(path)),`existing IAM catalog ${path}`)
+ }
  const invitation='src/server/access-invitations/access-invitation.service.ts';assert.equal(readFileSync(invitation,'utf8').replace('!notice.invitation || ',''),before(invitation));
  const allowed=new Set([...Object.keys(stabilityPins).filter(p=>p.startsWith('src/server/')),'src/server/email/templates.ts','src/server/iam/permissions.ts','src/server/iam/system-role-catalog.ts','src/server/notifications/notification.service.ts',invitation,'src/server/account/workspace-identity.service.ts','src/server/admin-beta/delegated-institutions.service.ts',navigationPath,
    'src/server/demo/showcase-state.ts','src/server/demo/showcase-card-model.ts','src/server/demo/showcase-cards.ts',
@@ -125,7 +136,7 @@ test('Beta1 preserves authentication, clinical contracts, KPIs and all historica
  for(const path of changed)assert.ok(path.startsWith('src/server/courses/')||allowed.has(path),path);
  const syntheticCore=execFileSync('git',['ls-tree','-r','--name-only',base,'--',root+'lib/demo',root+'types'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
  const registrationChanges=new Set([root+'lib/demo/data.ts',root+'types/registration.ts',root+'types/paciente.ts']);
- for(const path of syntheticCore.filter(path=>!registrationChanges.has(path)))Object.hasOwn(stabilityPins,path)?verifyStabilityBytes(path,readFileSync(path)):assert.equal(readFileSync(path,'utf8'),before(path),`synthetic core ${path}`);
+ for(const path of syntheticCore.filter(path=>!registrationChanges.has(path)))if(Object.hasOwn(stabilityPins,path))verifyStabilityBytes(path,readFileSync(path));else assert.equal(readFileSync(path,'utf8'),before(path),`synthetic core ${path}`);
  // New shared components remain pure. A shared renderer never acquires an API/data provider.
  for(const path of ['src/components/courses/CourseCatalog.tsx','src/components/courses/LessonBlockRenderer.tsx','src/lib/courses/types.ts','src/lib/courses/schema.ts'])assert.doesNotMatch(readFileSync(path,'utf8'),/\bfetch\s*\(|\/api\/|@\/server\/|@prisma|postgresql:\/\//i,path);
 })

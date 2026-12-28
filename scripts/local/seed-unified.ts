@@ -56,6 +56,17 @@ async function main(){
       if(organizationId)await tx.membership.create({data:{userId:user.id,organizationId,status:"ACTIVE"}});
       await assignSystemRole({userId:user.id,roleKey:role,organizationId},tx);
     }
+    if(close){
+      const learner=users[seed.accounts.findIndex(a=>a.role==="COMMERCIAL")]
+      const organizationId=units[0].id
+      const role=await tx.role.create({data:{
+        key:"R03_LAB_LEARNER",name:"Aluno sintético",system:true,
+        permissions:{create:["course.progress.own.read","course.progress.own.write"].map(key=>({permission:{connect:{key}}}))},
+      }})
+      await tx.membership.create({data:{organizationId,userId:learner.id,status:"ACTIVE"}})
+      const grant=await tx.roleAssignment.create({data:{userId:learner.id,organizationId,roleId:role.id}})
+      await tx.auditEvent.create({data:{action:"LOCAL_LMS_GRANTED",actorUserId:users[0].id,organizationId,resourceType:"ROLE_ASSIGNMENT",resourceId:grant.id}})
+    }
     for(let i=0;i<(close?5:3);i++){
       const unit=units[[0,0,1,2,3][i]],author=users[[4,4,6,9,11][i]];
       const patient=await createPatient({fullName:`Paciente Sintética Homologação ${i+1}`,birthDate:"1995-01-01"},tx);

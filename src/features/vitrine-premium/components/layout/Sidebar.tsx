@@ -8,7 +8,7 @@ import { useDemo } from '@/features/vitrine-premium/components/demo/DemoProvider
 import ProfileAvatar from '../configuracoes/ProfileAvatar'
 import HelpCard from '@/components/premium/HelpCard'
 
-const menuItems = [
+const baseItems = [
  {label:'Dashboard',href:'/vitrine/dashboard',icon:LayoutDashboard},
  {label:'Registro',href:'/vitrine/registro',icon:ClipboardPlus},
  {label:'Atendimentos',href:'/vitrine/atendimentos',icon:ClipboardList},
@@ -19,7 +19,9 @@ const menuItems = [
  {label:'Chat IA',id:'chat',icon:AnimatedChatIcon,comingSoon:true},
  {label:'Cursos',id:'cursos',icon:GraduationCap,comingSoon:true},
 ] as const
-export default function Sidebar({open,onClose}:{open:boolean;onClose:()=>void}) {
+export default function Sidebar({open,onClose,courses=false}:{courses?:boolean;open:boolean;onClose:()=>void}) {
+  const menuItems=baseItems.map(item=>courses && 'id' in item && item.id==='cursos'
+    ? {label:item.label,icon:item.icon,href:'/vitrine/cursos'} as const : item)
   const pathname = usePathname(), drawer = useRef<HTMLElement>(null)
   const {state:{profile},requestHelp,requestNotices,requestReset,tourIndex} = useDemo()
   const [profileMenu,setProfileMenu] = useState(false)
