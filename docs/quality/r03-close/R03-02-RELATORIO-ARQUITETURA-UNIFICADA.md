@@ -121,3 +121,20 @@ As políticas de linha e chaves compostas vinculam escopo, geração e registro.
 A migration 37 mantém as linhas prévias em v1 LEGACY e separa novas observações v2 por origem. A compatibilidade da assinatura antiga serve apenas para repetição de operações já concluídas. Nenhuma alteração no motor científico. Revisão clínica ainda não realizada.
 
 **Limites de aceite** — O workspace ainda guarda extensões do formulário, projeções do perfil e eventos de prontuário e agenda em JSON. Registros históricos continuam legíveis no formato anterior. O esquema sintético tem DDL próprio, sem equivalência integral de todos os módulos e vínculos institucionais. Faltam a convergência dessas operações, o ensaio de repetição com assinatura v1 real em base descartável e a prova integral de revogação concorrente. G02 permanece aberto.
+
+## P01 · atualização de persistência em 28/12/2026 · ef1dc7a
+
+Linux local, dados exclusivamente sintéticos. Referência publicada 921bbaf. [Decisões pendentes da equipe clínica](P01-DECISOES-OBSTETRICAS.md) e [provas dirigidas](evidencias/tests/p01-longitudinal.json).
+
+| Fluxo da API /api/showcase-state | Implementação compartilhada entre os contextos do laboratório | Limite de leitura |
+|---|---|---|
+| Perfil | workspace-longitudinal.ts → professional_profiles | Escopo, geração e identificador derivado do profissional. Nomes de município e unidade são rótulos sem efeito no IAM |
+| Agenda e prontuário | appendShowcaseChart → chart_versions | Versões crescentes por entidade, sem sobrepor alterações concorrentes |
+| Cadastro e atendimento | registration-repository.ts e workspace-records.ts → patient_versions e encounter_extensions | Identificação via vínculo ativo. A projeção do paciente usa campos relacionais tipados |
+| SOAP | encounter_notes | Referência única à consulta corrente ou a ID histórico conferido por trigger |
+
+O SQL 004 exige o banco sintético indicado pelo contrato. O runtime recebe SELECT e INSERT sob políticas de linha. A autoridade IAM e as travas continuam no banco de identidade. A atualização de versão do workspace, a escrita clínica e o registro de revisão do laboratório compartilham a transação sintética. Não existe atomicidade distribuída. A falha entre commits permanece um risco.
+
+As extensões novas não gravam conteúdo em supplement. A coluna histórica mantém o objeto vazio para novos vínculos. A ordenação de referências, a base de demonstração, os registros legados, o controle de operações e os cartões anteriores continuam no workspace. As consultas históricas aceitam anotações relacionais sem sobrescrever o original. A migração não apaga nem reclassifica o acervo. Objetos JSON na fronteira da consulta SQL transportam valores para colunas nomeadas e tipos compostos do PostgreSQL.
+
+**Alcance da comparação.** O teste schema-parity confrontou campos, índices, constraints e políticas de 12 tabelas entre os dois bancos sintéticos. Comparou nome, tipo e nulabilidade de 81 colunas em seis tabelas com o esquema institucional descartável. Não verificou igualdade de todos os tipos compostos, triggers e vínculos de produção. As extensões de laboratório ainda usam DDL próprio e SQL pela transação Prisma. A API institucional não recebeu contratos completos de perfil, agenda e prontuário equivalentes nesta revisão. G02 segue em aberto.

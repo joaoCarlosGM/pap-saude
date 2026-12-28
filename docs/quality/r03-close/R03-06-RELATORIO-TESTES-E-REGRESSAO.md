@@ -60,3 +60,17 @@ Referência c99a1c5 sobre f724539. Linux, PostgreSQL descartável em loopback 25
 | P08 | tsc --noEmit --incremental false, ESLint nos arquivos alterados e git diff --check retornaram 0. Cobertura e CI final pendentes | NOT RUN integral |
 
 A primeira tentativa offline encontrou P1001 genérico. A correção consulta o transporte apenas em falha de conexão, sem repetir gravações. O manifesto primeiro tentou buscar a migration nova em commit anterior à criação dela. A verificação corrigida compara também a lista histórica completa. O driver pg emitiu aviso sobre consultas concorrentes no mesmo cliente. Investigar antes de atualizar para pg 9. A imagem PostgreSQL com o digest exato da suíte H47 não estava disponível localmente. Nenhuma substituição de digest, download ou build Docker. Preservados os estados da matriz histórica.
+
+## P01 · 28/12/2026 · desenvolvimento local ef1dc7a
+
+[Execuções e saídas selecionadas](evidencias/tests/p01-longitudinal.json). Alterações identificáveis por `git diff --name-only 921bbaf ef1dc7a`. Linux, Node local, PostgreSQL descartável nas portas 25443 e 25444, Next em 127.0.0.1:3118. Sessões sintéticas verificadas pelo mecanismo de teste MFA. Sem credenciais ou dados clínicos nos artefatos.
+
+- P01 concorrência — A atualização concorrente de vínculo em outra conexão encontrou o bloqueio esperado. Com suspensão efetivada, a nova chamada recebeu 403 antes da escrita. O perfil do colega da mesma UBS permaneceu inalterado. O teste não cobre todas as modalidades de revogação.
+- P01 histórico — Uma operação v1 sintética com edema originalmente em branco e padrão NONE foi montada em transação no esquema atualizado. A repetição preservou IDs, linha obstétrica, operação e auditoria. Um conteúdo diferente recebeu conflito. O ensaio é distinto do upgrade anterior das 17 linhas.
+- R26 — A primeira execução não viu a confirmação no perfil profissional. Após proteger o formulário durante hidratação e aguardar a resposta, Playwright confirmou HTTP 200, recarga, valor salvo e IAM inalterado nos dois perfis. Zero pageerrors nos dois cenários finais.
+- R28 — Com a pilha local iniciada, executar o teste em modo cycle. Aguardar PASS HTTP before, parar a aplicação e os dois servidores locais descartáveis, digitar offline na entrada do teste, aguardar PASS HTTP offline, reiniciar os três serviços com a mesma configuração e digitar after. A sessão permanece em memória no cliente. Os hashes de resposta de ambos os perfis foram iguais antes e depois. A primeira abordagem tentou repetir o cadastro MFA após restart e foi substituída pela continuidade da sessão. F1 na imagem imutável continua NOT RUN.
+- Oito testes do laboratório, teste de esquema, teste v1, verificação de identidade, TypeScript e lint dos arquivos alterados passaram. Os testes de integridade mantêm hashes específicos e foram reexecutados nos arquivos afetados. O aviso do driver pg e o aviso de empacotamento em synthetic-pdf.ts permanecem para revisão.
+
+### CI publicado · FAIL
+
+[Run 52406233938](https://github.com/joaoCarlosGM/pap-saude/actions/runs/52406233938/job/162106783979) em 921bbaf. A asserção anterior comparava toda a árvore Prisma com b622ba7. O diff continha somente o esquema e a migration 37. A correção local 30803b7 manteve a comparação de MEOWS com b622ba7, fixou a árvore Prisma inteira em 33a049d e verificou a lista exata de mudanças e arquivos não rastreados. Teste dirigido aprovado localmente. O CI remoto continua reprovado. Nenhum novo push nem reexecução manual.

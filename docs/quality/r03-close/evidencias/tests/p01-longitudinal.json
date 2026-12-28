@@ -1,0 +1,100 @@
+{
+  "revision": "ef1dc7a35d23e2b0ff3dd46c69bd4bec31fb9904",
+  "baseline": "921bbaf",
+  "scope": "Ensaios locais dirigidos durante desenvolvimento, sem promover evidência a CI final. O ciclo HTTP precedeu ajuste de hidratação da tela de perfil. R26 posterior ao ajuste.",
+  "checks": [
+    {
+      "command": "tsx --test --test-name-pattern='operational methodology' tests/stability/identity.test.mjs",
+      "exitCode": 0,
+      "observed": [
+        "✔ operational methodology and historical migrations unchanged; pin P01 schema and migration (32.501085ms)",
+        "ℹ pass 1",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "command": "tsx --test --test-name-pattern='P01 historical' tests/p0-remediation/clinical-registration.integration.test.ts",
+      "exitCode": 0,
+      "observed": [
+        "✔ P01 historical v1 replay preserves identifiers, original observations and completion audit (950.652234ms)",
+        "ℹ pass 1",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "command": "tsx --test tests/stability/clinical.test.ts",
+      "exitCode": 0,
+      "observed": [
+        "✔ R03 operational policy is shared and never released by the synthetic client (2.456028ms)",
+        "✔ R03 isolated stores, sessions, replay and reset (1537.624395ms)",
+        "✔ R03 identical persisted chart, cards, attachments and appointment contracts in both contexts (4027.516046ms)",
+        "✔ R03 scoped commands reject unknown resources, stale agenda updates and actor substitution (763.533208ms)",
+        "✔ P01 equivalent observations persist across Prisma and both synthetic stores (948.182579ms)",
+        "✔ R32 explicit session scope, stale writes and revoked unit isolation (1449.711256ms)",
+        "✔ P01 profile is private within the same unit and revocation serializes with writes (1040.081371ms)",
+        "✔ P01 SOAP appends to a historical visit without rewriting the original snapshot (318.268872ms)",
+        "ℹ pass 8",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "command": "tsx --test tests/stability/schema-parity.test.ts",
+      "exitCode": 0,
+      "observed": [
+        "Matched 12 tables and 81 core columns",
+        "✔ P01 compare local synthetic schemas and institutional core columns (106.822706ms)",
+        "ℹ pass 1",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "command": "tsx tests/stability/profile-browser.ts",
+      "exitCode": 0,
+      "observed": [
+        "PASS R26 edit, reload, retained IAM scope COMMERCIAL",
+        "PASS R26 edit, reload, retained IAM scope PROFESSIONAL"
+      ]
+    },
+    {
+      "command": "tsx tests/stability/stack-restart.ts cycle",
+      "exitCode": 0,
+      "observed": [
+        "PASS HTTP before",
+        "PASS HTTP offline",
+        "PASS HTTP after"
+      ]
+    },
+    {
+      "command": "Aplicar scripts/stability/004-longitudinal.sql duas vezes em cada banco sintético",
+      "exitCode": 0,
+      "observed": [
+        "PASS isolated upgrade and repeat 25443",
+        "PASS isolated upgrade and repeat 25444"
+      ]
+    },
+    {
+      "command": "node --test --test-name-pattern='R03 freezes' tests/vitrine-premium/isolation.test.mjs",
+      "exitCode": 0,
+      "observed": [
+        "✔ R03 freezes each workspace change and rejects a byte mutation (23.200805ms)",
+        "ℹ pass 1",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "command": "node --import ./tests/protocols/load.mjs --test --test-name-pattern='R03 reviewed' tests/protocols/catalog.test.mjs",
+      "exitCode": 0,
+      "observed": [
+        "✔ R03 reviewed source bytes (19.883477ms)",
+        "ℹ pass 1",
+        "ℹ fail 0"
+      ]
+    }
+  ],
+  "ci": {
+    "revision": "921bbaf",
+    "run": 52406233938,
+    "job": 162106783979,
+    "conclusion": "failure"
+  }
+}
