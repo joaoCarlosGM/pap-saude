@@ -128,9 +128,8 @@ export function createClinicalRegistrationService(options: { afterStage?: (stage
         }
         const operation = await tx.clinicalRegistrationOperation.create({ data: { actorUserId: actor.userId, organizationId: actor.organizationId, keyHash: key.keyHash, requestFingerprint: fingerprint } });
         await observe("CLAIMED");
-        const patient = await registrationPatient(tx,payload.patient,async id=>{
-          if (!await hasActivePatientOrganizationLink(id, actor.organizationId, tx)) throw new RegistrationOperationError("REGISTRATION_PATIENT_REQUIRES_REVIEW", 409);
-        },async patientId=>{
+        const patient = await registrationPatient(tx,payload.patient,actor.organizationId,
+          ()=>new RegistrationOperationError("REGISTRATION_PATIENT_REQUIRES_REVIEW",409),async patientId=>{
           await linkPatientToOrganization({patientId,organizationId:actor.organizationId,isPrimary:true},tx);
         });
         await observe("PATIENT");

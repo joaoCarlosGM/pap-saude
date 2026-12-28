@@ -55,6 +55,7 @@ test('no root operational route literal in synthetic components; only explicit C
 })
 // Exact R03 changes. New handlers are pinned as well as historical routes.
 const stabilityPins = Object.freeze({
+ 'src/server/registration-scope.ts':'e2c461b2f4901537a4cd9b3d4394daced2475c5b0ae77f9520527f20d59ac308',
  'src/features/vitrine-premium/lib/demo/persistence.ts':'537fa3700560192eae3bce1385c0e9238243ace4b45ac03e9c3235a16fee7830',
  'src/features/vitrine-premium/components/configuracoes/ProfileSettings.tsx':'a7b5715a31cfcea8766c2a08ad8d6c0546bc9ecec1bdea6a57e48884a7e65b36',
  'src/server/demo/workspace-longitudinal.ts':'778e00a2f4077612f10448c6394f61ea18ea6d05201f1c5868b4ec364d2d4c8b',
@@ -62,13 +63,13 @@ const stabilityPins = Object.freeze({
  'src/server/vital-signs/vital-signs.service.ts':'3032f1d4f1866ce2149b5d299a440a354d6267baea3746cdd0c7204093412e7f',
  'src/server/obstetric-data/obstetric-data.types.ts':'02e5243954d3f22dec8427f61de8c111828bed33d8d13e84c04f9f307f699745',
  'src/server/obstetric-data/obstetric-data.service.ts':'f4138cf7abce555a0e8affce013a39619b4aa1fd8e4b9794a12fa14d5a5276dd',
- 'src/server/encounters/encounter.service.ts':'20626c47cbcc2333b76e7c7f3ee5da10c834e8438157b22eac8ade0d3efd4b86',
+ 'src/server/encounters/encounter.service.ts':'4dcf5129ea29cdad3e842348eb953578ffef311fb3086fcd1e8382f847d2f34d',
  'src/server/demo/showcase-documents.ts':'c9c7c5147ded0115302186b5c9cd934c5d2b3d375dbf989fa62de3e53c0b8f93',
  'src/components/registro/steps/ObstetricStep.tsx':'6be95e0408773adda4abd98a55db8d082571067268a80512528652f2cf37a1be',
  'prisma/schema.prisma':'663e1d7523d62f8f60249b6210bd0f7ed010616bea716d24f8126e41d88eb6fa',
  'deploy/admin-beta/migration-manifest.json':'aba3d1db8c5c4e30835d90cf507f1027a381265627f9182098740014255dd606',
- 'src/server/registration-repository.ts':'7da5268d1a260a0959d4ffa9c40b439029bd97dc1ab04e8501eb95d0c68edba0',
- 'src/server/demo/workspace-records.ts':'8ad5fb72e128b3ff9b917a75620e947553f85cf4a54406d7167168f3008b2c91',
+ 'src/server/registration-repository.ts':'892fd94b3f20d80e9b2cd2f09fce55d450b3bdc916cffae64f881a6b01f99719',
+ 'src/server/demo/workspace-records.ts':'f5dcab2c93f615d6b49f13083f4a664342f0e91a134fc16999b3661f0e92925c',
  'src/server/demo/workspace-commit.ts':'6e4de8e69a21c40462810492fc63e4f8b7af6b67f1a29f95b610acc815b3b39f',
  'src/lib/obstetric-observation.ts':'e5a528a4e10592b17fadd288dec47c232e4e496e9babbf609ec824c4d2bd9da8',
  'scripts/stability/003-clinical.sql':'5dbd7b55ab92e4343f53a397da6e8032a9b495d57ea6464564ab23ead3c8cb79',
@@ -88,7 +89,7 @@ const stabilityPins = Object.freeze({
  'src/server/demo/commercial-access.service.ts':'567480397dcbbdb7bf7d0b1bc02d1379590a146b41933764889b9be59880f9ee',
  'src/server/courses/context.ts':'1c9e9efc043ec90ed328ac21a5b5e1bbefa1dfc57bf590ad10c3d663472f8578',
  'src/server/clinical-registration/registration.validation.ts':'84f8c7a560054991e395cb9caf51ba2134ff09933281fd05c50c45e3f6b7e845',
- 'src/server/clinical-registration/registration.service.ts':'2b6491df2413d4df16f29f94a3b406aa6561eb2f08b3007a57484091b0c3780e',
+ 'src/server/clinical-registration/registration.service.ts':'d00b75ca89faeb40fe66208bda683306d5506daa3450fa7163558fea341749b2',
  'src/features/vitrine-premium/types/atendimento.ts':'0c1e80bb670a4beb58ce2d2503fbb9615ffc0a3675a141b73ddc085e34707221',
  'src/server/iam/unit-scope.ts':'ab03614fd6cbdd0af88e45c4cfcf3653066a2867df157c7ab629aedeffb4bbd2',
  'src/server/iam/registration-access.ts':'1c0e59493b40a3a10513caea00eaaa7f15bf9e6b7a8b68a87c2afdffde716dcc',
@@ -110,7 +111,7 @@ const stabilityPins = Object.freeze({
  'src/server/demo/clinical-assessment.ts':'92ca219b802ad6a84febdfa7242d29e85484ea31ed64150a70b627bc0dd98c91',
  'src/server/demo/clinical-workspace.ts':'39ce9c53fe4335efe3b596890f0ab9f41bdebd629a325b160cde9b23dba59a04',
  'src/server/demo/commercial-page-session.ts':'295317b220196ba1b49525a113130fe57e94db643c8d3a49f3e5aadc7d7850cd',
- 'src/server/demo/showcase-state.ts':'41ba667cd1204559792b3ba5eb0ca3baecbf4a50568224fd9a6e202323e1671b',
+ 'src/server/demo/showcase-state.ts':'9832f349feb679849897d26e07490566a1f0c1fec48ae387f3bd37bd35c31e6a',
 })
 function verifyStabilityBytes(path,bytes){
  assert.equal(createHash('sha256').update(bytes).digest('hex'),stabilityPins[path],path)

@@ -1,3 +1,4 @@
+import {selectSyntheticGeneration} from '../registration-scope'
 import {readChart,writeChart,readProfile,writeProfile} from './workspace-longitudinal'
 import {createWorkspacePatient,hydratePatients,patientProjection} from './workspace-records'
 import {workspaceCommit} from './workspace-commit'
@@ -164,7 +165,7 @@ async function workspace(userId: string, input?: unknown,
       VALUES (${scope}, ${randomUUID()}::uuid, ${JSON.stringify(fixture())}::jsonb) ON CONFLICT (scope) DO NOTHING`
     const [row] = await client.$queryRaw<Workspace[]>`SELECT generation,revision,state,operations,cards,events
       FROM h47_showcase.workspaces WHERE scope=${scope} FOR UPDATE`
-    await client.$queryRaw`SELECT set_config('pap.generation',${row.generation},true)`
+    await selectSyntheticGeneration(client,scope,row.generation)
     const baseProfile=row.state.profile
     const history=row.events
     row.state.profile=await readProfile(client)??baseProfile

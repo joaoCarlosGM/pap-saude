@@ -172,3 +172,19 @@ test('P01 historical v1 replay preserves identifiers, original observations and 
  assert.deepEqual(await db.obstetricData.findUnique({where:{id:old.original.id}}),old.original)
  assert.deepEqual(await db.auditEvent.findMany({where:{resourceId:old.operation.id,action:'CLINICAL_REGISTRATION_COMPLETED'}}),[old.audit])
 })
+
+test('P01 canonical encounter rejects synthetic completion on institutional DB and foreign pregnancy',async()=>{
+ const {registrationRepository}=await import('../../src/server/registration-repository')
+ const {AccessDeniedError}=await import('../../src/server/iam/authorization.errors')
+ const {EncounterPregnancyMismatchError,InvalidEncounterPregnancyDateError}=await import('../../src/server/encounters/encounter.errors')
+ const f=await actor()
+ const first=(await clinicalRegistrationService.submit({...f.identity,payload:valid()})).registration
+ const second=(await clinicalRegistrationService.submit({...f.identity,operationKey:randomUUID(),payload:valid()})).registration
+ assert.ok(first.pregnancyId&&second.pregnancyId)
+ const original=await graph()
+ const data={organizationId:f.unit.id,patientId:first.patientId,pregnancyId:first.pregnancyId}
+ await assert.rejects(db.$transaction(tx=>registrationRepository(tx).encounter(data,'syntheticSnapshot')),AccessDeniedError)
+ await assert.rejects(db.$transaction(tx=>registrationRepository(tx).encounter({...data,pregnancyId:second.pregnancyId},'draft')),EncounterPregnancyMismatchError)
+ await assert.rejects(db.$transaction(tx=>registrationRepository(tx).encounter({...data,occurredAt:'2025-12-31'},'draft')),InvalidEncounterPregnancyDateError)
+ assert.deepEqual(await graph(),original)
+})

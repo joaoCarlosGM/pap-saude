@@ -3,7 +3,6 @@ import {normalizePatientBirthDate,normalizePatientCpf,normalizePatientName} from
 import type {Prisma} from '@prisma/client'
 import {FIELDS,validateRegistrationPayload} from '../clinical-registration/registration.validation'
 import {registrationPatient,registrationPregnancy,registrationRepository} from '../registration-repository'
-import {hasActivePatientOrganizationLink} from '../patients/patient-organization.service'
 import type {RegistrationData} from '../../features/vitrine-premium/types/registration'
 import type {Atendimento} from '../../features/vitrine-premium/types/atendimento'
 import type {SoapNote} from '../../features/vitrine-premium/lib/registration-record'
@@ -22,9 +21,8 @@ export function workspacePayload(data:RegistrationData){
 }
 
 async function scopedPatient(tx:Tx,scope:string,data:Parameters<typeof registrationPatient>[1]){
-  const patient=await registrationPatient(tx,data,async id=>{
-    if(!await hasActivePatientOrganizationLink(id,scope,tx)) throw new ShowcaseStateError(403,'ACCESS_DENIED')
-  },async patientId=>{
+  const patient=await registrationPatient(tx,data,scope,
+    ()=>new ShowcaseStateError(403,'ACCESS_DENIED'),async patientId=>{
     await tx.patientOrganization.create({data:{patientId,organizationId:scope,isPrimary:true}})
   })
   if(patient.fullName!==data.fullName||patient.birthDate.getTime()!==data.birthDate.getTime()){
@@ -97,10 +95,10 @@ export async function saveWorkspaceRegistration(tx:Tx,scope:string,visit:Atendim
   const pregnancy=await registrationPregnancy(tx,patientId,payload.pregnancy)
   const repo=registrationRepository(tx)
   const occurredAt=new Date(visit.dataHora)
-  const encounter=await repo.encounter({data:{
+  const encounter=await repo.encounter({
     patientId,organizationId:scope,pregnancyId:pregnancy?.id,
-    chiefComplaint:payload.chiefComplaint,occurredAt,startedAt:occurredAt,completedAt:occurredAt,status:'COMPLETED',
-  }})
+    chiefComplaint:payload.chiefComplaint,occurredAt,
+  },'syntheticSnapshot')
   const encounterId=encounter.id
   await repo.vitals({data:{encounterId,...payload.vitalSigns,recordedAt:occurredAt}})
   await repo.obstetrics({data:{encounterId,...payload.obstetricData,source:'SYNTHETIC',recordedAt:occurredAt}})
