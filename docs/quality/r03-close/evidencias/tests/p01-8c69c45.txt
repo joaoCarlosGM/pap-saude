@@ -1,0 +1,61 @@
+✔ P01 active sessions must retain registration rights and an active institutional chain (1387.002577ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1971.90602
+✔ R03 operational policy is shared and never released by the synthetic client (1.852656ms)
+✔ R03 isolated stores, sessions, replay and reset (1324.219118ms)
+✔ R03 identical persisted chart, cards, attachments and appointment contracts in both contexts (2884.519392ms)
+✔ R03 scoped commands reject unknown resources, stale agenda updates and actor substitution (491.26397ms)
+✔ P01 equivalent observations persist across Prisma and both synthetic stores (732.628504ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16157.319084
+✔ accessibility styles stay inside synthetic surfaces and cannot import external assets (3.227912ms)
+✔ Premium runtime dependency graph never imports operational code, database or clinical APIs (4.06754ms)
+✔ no root operational route literal in synthetic components; only explicit Commercial return escapes namespace (3.218898ms)
+✔ R03 freezes each workspace change and rejects a byte mutation (4.479802ms)
+✔ Beta1 preserves authentication, clinical contracts, KPIs and all historical migrations; LMS additions are isolated (418.468565ms)
+✔ destination exception rejects challenge, MFA, session, onboarding, scope and write bypasses (6.163403ms)
+✔ all showcase server leaves retain explicit commercial guard before mounting Premium and query rejection (0.512444ms)
+✔ H46 security patch rejects unauthorized dependency mutations (19.267893ms)
+✔ R03 hydration changes only the source of the dashboard civil day (0.636221ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 538.623785
+✔ R03 reviewed source bytes (2.441475ms)
+✔ exactly three reported, unapproved references; missing PDFs never acquire an URL (0.703381ms)
+✔ schema rejects unknown fields, fabricated approval, source URLs, bad hashes and duplicated checklist ids (2.133721ms)
+✔ search normalizes accents/case and matches code, keyword and combined finite filters (0.727879ms)
+✔ all twelve finite deep links have stable query contracts and preserve the allowed pathname (0.830263ms)
+✔ unknown, duplicated, cross-tenant and traversal query values are denied (0.210298ms)
+✔ fourth protocol is accepted by data alone and uses the same renderer and four tabs (12.566498ms)
+✔ SSR preserves explicit missing PDF and disables every document action without fake downloads (7.82421ms)
+✔ loading, genuine empty catalogue, error and missing-data states render without false success (2.614085ms)
+✔ checklist and flow are documentary-only and do not create clinical actions or persistence (8.53985ms)
+✔ derived six-step tutorial does not navigate to paused modules and frozen core is unchanged (6.378197ms)
+✔ commercial guards remain before query parsing and the original course player stays guarded (26.971532ms)
+✔ original-document page deep links are bounded integers and remain exclusive to that tab (0.38441ms)
+✔ private document capabilities cannot redirect the PDF renderer to arbitrary or clinical URLs (6.429795ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 822.218108
