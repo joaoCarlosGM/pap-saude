@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto'
+import {lstatSync,readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
 // Called before a staging backup or switch, with the fully resolved Compose model.
@@ -8,6 +10,13 @@ export function checkCompose(model, manifest) {
     assert.ok(spec && !spec.build && !spec.develop,'build or watch not allowed')
     assert.equal(spec.image,manifest.images[key])
     if(manifest.version===2){
+      for(const mount of spec.volumes??[]){
+        assert.ok(mount.type==='bind'&&mount.read_only,'unexpected runtime mount')
+        assert.ok(['/beta/entrypoint.mjs','/beta/migration-manifest.json'].includes(mount.target),'unexpected runtime target')
+        assert.ok(lstatSync(mount.source).isFile())
+        const name='deploy/admin-beta/'+mount.target.slice(6)
+        assert.equal('sha256:'+createHash('sha256').update(readFileSync(mount.source)).digest('hex'),manifest.inputs[name])
+      }
       const d=manifest.oci[key]
       assert.equal(spec.image.split('@')[1],d.indexDigest??d.platformManifest)
       assert.ok(!spec.platform||spec.platform==='linux/amd64')

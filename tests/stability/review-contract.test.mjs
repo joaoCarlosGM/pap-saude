@@ -41,6 +41,11 @@ test('V06: convert fixture descriptors to fixed repositories; reject reassignmen
   const manifestBytes=Buffer.from(JSON.stringify(release))
   verifyReleaseIdentity({cwd,manifestBytes,expectedCommit:commit,expectedManifestDigest:hash(manifestBytes),evidence})
   checkCompose({services},release)
+  const mounted=(source,target)=>checkCompose({services:{...services,web:{...services.web,
+    volumes:[{type:'bind',source,target,read_only:true}]}}},release)
+  mounted('deploy/admin-beta/entrypoint.mjs','/beta/entrypoint.mjs')
+  assert.throws(()=>mounted('package.json','/beta/entrypoint.mjs'))
+  assert.throws(()=>mounted('deploy/admin-beta/entrypoint.mjs','/app/server.js'))
   for(const kind of Object.keys(images)){
     const descriptor=review.images[kind]
     const image={Id:descriptor.configDigest,RepoDigests:[images[kind]],Os:'linux',Architecture:'amd64',
