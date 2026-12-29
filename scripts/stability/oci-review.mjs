@@ -64,6 +64,22 @@ export async function verifyLayout(root,revision,localId,files=new Set()) {
     layerDigests:manifest.layers.map(d=>d.digest),localId,localIdKind:indexed?'index':'config',platform:'linux/amd64',created:config.created}
 }
 
+// The external SQL scripts are runtime inputs even when not installed in the web layer.
+export async function reviewInputs(commit){
+  assert.match(commit,/^[a-f0-9]{40}$/)
+  const files={}
+  for(const name of ['package-lock.json','docker/migrator/package-lock.json','prisma/schema.prisma',
+    'deploy/admin-beta/migration-manifest.json','deploy/h47/synthetic-schema.sql',
+    'scripts/stability/002-workspace-audit.sql','scripts/stability/003-clinical.sql','scripts/stability/004-longitudinal.sql']){
+    assert.ok(lstatSync(name).isFile(),name)
+    const pinned=execFileSync('git',['show',commit+':'+name],{maxBuffer:16*1024*1024})
+    const local=await hash(name)
+    assert.equal(local.digest,sha(pinned),'uncommitted review input: '+name)
+    files[name]=local.digest
+  }
+  return files
+}
+
 async function review([mode,dir,commit]){
   assert.ok(['create','verify'].includes(mode))
   assert.match(commit,/^[a-f0-9]{40}$/)
@@ -74,9 +90,7 @@ async function review([mode,dir,commit]){
   const build=baseline?.build??process.env.GITHUB_RUN_ID
   assert.match(build,/^\d+$/)
   const report={commit,tree:git('rev-parse','HEAD^{tree}'),build,files:{},images:{}}
-  for(const name of ['package-lock.json','docker/migrator/package-lock.json','prisma/schema.prisma','deploy/h47/synthetic-schema.sql','scripts/stability/002-workspace-audit.sql']){
-    report.files[name]=(await hash(name)).digest
-  }
+  report.files=await reviewInputs(commit)
   report.database=git('ls-tree','HEAD','prisma/migrations').split(/\s+/)[2]
   for(const kind of ['web','migrator','tools']){
     const id=readFileSync(join(dir,kind+'.id'),'utf8').split(' ')[0]

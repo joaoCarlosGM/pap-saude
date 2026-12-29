@@ -111,3 +111,17 @@ test('reject ambiguous platform, unrelated provenance and mismatching Docker lay
   await assert.rejects(exportLayout(f.source,f.target,f.revision,f.index.digest))
   assert.ok(!existsSync(f.target))
 })
+
+test('R38 input binding includes both relational upgrades and rejects a stale clinical schema',async()=>{
+  const {execFileSync}=await import('node:child_process')
+  const {reviewInputs}=await import('../../scripts/stability/oci-review.mjs')
+  const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
+  const files=await reviewInputs(sha)
+  for(const name of ['scripts/stability/003-clinical.sql','scripts/stability/004-longitudinal.sql',
+    'deploy/admin-beta/migration-manifest.json']){
+    const original=execFileSync('git',['show',sha+':'+name])
+    assert.equal(files[name],'sha256:'+createHash('sha256').update(original).digest('hex'))
+  }
+  const old=execFileSync('git',['rev-parse','f724539'],{encoding:'utf8'}).trim()
+  await assert.rejects(reviewInputs(old),/uncommitted review input: prisma\/schema.prisma/)
+})
