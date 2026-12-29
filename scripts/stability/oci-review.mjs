@@ -67,6 +67,16 @@ export async function verifyLayout(root,revision,localId,files=new Set()) {
 }
 
 // The external SQL scripts are runtime inputs even when not installed in the web layer.
+// Local transport may change index.json annotations only. Revalidate the full
+// graph, including provenance, and compare every image identity separately.
+export async function verifyImported(root,commit,image){
+  const imported=await verifyLayout(root,commit,image.localId)
+  for(const key of Object.keys(imported)){
+    if(key!=='layoutDigest')assert.deepEqual(imported[key],image[key],key)
+  }
+  return imported
+}
+
 export async function reviewInputs(commit){
   assert.match(commit,/^[a-f0-9]{40}$/)
   verifyMigrationFiles()

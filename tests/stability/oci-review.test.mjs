@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto'
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {verifyLayout} from '../../scripts/stability/oci-review.mjs'
+import {verifyLayout,verifyImported} from '../../scripts/stability/oci-review.mjs'
 
 test('OCI binds every blob, local config, platform and revision independently',async t=>{
   const root=mkdtempSync(join(tmpdir(),'r03-oci-'))
@@ -124,4 +124,22 @@ test('R38 input binding includes both relational upgrades and rejects a stale cl
   }
   const old=execFileSync('git',['rev-parse','f724539'],{encoding:'utf8'}).trim()
   await assert.rejects(reviewInputs(old),/uncommitted review input: prisma\/schema.prisma/)
+})
+
+test('V15/V18 exported blobs survive staging cleanup and import rejects changed descriptors',async t=>{
+  const f=fixture(t)
+  await exportLayout(f.source,f.target,f.revision,f.index.digest)
+  const image=await verifyLayout(f.target,f.revision,f.index.digest)
+  rmSync(join(f.source,'blobs'),{recursive:true})
+  const path=join(f.target,'index.json')
+  const index=JSON.parse(readFileSync(path))
+  index.manifests[0].annotations={'org.opencontainers.image.ref.name':'review'}
+  writeFileSync(path,JSON.stringify(index))
+  const restored=await verifyImported(f.target,f.revision,image)
+  assert.notEqual(restored.layoutDigest,image.layoutDigest)
+  for(const key of ['localId','indexDigest','platformManifest','configDigest','layerDigests','platform']){
+    await assert.rejects(verifyImported(f.target,f.revision,{...image,[key]:null}))
+  }
+  writeFileSync(join(f.target,'blobs','sha256',f.proof.digest.slice(7)),'altered')
+  await assert.rejects(verifyImported(f.target,f.revision,image))
 })
