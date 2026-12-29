@@ -1,9 +1,25 @@
-import {readFileSync} from 'node:fs'
+import {readFileSync,readdirSync,lstatSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 
-export const targetCount=37
-const manifest=JSON.parse(readFileSync(new URL('../../deploy/admin-beta/migration-manifest.json',import.meta.url),'utf8')).migrations
-if(manifest.length!==targetCount)throw Error('UNREVIEWED_MIGRATION_TARGET')
+// Independent approval pin. No directory count can promote a new migration.
+const bytes=readFileSync(new URL('../../deploy/admin-beta/migration-manifest.json',import.meta.url))
+if(createHash('sha256').update(bytes).digest('hex')!=='aba3d1db8c5c4e30835d90cf507f1027a381265627f9182098740014255dd606')throw Error('UNREVIEWED_MIGRATION_TARGET')
+const manifest=JSON.parse(bytes).migrations
+export const targetCount=manifest.length
+export const migrationNames=Object.freeze(manifest.map(row=>row.name))
+export function verifyMigrationFiles(){
+  const root=new URL('../../prisma/migrations/',import.meta.url)
+  const actual=readdirSync(root).sort()
+  if(JSON.stringify(actual)!==JSON.stringify([...migrationNames,'migration_lock.toml']))throw Error('UNAUTHORIZED_MIGRATION_PATH')
+  for(const {name,sha256} of manifest){
+    const dir=new URL(name+'/',root)
+    const file=new URL('migration.sql',dir)
+    if(!lstatSync(new URL(name,root)).isDirectory()||readdirSync(dir).join()!=='migration.sql'||!lstatSync(file).isFile()||
+      createHash('sha256').update(readFileSync(file)).digest('hex')!==sha256)throw Error('MIGRATION_FILE_MISMATCH')
+  }
+  return targetCount
+}
+verifyMigrationFiles()
 
 // Check the complete approved prefix, independently of query ordering.
 export function verifyUpgradeHistory(applied,phase){
@@ -19,4 +35,10 @@ export function verifyUpgradeHistory(applied,phase){
     }
   }
   return applied.length
+}
+
+export function verifyOrderedHistory(applied,phase){
+  const count=verifyUpgradeHistory(applied,phase)
+  if(applied.some((row,i)=>row.name!==migrationNames[i]))throw Error('MIGRATION_ORDER_MISMATCH')
+  return count
 }

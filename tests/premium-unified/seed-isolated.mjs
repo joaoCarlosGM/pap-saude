@@ -1,6 +1,7 @@
+import {targetCount,verifyOrderedHistory} from '../../scripts/local/upgrade-history.mjs'
 import {execFileSync,spawnSync} from 'node:child_process';
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
-import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,readdirSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import assert from 'node:assert/strict';
@@ -28,7 +29,13 @@ try{
  sql('CREATE DATABASE pap_p0_unified_restore;');
  execFileSync('docker',['exec','-i',cid,'pg_restore','-U','pap_unified','-d','pap_p0_unified_restore','--exit-on-error','--single-transaction'],{input:backup,stdio:['pipe','pipe','pipe']});
  assert.equal(fingerprint('pap_p0_unified_restore'),before);
- const expectedMigrations=readdirSync(resolve(root,'prisma/migrations')).filter(n=>/^\d/.test(n)).length;assert.equal(expectedMigrations,36);assert.equal(sql('SELECT count(*) FROM _prisma_migrations;','pap_p0_unified_restore'),String(expectedMigrations));
+ const expectedMigrations=targetCount
+ for(const database of ['pap_p0_unified_rc','pap_p0_unified_restore']){
+   assert.equal(sql('SELECT count(*) FROM _prisma_migrations;',database),String(expectedMigrations))
+   const rows=JSON.parse(sql(`SELECT json_agg(json_build_object('name',migration_name,'checksum',checksum)
+     ORDER BY started_at,migration_name) FROM _prisma_migrations WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL;`,database))
+   verifyOrderedHistory(rows,'after')
+ }
  writeFileSync(join(dir,'backup-restore-evidence.json'),JSON.stringify({status:'PASS',dumpSha256:createHash('sha256').update(backup).digest('hex'),migrations:expectedMigrations,users:7,patients:3,encounters:3,mfaFactors:0})+'\n',{mode:0o600});
  console.log(`PASS synthetic backup/restore (new throwaway database only)`);
  console.log(`PASS synthetic seed and idempotent replay; private evidence ${dir}`);

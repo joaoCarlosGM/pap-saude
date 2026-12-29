@@ -27,3 +27,11 @@ test('R03 upgrade: exact Git baselines and complete restore only',()=>{
     assert.throws(()=>verifyUpgradeHistory(edited,'after'),/CHECKSUM/)
   }
 })
+
+test('V01–V04 enforce application order independently of the ledger set',async()=>{
+  const {verifyOrderedHistory,verifyMigrationFiles,targetCount}=await import('../../scripts/local/upgrade-history.mjs')
+  const current=fromGit('33a049d7f492')
+  assert.equal(verifyMigrationFiles(),targetCount)
+  assert.equal(verifyOrderedHistory(current,'after'),current.length)
+  assert.throws(()=>verifyOrderedHistory(current.reverse(),'after'),/ORDER/)
+})
