@@ -11,7 +11,7 @@ concurrency:
 jobs:
   isolated-review:
     if: github.event_name == 'workflow_dispatch' || github.head_ref == 'docs/r02-meows-transparencia-review'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       REVIEW_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       DATABASE_URL: postgresql://build_no_connect:unused@127.0.0.1:1/beta_build_only
@@ -24,10 +24,17 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with: {node-version: 24, cache: npm}
       - run: npm ci
+      - name: Prepare isolated Linux review tools
+        run: |
+          if ! command -v skopeo || ! command -v pg_config || [[ ! -x "$(pg_config --bindir)/initdb" ]]; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends -y skopeo postgresql-16 libpq-dev
+          fi
+          bash scripts/stability/runner-check.sh
       - run: npx prisma generate && npx next typegen && npx tsc --noEmit && npm run lint
       - run: node scripts/security/guard-f04-ci-workflow.mjs && node --test tests/security/f04-ci-workflow.test.mjs tests/premium-unified/ci-policy.test.mjs
       - run: node scripts/security/guard-sql-injection.mjs
-      - run: node --test tests/stability/{workspace-sql,review-contract,upgrade-history,compatibility-ci}.test.mjs
+      - run: node --test tests/stability/{workspace-sql,review-contract,upgrade-history,compatibility-ci,preventive}.test.mjs
       - run: node --test tests/stability/oci-review.test.mjs
       - run: npm run test:beta1:unit
       - run: npx tsx --test tests/h47/*test.* tests/stability/identity.test.mjs tests/vitrine-premium/*.test.mjs tests/clinical/meows-{engine,policy}.test.ts
@@ -35,6 +42,9 @@ jobs:
       - run: npm run test:beta1:upgrade && npm run test:beta1:lms
       - run: node tests/premium-unified/seed-isolated.mjs
       - run: npx playwright install --with-deps chromium
+      - run: node -e 'require("node:fs").accessSync(require("@playwright/test").chromium.executablePath(),1)'
+      - run: bash tests/stability/provision-audit.sh
+      - run: bash tests/stability/lab-web.test.sh
       - run: bash scripts/stability/check-lab.sh clinical
       - run: bash scripts/stability/check-lab.sh lms
       - run: npm audit --audit-level=high && npm audit --prefix docker/migrator --audit-level=high

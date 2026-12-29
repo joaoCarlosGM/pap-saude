@@ -25,20 +25,30 @@ export R03_RESTART_ID=$(openssl rand -hex 12)
 export DATABASE_URL="postgresql://pap_close:$POSTGRES_PASSWORD@127.0.0.1:$primary/$db?schema=public"
 export CHROMIUM_PATH=${CHROMIUM_PATH:-$(node -p 'require("@playwright/test").chromium.executablePath()')}
 ids=()
-web=
-stopweb(){
-  if [[ -n "$web" ]]; then kill "$web" 2>/dev/null || true; wait "$web" || true; web=; fi
-}
+source scripts/stability/lab-web.sh
+webcmd=(node node_modules/next/dist/bin/next dev --webpack -H 127.0.0.1 -p "$port")
 pg=${PG_BINDIR:-$(pg_config --bindir)}
 startpg(){
   "$pg/pg_ctl" -D "$private/$1" -o "-h 127.0.0.1 -k $private -p $1" -l "$private/log-$1" -w start
 }
 stoppg(){
+  local rc=0
   for n in "${ids[@]}";do
-    if "$pg/pg_ctl" -D "$private/$n" status >/dev/null;then "$pg/pg_ctl" -D "$private/$n" -m fast -w stop;fi
+    if "$pg/pg_ctl" -D "$private/$n" status >/dev/null;then "$pg/pg_ctl" -D "$private/$n" -m fast -w stop || rc=1;fi
   done
+  return "$rc"
 }
-trap 'stopweb; stoppg' EXIT
+cleanup(){
+  local rc=$?
+  if [[ -n "${probe:-}" ]] && kill -0 "$probe" 2>/dev/null; then
+    kill -TERM "$probe"
+    wait "$probe" || rc=1
+  fi
+  stopweb || rc=1
+  stoppg || rc=1
+  exit "$rc"
+}
+trap cleanup EXIT
 printf '%s\n' "$POSTGRES_PASSWORD" >"$private/key"
 for n in "$primary" "$commercial" "$professional";do
   [[ -d "$private/$n" ]] && continue
@@ -49,16 +59,10 @@ done
 export PAP_H47_DATABASE_URL="postgresql://pap_h47_runtime:$(openssl rand -hex 24)@127.0.0.1:$commercial/pap_h47_showcase"
 export PAP_R03_CLINICAL_URL="postgresql://pap_h47_runtime:$(openssl rand -hex 24)@127.0.0.1:$professional/pap_h47_showcase"
 node scripts/stability/lab-database.mjs >"$private/database.log" 2>&1
-startweb(){
-  node node_modules/next/dist/bin/next dev --webpack -H 127.0.0.1 -p "$port" >"$private/web.log" 2>&1 &
-  web=$!
-  for i in {1..60};do kill -0 "$web"; if grep -q Ready "$private/web.log";then return;fi;sleep 1;done
-  return 1
-}
 if [[ "$mode" == lms ]];then
   export NODE_ENV=development PAP_LOCAL_DEMO=1 PAP_LOCAL_PROFILE=r03-close
   (cd "$private"; node --import "$root/node_modules/tsx/dist/loader.mjs" "$root/scripts/local/seed-unified.ts") >"$private/seed.log" 2>&1
-  startweb
+  startweb "${webcmd[@]}"
   (cd "$private"; node --import "$root/node_modules/tsx/dist/loader.mjs" "$root/tests/stability/lab-courses.ts" --browser) >"$private/lms.log" 2>&1
   grep '^PASS ' "$private/lms.log"
   exit 0
@@ -69,10 +73,10 @@ fi
  tsx --test tests/p0-remediation/clinical-registration.integration.test.ts
 )
 tsx --test --test-concurrency=1 tests/stability/{registration-access,clinical,schema-parity,obstetric-observation,certificate}.test.ts
-startweb
+startweb "${webcmd[@]}"
 tsx tests/stability/unit-browser.ts
 tsx tests/stability/profile-browser.ts
-coproc PROBE { tsx tests/stability/stack-restart.ts cycle; }
+coproc PROBE { exec node --import tsx tests/stability/stack-restart.ts cycle; }
 probe=$PROBE_PID
 phase(){
   read -r -t 180 line <&"${PROBE[0]}"
@@ -85,7 +89,8 @@ stoppg
 echo offline >&"${PROBE[1]}"
 phase offline
 for n in "${ids[@]}";do startpg "$n";done
-startweb
+startweb "${webcmd[@]}"
 echo after >&"${PROBE[1]}"
 phase after
 wait "$probe"
+probe=
