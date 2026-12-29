@@ -32,6 +32,7 @@ test('H47 persists and isolates synthetic activity, handles retries and resets a
     assert.ok(ready)
     psql("CREATE ROLE pap_h47_runtime LOGIN PASSWORD '" + runtimePassword + "';")
     psql(readFileSync('deploy/h47/synthetic-schema.sql', 'utf8'))
+    psql(readFileSync('scripts/stability/002-workspace-audit.sql', 'utf8'))
     psql(readFileSync('scripts/stability/003-clinical.sql', 'utf8'))
     psql(readFileSync('scripts/stability/004-longitudinal.sql', 'utf8'))
     const port = JSON.parse(docker(['inspect', '--format', '{{json .NetworkSettings.Ports}}', container]))['5432/tcp'][0].HostPort
@@ -39,12 +40,17 @@ test('H47 persists and isolates synthetic activity, handles retries and resets a
 
     const alice = randomUUID(), bob = randomUUID()
     const { initial, change } = await verifyWorkspaceContract(alice,bob)
+    const auditCount = (database:string) => Number(docker(['exec',container,'psql','-X','-U','pap_h47_owner','-d',database,'-Atqc',
+      'SELECT count(*) FROM h47_showcase.revision_log']))
+    const audited = auditCount('pap_h47_showcase')
+    assert.ok(audited > 0)
     const exported = execFileSync('docker',['exec',container,'pg_dump','-U','pap_h47_owner','-d','pap_h47_showcase','--format=custom'],{
       stdio:['ignore','pipe','pipe'],
     })
     docker(['exec',container,'createdb','-U','pap_h47_owner','pap_h47_showcase_restore'])
     execFileSync('docker',['exec','-i',container,'pg_restore','-U','pap_h47_owner','-d','pap_h47_showcase_restore',
       '--exit-on-error','--single-transaction'],{input:exported,stdio:['pipe','pipe','pipe']})
+    assert.equal(auditCount('pap_h47_showcase_restore'),audited)
     const fingerprint = (database:string) => docker(['exec',container,'psql','-X','-U','pap_h47_owner','-d',database,'-Atqc',
       "SELECT md5((SELECT jsonb_agg(to_jsonb(w) ORDER BY scope) FROM h47_showcase.workspaces w)::text || "+
       "(SELECT jsonb_agg(to_jsonb(d) ORDER BY scope,generation,id) FROM h47_showcase.documents d)::text)"])
