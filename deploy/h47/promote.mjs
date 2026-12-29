@@ -1,4 +1,4 @@
-import {checkCompose, checkRunning} from '../../scripts/stability/identity.mjs';
+import {checkCompose, checkRunning, checkImage} from '../../scripts/stability/identity.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -62,6 +62,7 @@ async function runStaging(path) {
     verifyReleaseIdentity({ cwd, manifestBytes:candidateBytes, evidence, expectedCommit:approved.commit,
       expectedManifestDigest:approved.manifestDigest });
     const candidate = JSON.parse(candidateBytes), previous = current.manifest;
+    assert.equal(candidate.version,2,'Promotion requires a bound OCI review')
     verifyReleaseIdentity({ cwd, manifestBytes:Buffer.from(JSON.stringify(previous)), evidence:Buffer.from(current.evidence,'base64'),
       expectedCommit:current.commit, expectedManifestDigest:current.manifestDigest });
     const docker = (args, options={}) => execFileSync('docker',args,{maxBuffer:128*1024*1024,...options});
@@ -75,9 +76,11 @@ async function runStaging(path) {
       checkCompose(JSON.parse(compose(release,['config','--format','json'])),release);
     }
     const pull = release => {
-      for (const image of Object.values(release.images)) {
+      for (const [kind,image] of Object.entries(release.images)) {
         docker(['pull',image]);
-        const labels = JSON.parse(docker(['image','inspect','--format','{{json .Config.Labels}}',image]));
+        const [inspected]=JSON.parse(docker(['image','inspect',image]))
+        checkImage(inspected,release,kind)
+        const labels=inspected.Config.Labels
         assert.equal(labels['org.opencontainers.image.revision'],release.commit);
         assert.equal(labels['org.opencontainers.image.source'],'https://github.com/joaoCarlosGM/pap-saude');
       }

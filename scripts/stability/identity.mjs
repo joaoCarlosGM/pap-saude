@@ -7,6 +7,11 @@ export function checkCompose(model, manifest) {
     const spec=model.services?.[service]
     assert.ok(spec && !spec.build && !spec.develop,'build or watch not allowed')
     assert.equal(spec.image,manifest.images[key])
+    if(manifest.version===2){
+      const d=manifest.oci[key]
+      assert.equal(spec.image.split('@')[1],d.indexDigest??d.platformManifest)
+      assert.ok(!spec.platform||spec.platform==='linux/amd64')
+    }
     assert.match(spec.image,/@sha256:[0-9a-f]{64}$/)
     assert.ok(!spec.privileged && !spec.use_api_socket)
     assert.ok(!(spec.volumes??[]).some(v=>v.type==='bind' && !v.read_only),'writable host bind refused')
@@ -16,7 +21,16 @@ export function checkRunning(container,image,release) {
   assert.equal(container.State?.Running,true)
   assert.equal(container.Config?.Image,release.images.web)
   assert.equal(container.Image,image.Id)
-  assert.ok(image.RepoDigests?.includes(release.images.web))
+  checkImage(image,release,'web')
+}
+export function checkImage(image,release,kind){
+  if(release.version===2){
+    const d=release.oci[kind]
+    assert.equal(image.Os+'/'+image.Architecture,d.platform)
+    assert.ok([d.configDigest,d.indexDigest].filter(Boolean).includes(image.Id))
+    assert.equal(release.images[kind].split('@')[1],d.indexDigest??d.platformManifest)
+  }
+  assert.ok(image.RepoDigests?.includes(release.images[kind]))
   assert.equal(image.Config?.Labels?.['org.opencontainers.image.revision'],release.commit)
   assert.equal(image.Config?.Labels?.['org.opencontainers.image.source'],'https://github.com/joaoCarlosGM/pap-saude')
 }

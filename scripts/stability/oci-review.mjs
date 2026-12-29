@@ -1,3 +1,5 @@
+import {committedInputs,verifyFiles} from './persistence-inputs.mjs'
+import {verifyMigrationFiles} from '../local/upgrade-history.mjs'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {createReadStream,lstatSync,readFileSync,writeFileSync} from 'node:fs'
@@ -67,16 +69,16 @@ export async function verifyLayout(root,revision,localId,files=new Set()) {
 // The external SQL scripts are runtime inputs even when not installed in the web layer.
 export async function reviewInputs(commit){
   assert.match(commit,/^[a-f0-9]{40}$/)
+  verifyMigrationFiles()
+  assert.equal((await hash('prisma/schema.prisma')).digest,sha(execFileSync('git',['show',commit+':prisma/schema.prisma'])),
+    'uncommitted review input: prisma/schema.prisma')
   const files={}
-  for(const name of ['package-lock.json','docker/migrator/package-lock.json','prisma/schema.prisma',
-    'deploy/admin-beta/migration-manifest.json','deploy/h47/synthetic-schema.sql',
-    'scripts/stability/002-workspace-audit.sql','scripts/stability/003-clinical.sql','scripts/stability/004-longitudinal.sql']){
+  const expected=committedInputs(process.cwd(),commit)
+  for(const name of Object.keys(expected)){
     assert.ok(lstatSync(name).isFile(),name)
-    const pinned=execFileSync('git',['show',commit+':'+name],{maxBuffer:16*1024*1024})
-    const local=await hash(name)
-    assert.equal(local.digest,sha(pinned),'uncommitted review input: '+name)
-    files[name]=local.digest
+    files[name]=(await hash(name)).digest
   }
+  verifyFiles(files,expected)
   return files
 }
 
