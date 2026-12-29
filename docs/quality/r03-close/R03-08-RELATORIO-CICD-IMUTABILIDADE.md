@@ -9,3 +9,7 @@ Rastrear build única e recuperação. c793be6 restringiu os jobs de publicaçã
 Não há digest OCI de registry privado, manifesto final verificável ou promoção autorizada. Exigir validação de digest divergente, aprovação explícita, promoção local sem rebuild e rollback com compatibilidade de esquema comprovada. A restauração de banco no CI não demonstra rollback de versão.
 
 **Aceite R03.8 — BLOCKED**
+
+## R38 · 29/12/2026 · db42e84 · BLOCKED
+
+O verificador de revisão inclui o manifesto das migrations e os scripts 003-clinical.sql e 004-longitudinal.sql. Compara cada insumo com os bytes do commit declarado. O teste dirigido confirmou a recusa do esquema divergente de f724539. A execução 52412323790 parou antes da construção da candidata. Não há imagem desta revisão atestada, pacote OCI recuperado ou digest a homologar. Importação, promoção e rollback não executados. Nenhuma implantação, publicação oficial ou nova execução manual.
