@@ -7,6 +7,7 @@ sha="${REVIEW_SHA:?}"
 # Recheck the layouts produced from the exact archives scanned by Trivy.
 node scripts/stability/oci-review.mjs create "$out" "$sha"
 node scripts/stability/oci-review.mjs verify "$out" "$sha"
+bash scripts/stability/import-review.sh "$out" "$sha"
 file="$RUNNER_TEMP/r03-$sha.cms"
 tar -C "$out" -cf - web migrator tools {web,migrator,tools}.{id,cdx.json} manifesto-release.json |
   openssl cms -encrypt -binary -stream -outform DER -aes-256-gcm \

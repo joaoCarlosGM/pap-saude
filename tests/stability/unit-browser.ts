@@ -29,8 +29,9 @@ async function run(){
     const alfa=page.getByRole('button',{name:'UBS Sintética Alfa'})
     await alfa.waitFor()
     await expect(alfa).toBeEnabled({timeout:60000})
-    await mkdir('.test-audit/r32',{recursive:true})
-    await page.screenshot({path:'.test-audit/r32/selecao.png'})
+    const output=process.env.R03_AUDIT_DIR??'.test-audit/r32'
+    await mkdir(output,{recursive:true})
+    await page.screenshot({path:output+'/selecao.png'})
     await alfa.focus()
     await page.keyboard.press('Enter')
     const switcher=page.getByRole('link',{name:/Trocar UBS/})
