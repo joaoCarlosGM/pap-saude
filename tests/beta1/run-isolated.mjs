@@ -44,17 +44,17 @@ try{
   const upgradeEnv={...env,PAP_BETA1_CONTINUITY:join(dir,'private-continuity.json')};
   log('baseline35-migrate',['node_modules/.bin/prisma','migrate','deploy','--config',config],upgradeEnv);
   log('baseline35-fixture',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','before'],upgradeEnv);
-  log('upgrade36',['node_modules/.bin/prisma','migrate','deploy'],upgradeEnv);
-  log('continuity36',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],upgradeEnv);
-  log('replay36',['node_modules/.bin/prisma','migrate','deploy'],upgradeEnv);
-  log('drift36',['node_modules/.bin/prisma','migrate','diff','--from-config-datasource','--to-schema','prisma/schema.prisma','--exit-code'],upgradeEnv);runtimeAcl();
+  log('upgrade37',['node_modules/.bin/prisma','migrate','deploy'],upgradeEnv);
+  log('continuity37',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],upgradeEnv);
+  log('replay37',['node_modules/.bin/prisma','migrate','deploy'],upgradeEnv);
+  log('drift37',['node_modules/.bin/prisma','migrate','diff','--from-config-datasource','--to-schema','prisma/schema.prisma','--exit-code'],upgradeEnv);runtimeAcl();
   const dump=execFileSync('docker',['exec',cid,'pg_dump','-U','pap_user','-d',dbName,'--format=custom','--no-owner','--no-privileges'],{maxBuffer:16*1024*1024});writeFileSync(join(dir,'private-upgrade.dump'),dump,{mode:0o600});
   docker(['exec',cid,'createdb','-U','pap_user','pap_beta1_restore_test']);execFileSync('docker',['exec','-i',cid,'pg_restore','-U','pap_user','-d','pap_beta1_restore_test','--exit-on-error','--single-transaction','--no-owner','--no-privileges'],{input:dump,stdio:['pipe','pipe','pipe']});
-  const restoreEnv={...upgradeEnv,DATABASE_URL:upgradeEnv.DATABASE_URL.replace('/'+dbName+'?','/pap_beta1_restore_test?')};log('restored-continuity36',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],restoreEnv);
+  const restoreEnv={...upgradeEnv,DATABASE_URL:upgradeEnv.DATABASE_URL.replace('/'+dbName+'?','/pap_beta1_restore_test?')};log('restored-continuity37',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],restoreEnv);
   const owned=JSON.parse(docker(['inspect',cid]))[0];if(owned.Config.Labels['pap.owner']!==owner)throw Error('Restart ownership mismatch');docker(['restart',cid]);let resumed=false;for(let i=0;i<40;i++){try{if(docker(['exec',cid,'psql','-h','127.0.0.1','-U','pap_user','-d',dbName,'-Atqc','SELECT 1'])==='1'){resumed=true;break;}}catch{}await new Promise(r=>setTimeout(r,500));}if(!resumed)throw Error('Owned continuity PG restart failed');
-  const resumedPort=JSON.parse(docker(['inspect','--format','{{json .NetworkSettings.Ports}}',cid]))['5432/tcp'][0].HostPort;const resumedOriginal=new URL(upgradeEnv.DATABASE_URL);resumedOriginal.port=resumedPort;const resumedRestore=new URL(restoreEnv.DATABASE_URL);resumedRestore.port=resumedPort;writeFileSync(join(dir,'restart-endpoint.json'),JSON.stringify({oldPort:port,newPort:resumedPort,containerUnchanged:true})+'\n',{mode:0o600});log('restart-original-continuity36',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],{...upgradeEnv,DATABASE_URL:resumedOriginal.toString()});log('restart-restore-continuity36',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],{...restoreEnv,DATABASE_URL:resumedRestore.toString()});
+  const resumedPort=JSON.parse(docker(['inspect','--format','{{json .NetworkSettings.Ports}}',cid]))['5432/tcp'][0].HostPort;const resumedOriginal=new URL(upgradeEnv.DATABASE_URL);resumedOriginal.port=resumedPort;const resumedRestore=new URL(restoreEnv.DATABASE_URL);resumedRestore.port=resumedPort;writeFileSync(join(dir,'restart-endpoint.json'),JSON.stringify({oldPort:port,newPort:resumedPort,containerUnchanged:true})+'\n',{mode:0o600});log('restart-original-continuity37',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],{...upgradeEnv,DATABASE_URL:resumedOriginal.toString()});log('restart-restore-continuity37',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],{...restoreEnv,DATABASE_URL:resumedRestore.toString()});
   log('operator-copy-helper',[process.execPath,'scripts/local/validate-beta1-copy.mjs','--backup',join(dir,'private-upgrade.dump'),'--validate-isolated-copy'],upgradeEnv);
-  console.log(`PASS upgrade35->36, replay, restore and owned PG restart; seven synthetic MFA sessions preserved; private evidence ${dir}`);
+  console.log(`PASS upgrade35->37, replay, restore and owned PG restart; seven synthetic MFA sessions preserved; private evidence ${dir}`);
  }else{
  log('migrate',['node_modules/.bin/prisma','migrate','deploy'],env);
  if(selected==='browser'||selected==='commercial-browser'){
