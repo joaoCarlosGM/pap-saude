@@ -11,3 +11,7 @@
 - [R03-09-RELATORIO-CONSOLIDADO-ACEITE.md](R03-09-RELATORIO-CONSOLIDADO-ACEITE.md) — PENDING CTO APPROVAL
 
 [Matriz](MATRIZ-HOMOLOGACAO.csv) · [Manifesto parcial](manifesto-release.json) · [CI](https://github.com/joaoCarlosGM/pap-saude/actions/runs/52171867188/job/161330829264)
+
+## Revisão preventiva local V11–V21
+
+[Auditoria e parecer](AUDITORIA-CI-V11-V21.md) · [Matriz por requisito](MATRIZ-CI-V21.csv) · [Extrato local](evidencias/tests/ci-local-b269544.txt) · [Dependências estáticas](evidencias/tests/ci-imports-b269544.csv)
