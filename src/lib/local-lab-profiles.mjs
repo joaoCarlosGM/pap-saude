@@ -14,6 +14,13 @@ export const LOCAL_LAB_PROFILES = Object.freeze({
     privateDir: ".local/pap-p0-unified-rc", marker: "pap-local-p0-unified-rc",
     keyId: "local-p0-unified-rc",
   }),
+  "r03-close": Object.freeze({
+    name: "r03-close", appPort: "3860", dbPort: "16436",
+    database: "pap_r03_close", user: "pap_close",
+    container: "pap-r03-close-db", volume: "pap-r03-close-data",
+    privateDir: ".local/pap-r03-close", marker: "pap-local-r03-close",
+    keyId: "local-r03-close",
+  }),
   "p0-acceptance": Object.freeze({
     name: "p0-acceptance", appPort: "3200", dbPort: "15433",
     database: "pap_p0_acceptance", user: "pap_p0",

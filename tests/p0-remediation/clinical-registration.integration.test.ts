@@ -126,3 +126,65 @@ test("pending claim cannot commit; terminal operations cannot be edited, deleted
  await assert.rejects(db.clinicalRegistrationOperation.delete({where:{id:row.id}}));
  const pg=await import("pg");const client=new pg.default.Client({connectionString:process.env.DATABASE_URL});await client.connect();try{await assert.rejects(client.query('TRUNCATE "clinical_registration_operations"'));}finally{await client.end();}
 });
+
+test('P01 historical v1 replay preserves identifiers, original observations and completion audit',async()=>{
+ const {createHmac}=await import('node:crypto')
+ const {validateRegistrationPayload}=await import('../../src/server/clinical-registration/registration.validation')
+ const {createPatient}=await import('../../src/server/patients/patient.service')
+ const {linkPatientToOrganization}=await import('../../src/server/patients/patient-organization.service')
+ const {createEncounter,startEncounter,completeEncounter}=await import('../../src/server/encounters/encounter.service')
+ const {createVitalSigns}=await import('../../src/server/vital-signs/vital-signs.service')
+ const {persistEncounterMeowsEvaluation}=await import('../../src/server/meows/meows.service')
+ const f=await actor(),payload={...valid(),edema:'',dum:'',primeiroAtendimento:false}
+ const normalized=validateRegistrationPayload(payload)
+ // The v1 form serialized blank edema as NONE. This fixture never updates a completed operation.
+ const legacy={uterineHeightCm:30,fetalHeartRate:140,fetalMovement:true,edema:'NONE' as const,
+   bleeding:false,weightKg:65,complaints:null,notes:null}
+ const key=f.identity.operationKey
+ const requestFingerprint=createHmac('sha256',key).update('pap:clinical-registration:payload:v1:')
+   .update(JSON.stringify({...normalized,obstetricData:legacy})).digest('hex')
+ const keyHash=createHash('sha256').update('pap:clinical-registration:key:v1:').update(key).digest('hex')
+ const actorUserId=f.user.id,organizationId=f.unit.id,sessionId=f.session.session.id
+ const old=await db.$transaction(async tx=>{
+   const op=await tx.clinicalRegistrationOperation.create({data:{actorUserId,organizationId,keyHash,requestFingerprint}})
+   const patientId=(await createPatient(normalized.patient,tx)).id
+   await linkPatientToOrganization({patientId,organizationId,isPrimary:true},tx)
+   const encounterId=(await createEncounter({patientId,organizationId,chiefComplaint:normalized.chiefComplaint},tx)).id
+   await startEncounter(encounterId,tx)
+   await createVitalSigns({...normalized.vitalSigns,encounterId,actorContext:{actorUserId,organizationId,sessionId,reason:'Fixture v1'}},tx)
+   const original=await tx.obstetricData.create({data:{encounterId,...legacy,recordVersion:1,source:'LEGACY'}})
+   const evaluationId=(await persistEncounterMeowsEvaluation(encounterId,null,tx)).id
+   await completeEncounter(encounterId,actorUserId,tx)
+   const operation=await tx.clinicalRegistrationOperation.update({where:{id:op.id},data:{
+     status:'COMPLETED',patientId,encounterId,evaluationId,completedAt:new Date()}})
+   const audit=await tx.auditEvent.create({data:{actorUserId,sessionId,organizationId,patientId,action:'CLINICAL_REGISTRATION_COMPLETED',
+     resourceType:'CLINICAL_REGISTRATION_OPERATION',resourceId:op.id,outcome:'SUCCESS',metadata:{version:1}}})
+   return {operation,audit,original}
+ })
+ const input={...f.identity,payload}
+ const result=await clinicalRegistrationService.submit(input)
+ assert.equal(result.replayed,true)
+ assert.equal(result.registration.encounterId,old.operation.encounterId)
+ assert.equal(result.registration.patientId,old.operation.patientId)
+ await assert.rejects(clinicalRegistrationService.submit({...input,payload:{...payload,sangramentoVaginal:'moderado'}}),
+   {code:'REGISTRATION_OPERATION_PAYLOAD_CONFLICT'})
+ assert.deepEqual(await db.clinicalRegistrationOperation.findUnique({where:{id:old.operation.id}}),old.operation)
+ assert.deepEqual(await db.obstetricData.findUnique({where:{id:old.original.id}}),old.original)
+ assert.deepEqual(await db.auditEvent.findMany({where:{resourceId:old.operation.id,action:'CLINICAL_REGISTRATION_COMPLETED'}}),[old.audit])
+})
+
+test('P01 canonical encounter rejects synthetic completion on institutional DB and foreign pregnancy',async()=>{
+ const {registrationRepository}=await import('../../src/server/registration-repository')
+ const {AccessDeniedError}=await import('../../src/server/iam/authorization.errors')
+ const {EncounterPregnancyMismatchError,InvalidEncounterPregnancyDateError}=await import('../../src/server/encounters/encounter.errors')
+ const f=await actor()
+ const first=(await clinicalRegistrationService.submit({...f.identity,payload:valid()})).registration
+ const second=(await clinicalRegistrationService.submit({...f.identity,operationKey:randomUUID(),payload:valid()})).registration
+ assert.ok(first.pregnancyId&&second.pregnancyId)
+ const original=await graph()
+ const data={organizationId:f.unit.id,patientId:first.patientId,pregnancyId:first.pregnancyId}
+ await assert.rejects(db.$transaction(tx=>registrationRepository(tx).encounter(data,'syntheticSnapshot')),AccessDeniedError)
+ await assert.rejects(db.$transaction(tx=>registrationRepository(tx).encounter({...data,pregnancyId:second.pregnancyId},'draft')),EncounterPregnancyMismatchError)
+ await assert.rejects(db.$transaction(tx=>registrationRepository(tx).encounter({...data,occurredAt:'2025-12-31'},'draft')),InvalidEncounterPregnancyDateError)
+ assert.deepEqual(await graph(),original)
+})

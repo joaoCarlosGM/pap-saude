@@ -17,7 +17,13 @@ export type CreateObstetricDataInput = {
     boolean | null;
 
   edema?:
-    EdemaGrade;
+    EdemaGrade | null;
+  movementDetail?:string|null;
+  bleedingDetail?:string|null;
+  edemaObservation?:string|null;
+  originalMovement?:string|null;
+  originalBleeding?:string|null;
+  originalEdema?:string|null;
 
   bleeding?:
     boolean | null;

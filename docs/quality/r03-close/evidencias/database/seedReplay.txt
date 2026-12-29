@@ -1,0 +1,1 @@
+Fixture existente preservada; nenhuma senha, MFA ou registro foi modificado.

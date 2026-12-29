@@ -1,0 +1,232 @@
+✔ preparation generates independent secrets once; existing directories and symlinks are never overwritten (168.287094ms)
+✔ Beta entrypoint rejects old/local databases, unsafe origins, missing flags and unapproved mail (0.673214ms)
+✔ migration manifest is exact; infrastructure permits only Alpine updates and quarantine of legacy deployment (149.766541ms)
+✔ only H46 selects the pinned security base for every image build (825.733786ms)
+✔ availability is closed by default in Beta; only explicit methods and routes pass (2.355919ms)
+✔ encoded, double encoded, traversal, unknown admin suffixes and verbs never open a route (0.39842ms)
+✔ request enforcement requires the private proxy credential and cannot be disabled through headers (16.416278ms)
+✔ scores systolic blood pressure draft bands (1.069251ms)
+✔ scores consensus temperature bands (0.144788ms)
+✔ pure aggregate sums valid component scores (0.14612ms)
+✔ complete numeric input remains policy unresolved (1.276523ms)
+✔ missing temperature produces incomplete evaluation (0.162285ms)
+✔ SpO2 does not create a component score (0.273572ms)
+✔ MEOWS policy remains explicitly unvalidated (1.240458ms)
+✔ MEOWS formula components are explicit (0.82333ms)
+✔ missing data produces incomplete result (0.120672ms)
+✔ invalid data is never converted to zero (0.085699ms)
+✔ SpO2 is collected but excluded from current formula (0.101012ms)
+✔ temperature matrix is consensus rule (0.203436ms)
+✔ numeric cardiovascular and respiratory rules remain provisional (0.119911ms)
+✔ isolated score three alert condition has consensus (0.087391ms)
+✔ all five unresolved protocol decisions remain explicit (0.136185ms)
+✔ global threshold is not silently encoded (0.129806ms)
+✔ commercial availability requires explicit opt-in and never changes the default Admin Beta (1.96512ms)
+✔ both generated Nginx maps and the Next availability contract stay synchronized (0.806625ms)
+✔ proxy opt-in preserves private proxy identity and method/clinical restrictions (8.390389ms)
+✔ showcase routes are finite, synthetic-only and read-only, including dynamic records and lessons (123.400781ms)
+✔ Nginx and Next agree on canonical route/method matrix in both modes; legacy internal exceptions remain closed (18.755722ms)
+✔ Commercial CI cannot publish images or deploy and keeps the three scanner inputs intact (0.848698ms)
+✔ RSC prefetch accepts only the closed public transport metadata, never extra user records (13.003237ms)
+✔ RSC dynamic segment siblings and route identifiers cannot smuggle private fields (7.396262ms)
+✔ production interceptability is exactly false; dev flags, missing values and coercions are rejected (0.955619ms)
+✔ H47 routes remain closed unless both Commercial and the synthetic store are enabled (3.115173ms)
+✔ local database policy refuses all remote, default-port and ambiguous targets (1.134959ms)
+✔ only explicitly local Docker transports are accepted (0.328986ms)
+✔ container isolation rejects bind mounts, foreign volumes and public bindings (0.393373ms)
+✔ private local credentials and captured tokens are excluded from Git and Docker contexts (0.778182ms)
+✔ original bytes, signature, SHA-256, byte size and finite provenance are verified for all three PDFs (78.802161ms)
+✔ private consent/session validates origin and scope; downloads return the exact original bytes and attachment headers (94.358054ms)
+✔ expired/missing server lease or missing/corrupt source never exposes paths or creates capabilities (6.986504ms)
+✔ opaque QR resolves only correct kind/hash, current validity and nonrevoked card; contains no identity fields (20.298487ms)
+✔ strict synthetic schemas reject arbitrary people, raw token storage, extra fields and invalid timestamps (27.549808ms)
+✔ identity registration is repeatable without creating encounters or fake clinical summaries; conflicts are denied (3.621826ms)
+✔ real CLI issues a decodable PNG with hash-only ledger, revokes/expires/reissues, blocks production and unknown resources (5859.288661ms)
+✔ multiple ledger merge rejects hash/identity reassociation, downgrade and ambiguous documents (1.045705ms)
+✔ every existing draft numeric band remains unable to activate a clinical classification (1.431065ms)
+✔ recorded oxygen saturation and consciousness never resolve the unapproved decisions (0.977613ms)
+✔ missing measurements cannot be silently classified as normal (0.188464ms)
+✔ invalid measurements are rejected rather than converted into reassuring scores (0.523068ms)
+✔ synthetic form labels bind unique generated IDs and preserve explicit registration selectors (9.351396ms)
+✔ empty medication table remains valid HTML and absence never invents a dose (2.435839ms)
+✔ synthetic patients and encounters share IDs, names, counts and real historical dates (8.084538ms)
+✔ eight KPIs and charts derive from dataset, including an empty dataset (4.199916ms)
+✔ filters combine patient, professional, period and classification (0.944082ms)
+✔ civil dates reject impossible, future, empty and excessively old DUM (0.149425ms)
+✔ pending vaccines never appear as administered in the shared timeline (0.603499ms)
+✔ H39 three dating sources preserve provenance and use civil reference dates (3.470568ms)
+✔ H39 historic records retain the gestational age reported at encounter time (8.188034ms)
+✔ H38/H41 three isolated scenarios block score and attendance chronology from recorded readings (1.444126ms)
+✔ H42 progressive reveal reaches every node, directed edge and bounded original-page crop (0.881908ms)
+✔ accessibility styles stay inside synthetic surfaces and cannot import external assets (3.037456ms)
+✔ Premium runtime dependency graph never imports operational code, database or clinical APIs (19.789329ms)
+✔ no root operational route literal in synthetic components; only explicit Commercial return escapes namespace (10.732096ms)
+✔ R03 freezes each workspace change and rejects a byte mutation (5.938636ms)
+✔ Beta1 preserves authentication, clinical contracts, KPIs and all historical migrations; LMS additions are isolated (394.434274ms)
+✔ destination exception rejects challenge, MFA, session, onboarding, scope and write bypasses (7.459506ms)
+✔ all showcase server leaves retain explicit commercial guard before mounting Premium and query rejection (1.050513ms)
+✔ H46 security patch rejects unauthorized dependency mutations (16.06587ms)
+✔ complete snapshot is linked, immutable from input, draft stays null, legacy vitals never fabricated (10.069258ms)
+✔ incomplete result remains null and is excluded from lowest presentation category and trend (2.672435ms)
+✔ a high measurement is preserved without automatic referral or treatment (2.202158ms)
+✔ oxygen input domain validates positive flow and exact boundary, absence never becomes air (4.43439ms)
+✔ errors remain visible even with missing parameters; invalid records are not saved (0.565773ms)
+✔ existing patient ID retained, consult numbering consistent, reset independent and summaries explicit (1.08844ms)
+✔ MEOWS PAS 79 must not expose historical 3 (5.033341ms)
+✔ MEOWS PAS 80 must not expose historical 2 (0.223076ms)
+✔ MEOWS PAS 89 must not expose historical 2 (0.102444ms)
+✔ MEOWS PAS 90 must not expose historical 0 (0.076886ms)
+✔ MEOWS PAS 139 must not expose historical 0 (0.081442ms)
+✔ MEOWS PAS 140 must not expose historical 1 (0.055023ms)
+✔ MEOWS PAS 149 must not expose historical 1 (0.088944ms)
+✔ MEOWS PAS 150 must not expose historical 2 (0.05291ms)
+✔ MEOWS PAS 159 must not expose historical 2 (0.063375ms)
+✔ MEOWS PAS 160 must not expose historical 3 (0.070236ms)
+✔ MEOWS PAD 39 must not expose historical 3 (0.05275ms)
+✔ MEOWS PAD 40 must not expose historical 2 (0.048813ms)
+✔ MEOWS PAD 49 must not expose historical 2 (0.041613ms)
+✔ MEOWS PAD 50 must not expose historical 0 (0.038278ms)
+✔ MEOWS PAD 89 must not expose historical 0 (0.041933ms)
+✔ MEOWS PAD 90 must not expose historical 1 (0.037496ms)
+✔ MEOWS PAD 99 must not expose historical 1 (0.037076ms)
+✔ MEOWS PAD 100 must not expose historical 2 (0.037086ms)
+✔ MEOWS PAD 109 must not expose historical 2 (0.036726ms)
+✔ MEOWS PAD 110 must not expose historical 3 (0.036695ms)
+✔ MEOWS FC 59 must not expose historical 3 (0.066831ms)
+✔ MEOWS FC 60 must not expose historical 0 (0.044067ms)
+✔ MEOWS FC 100 must not expose historical 0 (0.036114ms)
+✔ MEOWS FC 101 must not expose historical 1 (0.035734ms)
+✔ MEOWS FC 110 must not expose historical 1 (0.035483ms)
+✔ MEOWS FC 111 must not expose historical 2 (0.037987ms)
+✔ MEOWS FC 149 must not expose historical 2 (0.057537ms)
+✔ MEOWS FC 150 must not expose historical 3 (0.051648ms)
+✔ MEOWS FR 11 must not expose historical 3 (0.038608ms)
+✔ MEOWS FR 12 must not expose historical 0 (0.060421ms)
+✔ MEOWS FR 17 must not expose historical 0 (0.057076ms)
+✔ MEOWS FR 18 must not expose historical 1 (0.038718ms)
+✔ MEOWS FR 24 must not expose historical 1 (0.069194ms)
+✔ MEOWS FR 25 must not expose historical 2 (0.037406ms)
+✔ MEOWS FR 29 must not expose historical 2 (0.03289ms)
+✔ MEOWS FR 30 must not expose historical 3 (0.041422ms)
+✔ MEOWS TEMPERATURA 35.0 must not expose historical 3 (0.038277ms)
+✔ MEOWS TEMPERATURA 35.1 must not expose historical 0 (0.037837ms)
+✔ MEOWS TEMPERATURA 37.4 must not expose historical 0 (0.030696ms)
+✔ MEOWS TEMPERATURA 37.5 must not expose historical 1 (0.038939ms)
+✔ MEOWS TEMPERATURA 38.9 must not expose historical 1 (0.031047ms)
+✔ MEOWS TEMPERATURA 39.0 must not expose historical 3 (0.028723ms)
+✔ MEOWS oxygen air/ must not expose historical 0 (0.126501ms)
+✔ MEOWS oxygen supplemental/0 must not expose historical 2 (0.120932ms)
+✔ MEOWS oxygen supplemental/4.9 must not expose historical 2 (0.093821ms)
+✔ MEOWS oxygen supplemental/4.999999999999 must not expose historical 2 (0.037978ms)
+✔ MEOWS oxygen supplemental/5 must not expose historical 3 (0.044007ms)
+✔ MEOWS consciousness alerta (0.101283ms)
+✔ MEOWS consciousness confusa (0.041923ms)
+✔ MEOWS consciousness sonolenta (0.031417ms)
+✔ MEOWS consciousness inconsciente (0.028773ms)
+✔ MEOWS legacy classification and critical trigger are prohibited (0.294433ms)
+✔ MEOWS missing fields never become normal, including missing oxygen flow (0.267332ms)
+✔ MEOWS invalid values and excess temperature precision are rejected, not rounded (0.21307ms)
+✔ MEOWS SpO2 is preserved by callers and never adds a scoring component (0.13954ms)
+✔ metric presentation never converts missing or unsupported formats to zero (1.080668ms)
+✔ count formatting preserves units/precision and never overshoots true data (0.189946ms)
+✔ proteinúria não realizada é distinta da negativa e o resultado quantitativo permanece separado (7.772288ms)
+✔ edema preserva gradação, localizações e autoria sem converter os valores antigos (0.841788ms)
+✔ SOAP e fechamento preservam os textos anteriores e a queixa é pesquisável (38.302382ms)
+✔ agenda mantém histórico de solicitação, agendamento, confirmação, reagendamento e cancelamento (5.990273ms)
+✔ institutional metadata has a single synthetic source and reset restores independent defaults (7.007545ms)
+✔ required identity, calendar dates, blank or future DUM and explicit unknown (3.130365ms)
+✔ absent vitals stay absent, implausible and inverted pressure values are rejected (0.721136ms)
+✔ multiple histories roundtrip and new entries never receive fake MEOWS or fabricated exams (5.970844ms)
+✔ repeat identifier updates same patient, adds linked encounter, and invalid save is atomic (1.04165ms)
+✔ reusable tour requires authorized host routes/capabilities and a complete security context (1.706571ms)
+✔ six real-route demo anchors and tooltip positions fit mobile/desktop without covering target (0.452351ms)
+ℹ tests 142
+ℹ suites 0
+ℹ pass 142
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19920.152797
+ℹ start of coverage report
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ file                                     | line % | branch % | funcs % | uncovered lines
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ src                                      |        |          |         |
+ℹ  components                              |        |          |         |
+ℹ   premium                                |        |          |         |
+ℹ    metrics.ts                            | 100.00 |    92.31 |  100.00 |
+ℹ  features                                |        |          |         |
+ℹ   vitrine-premium                        |        |          |         |
+ℹ    components                            |        |          |         |
+ℹ     pacientes                            |        |          |         |
+ℹ      PatientMedications.tsx              | 100.00 |   100.00 |  100.00 |
+ℹ     ui                                   |        |          |         |
+ℹ      Input.tsx                           |  70.37 |    37.50 |  100.00 | 35-41 56 61-65 67-69 72-77 79 81
+ℹ    courses                               |        |          |         |
+ℹ     data.ts                              |  62.50 |    93.75 |   92.86 | 6-8
+ℹ    lib                                   |        |          |         |
+ℹ     demo-agenda.ts                       |  75.88 |    90.74 |   53.19 | 19 26 81-83 86-87 92-96 129-135 137 143-150 154-156 159 162-170
+ℹ     demo                                 |        |          |         |
+ℹ      assessment-presentation.ts          | 100.00 |    84.62 |   72.73 |
+ℹ      data.ts                             |  97.10 |    79.29 |   90.52 | 67-68 108 113
+ℹ      fixtures.ts                         | 100.00 |    76.47 |   85.71 |
+ℹ      meows.ts                            | 100.00 |    90.00 |   94.44 |
+ℹ      motion.ts                           | 100.00 |   100.00 |  100.00 |
+ℹ      persistence.ts                      |  96.67 |    77.78 |  100.00 | 11
+ℹ      profile.ts                          | 100.00 |    90.00 |   91.67 |
+ℹ      tour.ts                             | 100.00 |   100.00 |  100.00 |
+ℹ      validation.ts                       | 100.00 |    98.04 |  100.00 |
+ℹ     gestational-dating.ts                | 100.00 |    89.74 |   92.86 |
+ℹ     longitudinal.ts                      |  68.36 |    92.31 |   32.14 | 109-138 145-148 153-155 158-162 164-177
+ℹ     meows.ts                             | 100.00 |   100.00 |  100.00 |
+ℹ     onboarding                           |        |          |         |
+ℹ      tour.ts                             |  92.86 |    71.43 |  100.00 | 14
+ℹ     pap-id.ts                            | 100.00 |    95.45 |   84.44 |
+ℹ     protocol-flow-layout.ts              | 100.00 |   100.00 |  100.00 |
+ℹ     protocol-flow.ts                     | 100.00 |   100.00 |  100.00 |
+ℹ     protocol-originals.ts                | 100.00 |    90.91 |  100.00 |
+ℹ     protocol-reveal.ts                   | 100.00 |    92.86 |  100.00 |
+ℹ     registration-record.ts               |  86.73 |    75.86 |   67.44 | 24 49-54 59-62 71-72
+ℹ     review-registry.ts                   | 100.00 |    88.24 |   81.82 |
+ℹ     routes.ts                            | 100.00 |   100.00 |  100.00 |
+ℹ     scenario-appointments.ts             | 100.00 |   100.00 |  100.00 |
+ℹ  lib                                     |        |          |         |
+ℹ   admin-beta-policy.ts                   | 100.00 |    95.00 |  100.00 |
+ℹ   beta-commercial-availability.ts        | 100.00 |    95.65 |  100.00 |
+ℹ   local-lab-profiles.mjs                 |  81.82 |    83.33 |   66.67 | 46-55
+ℹ   synthetic-pdf.ts                       |  64.29 |    87.50 |   62.50 | 16-17 21-28
+ℹ  proxy.ts                                | 100.00 |    86.21 |  100.00 |
+ℹ  server                                  |        |          |         |
+ℹ   auth                                   |        |          |         |
+ℹ    operational-mfa.service.ts            |  94.44 |    90.91 |   72.73 | 18
+ℹ    session-token.ts                      | 100.00 |   100.00 |  100.00 |
+ℹ    session.errors.ts                     | 100.00 |    93.33 |   95.24 |
+ℹ    session.service.ts                    |  44.08 |    80.00 |   25.00 | 29-30 49-50 65-66 68-72 78-97 102-146 150-163 167-179 183-191 199-203 211
+ℹ   db                                     |        |          |         |
+ℹ    client.ts                             |  96.77 |    90.00 |   87.50 | 31
+ℹ   demo                                   |        |          |         |
+ℹ    clinical-assessment.ts                |  87.50 |    87.50 |   55.56 | 22-24
+ℹ    clinical-workspace.ts                 |  42.00 |    90.00 |   50.00 | 20-34 37-50
+ℹ    commercial-access.service.ts          |  68.29 |    91.67 |   50.00 | 29-41
+ℹ    showcase-card-model.ts                | 100.00 |    90.00 |   70.00 |
+ℹ    showcase-cards.ts                     |  60.00 |    90.00 |   41.67 | 15 21-27 30-36 40
+ℹ    showcase-chart.ts                     |  24.39 |    90.91 |   54.55 | 21-82
+ℹ    showcase-documents.ts                 |  55.38 |    90.00 |   35.71 | 33-40 44-55 57-65
+ℹ    showcase-state.ts                     |  32.50 |    86.67 |   36.36 | 67-89 91-96 101 105-115 117-128 130-139 142-240
+ℹ   iam                                    |        |          |         |
+ℹ    effective-access-profile.service.ts   |  58.19 |    75.00 |   50.00 | 85-89 95-98 101-232 237-238
+ℹ    permissions.ts                        | 100.00 |    90.91 |   85.71 |
+ℹ    system-role-catalog.ts                | 100.00 |    90.00 |   60.00 |
+ℹ   meows                                  |        |          |         |
+ℹ    meows-engine.errors.ts                | 100.00 |   100.00 |  100.00 |
+ℹ    meows-engine.ts                       |  93.30 |    87.50 |  100.00 | 31-32 89-91 107-110 170-174
+ℹ    meows-policy.v1-draft.ts              |  99.34 |    77.78 |  100.00 | 31-32 262
+ℹ    meows-scoring.ts                      |  95.00 |    82.76 |  100.00 | 96-100
+ℹ   security                               |        |          |         |
+ℹ    constants.ts                          |  87.34 |    88.89 |   51.28 | 27 36 38 42-43 49 53 55 69 72
+ℹ    crypto.ts                             |  97.56 |    90.00 |   85.71 | 41
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                                |  82.37 |    86.41 |   75.97 |
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report

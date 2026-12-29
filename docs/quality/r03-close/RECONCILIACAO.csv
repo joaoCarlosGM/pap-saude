@@ -1,0 +1,41 @@
+ID,requisito,procedimento,histórico,classificação em 67b2dbb,limite ou evidência
+R01,R03.4,Entrar e tentar sessão revogada,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R02,R03.4,Aprovar solicitação duas vezes,NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R03,R03.4,Aceitar e reutilizar convite,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R04,R03.4,Solicitar reset e testar expiração,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R05,R03.4,"Criar empresa, município e UBS e trocar contexto",NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R06,R03.4,Atribuir e remover perfil do profissional,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R07,R03.4,Editar e inativar usuário de teste,NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R08,R03.4,"Criar curso, aula e avaliação e publicar",PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R09,R03.4,Consultar ações anteriores por período,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R10,R03.4,Convidar conta global e revisar aceite,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R11,R03.3/6,Entrar com MFA e abrir área alheia,NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R12,R03.3/6,Abrir e filtrar indicadores,NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R13,R03.3/6,Percorrer cinco etapas F1 e salvar,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R14,R03.3/6,Digitar 37.55 em F1,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R15,R03.3/6,Corrigir para 37.5 e ver resultado,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R16,R03.3/6,"Buscar, emitir cartão e ler QR",NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R17,R03.3/6,Baixar PNG e PDF da carteira,NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R18,R03.3/6,Revogar e tentar QR antigo,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R19,R03.3/6,Localizar F1 e abrir detalhes,NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R20,R03.3/6,Abrir prontuário antigo e novo,NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R21,R03.3/6,"Criar, reagendar e reabrir em outro navegador",NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R22,R03.3/6,"Anexar, abrir e tentar acesso alheio",PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R23,R03.3/6,"Filtrar, abrir versão e conferir licença do PDF",BLOCKED,Bloqueada,Acesso oficial bloqueado. Sem autorização para redistribuição.
+R24,R03.3/6,"Abrir cada ferramenta, validar entrada inválida",NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R25,R03.3/6,Abrir aula e retomar avaliação,FAIL,"Implementada, aguardando teste",LMS no laboratório. Falta validar retomada após logout e restart.
+R26,R03.3/6,Editar campos permitidos e recarregar,NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R27,R03.3/6,Navegar por teclado e revisar foco e contraste,NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R28,R03.3/6,Reiniciar serviços e reler F1,NOT RUN,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R29,R03.3/6,Repetir comando simultâneo e cruzar geração,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R30,R03.3/6,Reiniciar massa e repetir comando anterior,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R31,R03.3/6,Interromper store isolado e repetir após retorno,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R32,R03.3/6,Trocar de UBS e tentar URL anterior,NOT RUN,Não implementada,O resolvedor recusa múltiplas UBS. Falta troca explícita.
+R33,R03.2,Registrar como colega e tentar acesso entre UBS,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R34,R03.5,Auditar lockfiles,PASS,Resolvida e comprovada,Job 161649726479 auditou os dois lockfiles com limite high.
+R35,R03.6,Executar cobertura de toda a base,NOT RUN,Não implementada,Ausência de resultado global e por módulo neste SHA.
+R36,R03.7,Semear e reiniciar PostgreSQL,PASS,"Implementada, aguardando teste",Falta comprovação ponta a ponta nesta revisão. Histórico em MATRIZ-HOMOLOGACAO.csv.
+R37,R03.7,Validar emissão e acesso a certificado,NOT RUN,"Implementada, aguardando teste",Consulta sintética e recusa entre usuários implementadas. Falta jornada completa neste SHA.
+R38,R03.8,Homologar imagem congelada,BLOCKED,Bloqueada,Falha no selo OCI do job 161649726479.
+R39,R03.8,Promover e reverter por digest,BLOCKED,Bloqueada,Falta artefato verificável para ensaio de promoção e rollback.
+R40,R03.9,Executar aceite no WSL,PENDING CTO APPROVAL,Bloqueada,PENDING CTO APPROVAL

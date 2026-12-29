@@ -19,7 +19,6 @@ export type TransactionalTemplateInput = {
   rejected?: boolean;
 };
 
-const IMAGE_URL = "https://admin-beta.papsaude.com.br/assets/email/convite-profissional.png";
 const BRAND = "PAP Saúde";
 
 function p(content: string, css = ""): string {
@@ -56,7 +55,7 @@ export function transactionalTemplate(input: TransactionalTemplateInput) {
       subject: "Você tem um convite — PAP Saúde",
       cta: "Aceitar convite",
       intro: "Você recebeu um convite individual para participar do PAP Saúde, a plataforma de apoio aos profissionais envolvidos no cuidado e acompanhamento da saúde materna.",
-      notice: "Aceitar o convite cria ou confirma sua identidade. O acesso ao sistema depende de uma aprovação posterior e das permissões do perfil; o aceite não ativa uma UBS.",
+      notice: "Aceitar o convite cria ou confirma sua identidade. O acesso ao sistema depende de uma aprovação posterior e das permissões do perfil. O aceite não libera acesso operacional e não ativa uma UBS.",
       security: "Convite individual e de uso único. Não compartilhe este link. Caso não reconheça o convite, ignore esta mensagem e procure quem o enviou.",
     },
     PASSWORD_RESET: {
@@ -82,7 +81,7 @@ export function transactionalTemplate(input: TransactionalTemplateInput) {
       title: "Sua unidade teve a ativação registrada.",
       subject: "Ativação institucional da UBS — PAP Saúde",
       cta: "Consultar minha unidade",
-      intro: `A ativação institucional de ${input.organizationName || "sua UBS"} foi registrada no PAP Saúde.`,
+      intro: `Ativação institucional de ${input.organizationName || "sua UBS"} registrada no PAP Saúde.`,
       notice: "Esta mensagem é destinada a um responsável com vínculo e papel ativos. A ativação da UBS é separada da autorização de perfis.",
       security: "Consulte a situação atual após login e autenticação multifator, quando exigido.",
     },
@@ -118,10 +117,7 @@ export function transactionalTemplate(input: TransactionalTemplateInput) {
     ${showRole ? detail(isInvitation ? "Perfil proposto" : "Perfil autorizado", role!, false) : ""}
   </table>`;
 
-  const visual = `<td class="hero-photo" width="40%" valign="middle" style="padding:10px 0 10px 16px;vertical-align:middle">
-      <img src="${IMAGE_URL}" width="240" alt="Profissional de saúde utilizando tecnologia"
-        style="display:block;width:100%;max-width:240px;height:auto;border:0;border-radius:78px 14px 78px 14px" />
-    </td>`;
+
 
   const html = `<!doctype html><html lang="pt-BR"><head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -131,8 +127,6 @@ export function transactionalTemplate(input: TransactionalTemplateInput) {
         .email-shell { width:100%!important; }
         .email-pad { padding-left:22px!important; padding-right:22px!important; }
         .hero-copy { display:block!important; width:100%!important; }
-        .hero-photo { display:block!important; width:100%!important; padding:12px 0 0!important; }
-        .hero-photo img { width:100%!important; max-width:340px!important; max-height:260px!important; object-fit:cover!important; }
         .hero-title { font-size:34px!important; }
         .email-mark { font-size:32px!important; }
         .tagline { display:none!important; }
@@ -156,11 +150,11 @@ export function transactionalTemplate(input: TransactionalTemplateInput) {
     </td></tr>
     <tr><td class="email-pad" style="padding:34px 35px 14px;background:#fffafc">
       <table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>
-        <td class="hero-copy" width="60%" valign="top" style="vertical-align:top">
+        <td class="hero-copy" width="100%" valign="top" style="vertical-align:top">
           <p style="margin:0 0 15px;color:#e81e85;font-size:11px;font-weight:800;letter-spacing:2.4px">${escapeHtml(content.eyebrow)}</p>
           <h1 class="hero-title" style="margin:0 0 18px;color:#064c4d;font-size:39px;line-height:1.1;letter-spacing:-1px;font-weight:800">${escapeHtml(content.title)}</h1>
           ${p(content.intro)}
-        </td>${visual}
+        </td>
       </tr></table>
     </td></tr>
     <tr><td class="email-pad" style="padding:8px 35px 25px">

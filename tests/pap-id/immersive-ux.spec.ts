@@ -91,7 +91,7 @@ test('H39/H40/H41 wizard preserves fields, dating sources, live score and saved 
   const score=page.getByRole('region',{name:'MEOWS da consulta'})
   await expect(score).toContainText('Aguardando parâmetros')
   for(const [id,value] of Object.entries({'pa-sistolica':'120','pa-diastolica':'75','frequencia-cardiaca':'84','frequencia-respiratoria':'16','temperatura':'36,5','saturacao-o2':'97'})) await page.locator('#'+id).fill(value)
-  await field(page,'Nível de Consciência').selectOption('alerta')
+  await field(page,'Nível de Consciência').selectOption('ALERT')
   await field(page,'Situação de oxigenação').selectOption('supplemental')
   await expect(score).toHaveAttribute('data-live-meows','INCOMPLETO')
   await field(page,'Fluxo de O₂ (L/min)').fill('2')

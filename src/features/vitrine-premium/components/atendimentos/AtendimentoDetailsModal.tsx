@@ -1,5 +1,6 @@
 'use client'
 
+import { describeConsciousness } from "@/lib/consciousness"
 import Link from 'next/link'
 import {useState} from 'react'
 import type {Atendimento} from '../../types/atendimento'
@@ -77,7 +78,7 @@ export default function AtendimentoDetailsModal({atendimento, open, onClose}: {
           ['Frequência cardíaca', measure(record?.frequenciaCardiaca, 'bpm')],
           ['Frequência respiratória', measure(record?.frequenciaRespiratoria, 'irpm')],
           ['Temperatura', measure(record?.temperatura, '°C')], ['Saturação de O₂', measure(record?.saturacaoO2, '%')],
-          ['Nível de consciência', record?.nivelConsciencia], ['Débito urinário', record?.debitoUrinario], ['Proteinúria qualitativa', details.proteinuria], ['Modalidade do teste qualitativo', details.method], ['Proteinúria laboratorial', details.lab],
+          ['Nível de consciência', describeConsciousness(record?.nivelConsciencia)], ['Débito urinário', record?.debitoUrinario], ['Proteinúria qualitativa', details.proteinuria], ['Modalidade do teste qualitativo', details.method], ['Proteinúria laboratorial', details.lab],
         ] }/>
       </section>
       <section>

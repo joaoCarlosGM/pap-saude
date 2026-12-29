@@ -17,8 +17,10 @@ test('release guard rejects adversarial workflow changes', () => {
   const run = () => spawnSync(process.execPath,[guard],{cwd:root,encoding:'utf8'}).status;
   assert.equal(run(),0,'current workflow must pass');
   const mutations = [
-   workflow.replace("if: github.event_name == 'push' && github.ref == 'refs/heads/prod'", "if: github.event_name == 'push' && github.ref == 'refs/heads/prod' || github.event_name == 'pull_request'"),
+   workflow.replace("if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/prod' && inputs.cto_manifest == github.sha", "if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/prod' && inputs.cto_manifest == github.sha || github.event_name == 'pull_request'"),
    workflow.replace('needs: validate','needs: []'),
+   workflow.replace('  push:', '  workflow_dispatch: {}\n  push:'),
+   workflow.replace("github.event_name == 'workflow_dispatch'", "github.event_name == 'push'"),
    workflow.replace('environment: production','environment: unprotected'),
    workflow.replace(/actions\/checkout@[a-f0-9]{40}/g,'actions/checkout@v4'),
    workflow.replace('run: npm run audit:f04:operations','run: echo skipped'),

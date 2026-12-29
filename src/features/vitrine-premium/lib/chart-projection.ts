@@ -1,4 +1,3 @@
-import {calculateDemoMeows} from './demo/meows'
 import {pregnancyAt,pregnancySnapshot,unitCivilDay} from './gestational-dating'
 import {professionals} from './demo/data'
 import type {ChartData, ChartEvent} from './longitudinal'
@@ -73,11 +72,11 @@ export function projectChart(patient: Patient, latest: readonly ChartEvent[]): P
     }
     const registration = {...record, cpf:patient.cpf, nomeCompleto:name, dataNascimento:birthDate,
       soapNotes:integratedNotes(latest,event.entityId,record.soapNotes)}
-    const assessment = event.assessment ?? calculateDemoMeows(registration)
+    const assessment = event.assessment
     const visit: Atendimento = {
       id:event.entityId, dataHora:event.recordedAt, consultaNumero:encounters.length+1,
       paciente:{id:patient.id,nome:name,idadeGestacional:dating.reference && dating.reference>at ? 'Desconhecida' : pregnancyAt(dating,at).gestationalAge},
-      profissional:professionals[0], score:assessment.score, classificacao:assessment.classification,
+      profissional:professionals[0], score:assessment?.score ?? null, classificacao:assessment?.classification ?? 'NAO_AVALIADO',
       assessment, assessmentSource:'PAP_MEOWS_DEMO', registration,
     }
     if (record.edema || record.edemaLocations?.length) visit.registration!.edemaProvenance =

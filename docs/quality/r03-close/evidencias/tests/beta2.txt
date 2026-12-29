@@ -1,0 +1,11 @@
+PASSED: Admin teal hierarchy remains real and Manager workbench has no metric or clinical grant
+PASSED: verified login respects delegated and course-only destinations without granting clinical access
+PASSED: LMS catalog, editor, unit assignment and learner are responsive, keyboard accessible and WCAG AA in both themes
+TIMEDOUT: six synthetic courses share presentation while progress/reset/reload never use the operational LMS or clinical APIs
+PASSED: Manager inclusion form persists only a pending municipality and never activates units or creates accounts
+PASSED: authoring order is persisted and eligible member search keeps selection scoped to the unit
+PASSED: Manager authors and releases; unit assigns; learner resumes after response loss and reload, then server assessment completes
+PASSED: initial resume cannot race a completion using an older enrollment revision
+PASSED: real scoped patient card opens correct record by keyboard; other unit remains denied
+PASSED: learning RSC canonicalization is empty same-path metadata and the valid request denies foreign ownership
+PASSED: operational shell has grouped native navigation, decorative hero, accessible drawer and no fictional identity

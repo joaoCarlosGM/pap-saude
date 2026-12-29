@@ -19,6 +19,7 @@ export type ShowcaseSnapshot = {
 }
 
 export type ShowcaseChange =
+  | { kind: 'profile'; data: import('./profile').DemoProfile; operationId: string }
   | { kind: 'registration'; data: RegistrationData; operationId: string }
   | { kind: 'soap'; encounterId: string; note: SoapNote; operationId: string }
   | { kind: 'reset'; operationId: string }

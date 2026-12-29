@@ -1,3 +1,6 @@
+import {localClinicalLab} from "@/lib/r03-lab"
+import {coursePageSession} from "@/server/courses/page-session"
+import CoursesWorkspace from "@/components/courses/CoursesWorkspace"
 import { notFound } from "next/navigation";
 import { requireCommercialPageSession } from "@/server/demo/commercial-page-session";
 import PremiumSectionView from "@/features/vitrine-premium/SectionView";
@@ -10,7 +13,7 @@ export default async function Page({ params, searchParams }: {
     }>;
     searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-    await requireCommercialPageSession();
+    await requireCommercialPageSession({workspace:true});
     const { section } = await params;
     const search=await searchParams;
     if (!isPremiumSection(section)) notFound();
@@ -20,5 +23,9 @@ export default async function Page({ params, searchParams }: {
         return <PremiumSectionView section={section} protocolLocation={location}/>;
     }
     if(Object.keys(search).length)notFound();
+    if(section==='cursos' && localClinicalLab()){
+        const {profile}=await coursePageSession()
+        return <CoursesWorkspace profile={profile} workspacePrefix="/vitrine"/>
+    }
     return <PremiumSectionView section={section}/>;
 }

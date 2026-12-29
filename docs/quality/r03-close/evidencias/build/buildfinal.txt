@@ -1,0 +1,4 @@
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 50ms
+✓ Compiled successfully in 20.5s
+✓ Generating static pages using 2 workers (45/45) in 1195ms

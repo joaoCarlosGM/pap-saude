@@ -1,3 +1,4 @@
+import { startClinicalCase } from "../helpers/clinical-case-schema";
 import { verifiedSessionToken } from "../helpers/verified-admin-session";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -18,20 +19,7 @@ import { GET as auditGET } from "../../src/app/api/admin/audit/route";
 
 const DATABASE = "pap_saude_f04_audit_idor_test";
 const BASE_URL = "http://localhost:3000";
-async function clear() {
-  await db.auditEvent.deleteMany();
-  await db.userInvitation.deleteMany();
-  await db.session.deleteMany();
-  await db.roleAssignment.deleteMany();
-  await db.membership.deleteMany();
-  await db.rolePermission.deleteMany();
-  await db.permission.deleteMany();
-  await db.role.deleteMany();
-  for (const type of [OrganizationType.HEALTH_UNIT, OrganizationType.MUNICIPALITY, OrganizationType.PAP]) {
-    await db.organization.deleteMany({ where: { type } });
-  }
-  await db.user.deleteMany();
-}
+
 async function user() { const id = randomUUID(); return db.user.create({ data: { email: `${id}@example.test`, displayName: id, isActive: true } }); }
 async function admin() { const actor = await user(); await assignSystemRole({ userId: actor.id, roleKey: SYSTEM_ROLE_KEYS.PAP_ADMIN }); return actor; }
 async function tree() {
@@ -51,10 +39,13 @@ before(async () => {
   assert.equal(actual[0]?.name, DATABASE);
   process.env.AUTH_ALLOWED_ORIGINS = BASE_URL;
   process.env.PAP_EMAIL_PROVIDER = "";
-  await clear();
+
 });
-beforeEach(async () => { await clear(); await bootstrapSystemIam(); });
-after(async () => { await clear(); await db.$disconnect(); });
+beforeEach(async () => {
+  await startClinicalCase();
+  await bootstrapSystemIam();
+});
+after(() => db.$disconnect());
 
 test("A/B: writer allowlists admin snapshots and refuses clinical audit", async () => {
   const actor = await admin();

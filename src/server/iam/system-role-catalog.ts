@@ -1,3 +1,4 @@
+import {r03CourseLab} from "../../lib/r03-lab"
 import {
   PERMISSIONS,
   type PermissionKey,
@@ -189,7 +190,14 @@ export const SYSTEM_ROLES: readonly SystemRoleDefinition[] = [
 
 export function getSystemRoleDefinition(
   key: string,
-): SystemRoleDefinition | undefined {
+): SystemRoleDefinition | (Omit<SystemRoleDefinition,"key"> & {key:"R03_LAB_LEARNER"}) | undefined {
+  if (key === "R03_LAB_LEARNER" && r03CourseLab()) {
+    return {
+      key, name:"Aluno sintético", description:"Somente matrícula própria no laboratório local R03",
+      scope:"HEALTH_UNIT",
+      permissions:[PERMISSIONS.COURSE_PROGRESS_OWN_READ, PERMISSIONS.COURSE_PROGRESS_OWN_WRITE],
+    }
+  }
   return SYSTEM_ROLES.find(
     (role) => role.key === key,
   )

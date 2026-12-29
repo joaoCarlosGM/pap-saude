@@ -1,5 +1,6 @@
 "use client";
 
+import { consciousnessLabels, isConsciousness } from "@/lib/consciousness"
 import type { RegistrationData } from "@/types/registration";
 
 type VitalSignsStepProps = {
@@ -214,7 +215,7 @@ export default function VitalSignsStep({
             </label>
 
             <select
-              id="nivel-consciencia"
+              id="nivel-consciencia" required
               value={data.nivelConsciencia}
               onChange={(event) =>
                 onChange({
@@ -224,11 +225,8 @@ export default function VitalSignsStep({
               className="h-11 w-full rounded-lg border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-pink-500 focus:ring-2 focus:ring-pink-100"
             >
               <option value="">Selecione</option>
-              <option value="ALERT">Alerta</option>
-              <option value="VOICE">Resposta à voz</option>
-              <option value="PAIN">Resposta à dor</option>
-              <option value="UNRESPONSIVE">Não responsiva</option>
-            </select>
+                {Object.entries(consciousnessLabels).map(([key,label]) => <option key={key} value={key}>{label}</option>)}
+              </select>
           </div>
 
           {/* Débito Urinário */}
@@ -304,7 +302,7 @@ export default function VitalSignsStep({
 
         <button
           type="button"
-          onClick={onNext}
+          disabled={!isConsciousness(data.nivelConsciencia)} onClick={onNext}
           className="rounded-lg bg-pink-500 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-pink-600"
         >
           Próximo →

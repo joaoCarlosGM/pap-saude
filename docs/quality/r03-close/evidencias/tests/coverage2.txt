@@ -1,0 +1,31 @@
+✔ R03 operational policy is shared and never released by the synthetic client (3.141106ms)
+✔ R03 isolated stores, sessions, replay and reset (2801.019583ms)
+✔ R03 identical persisted chart, cards, attachments and appointment contracts in both contexts (10066.729052ms)
+✔ R03 scoped commands reject unknown resources, stale agenda updates and actor substitution (943.287213ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25877.849488
+ℹ start of coverage report
+ℹ -------------------------------------------------------------------------------------------------
+ℹ file                            | line % | branch % | funcs % | uncovered lines
+ℹ -------------------------------------------------------------------------------------------------
+ℹ src                             |        |          |         |
+ℹ  server                         |        |          |         |
+ℹ   demo                          |        |          |         |
+ℹ    clinical-assessment.ts       | 100.00 |    95.65 |  100.00 |
+ℹ    clinical-workspace.ts        |  98.00 |    87.23 |   94.44 | 37
+ℹ    commercial-access.service.ts | 100.00 |    93.55 |  100.00 |
+ℹ    showcase-card-model.ts       | 100.00 |    93.33 |  100.00 |
+ℹ    showcase-cards.ts            | 100.00 |    88.00 |  100.00 |
+ℹ    showcase-chart.ts            |  84.15 |    69.23 |   60.87 | 34 41-42 48 51 53-54 57-60 74-75
+ℹ    showcase-documents.ts        |  96.92 |    85.71 |   93.75 | 64-65
+ℹ    showcase-state.ts            |  97.50 |    85.21 |   83.78 | 60-61 78-79 84 176
+ℹ -------------------------------------------------------------------------------------------------
+ℹ all files                       |  96.12 |    83.62 |   88.19 |
+ℹ -------------------------------------------------------------------------------------------------
+ℹ end of coverage report

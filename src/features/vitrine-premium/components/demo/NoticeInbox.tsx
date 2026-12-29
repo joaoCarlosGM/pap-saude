@@ -2,7 +2,7 @@
 
 import {useState} from 'react'
 import Link from 'next/link'
-import {appointmentKinds, describeSlot, appointmentTimestamp, nextAppointments, useAgendaClock, useAppointments, visibleAppointments} from '../../lib/demo-agenda'
+import {agendaPatient, journalAppointments, appointmentKinds, describeSlot, appointmentTimestamp, nextAppointments, useAgendaClock, useAppointments, visibleAppointments} from '../../lib/demo-agenda'
 import {useDemo} from './DemoProvider'
 import {useCardService} from './CardServiceContext'
 import Modal from '../ui/Modal'
@@ -31,7 +31,12 @@ export default function NoticeInbox() {
     if (card.revokedAt) items.push({id: 'card-revoked-' + card.id, category: 'Documentos', title: 'Carteirinha revogada',
       summary: 'A alteração aparece no histórico de emissões.', date: card.revokedAt, href: '/vitrine/pacientes/' + card.patientId + '?aba=documentos'})
   }
-  const visibleSchedules = visibleAppointments(schedules, privateService?.people)
+  const visibleSchedules = demo.durable
+    ? demo.patients.flatMap(patient => {
+        const target=agendaPatient(patient,privateService?.people)
+        return target ? journalAppointments(demo.activity,target) : []
+      })
+    : visibleAppointments(schedules, privateService?.people)
   for (const appointment of visibleSchedules) {
     const latest = appointment.events.at(-1)!
     items.push({id: 'agenda-'+latest.id, category: 'Agenda', title: appointmentKinds[appointment.kind]+' · agenda atualizada',

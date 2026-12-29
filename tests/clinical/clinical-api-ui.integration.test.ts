@@ -1,3 +1,4 @@
+import { assertClinicalLedgersImmutable, startClinicalCase } from "../helpers/clinical-case-schema";
 import { createEncounter } from "../../src/server/encounters/encounter.service";
 
 import assert from "node:assert/strict";
@@ -50,38 +51,6 @@ async function assertSafeDatabase(): Promise<void> {
   >`SELECT current_database() AS database`;
 
   assert.equal(rows[0]?.database, EXPECTED_DATABASE);
-}
-
-async function clearFixtures(): Promise<void> {
-  await db.auditEvent.deleteMany();
-  await db.clinicalProvenanceEvent.deleteMany();
-  await db.clinicalEvaluation.deleteMany();
-  await db.clinicalFlag.deleteMany();
-  await db.vitalSigns.deleteMany();
-  await db.obstetricData.deleteMany();
-  await db.encounter.deleteMany();
-  await db.patientOrganization.deleteMany();
-  await db.allergy.deleteMany();
-  await db.pregnancy.deleteMany();
-  await db.patient.deleteMany();
-
-  await db.session.deleteMany();
-  await db.passwordCredential.deleteMany();
-
-  await db.roleAssignment.deleteMany();
-  await db.rolePermission.deleteMany();
-  await db.permission.deleteMany();
-  await db.role.deleteMany();
-
-  await db.membership.deleteMany();
-  for (const type of [
-    OrganizationType.HEALTH_UNIT,
-    OrganizationType.MUNICIPALITY,
-    OrganizationType.PAP,
-  ]) {
-    await db.organization.deleteMany({ where: { type } });
-  }
-  await db.user.deleteMany();
 }
 
 async function createUser(email: string) {
@@ -265,16 +234,15 @@ before(async () => {
   process.env.AUTH_ALLOWED_ORIGINS = BASE_URL;
 
   await assertSafeDatabase();
-  await clearFixtures();
 });
 
 beforeEach(async () => {
-  await clearFixtures();
+  await startClinicalCase();
   await bootstrapSystemIam();
 });
 
 after(async () => {
-  await clearFixtures();
+  await db.$disconnect();
 
   if (previousAllowedOrigins === undefined) {
     delete process.env.AUTH_ALLOWED_ORIGINS;
@@ -770,4 +738,5 @@ test("clinical revision history separates two UBS linked to the same patient", a
     organizationId: unitB.id,
   });
   assert.equal(unauthorized.status, 403);
+  await assertClinicalLedgersImmutable();
 });

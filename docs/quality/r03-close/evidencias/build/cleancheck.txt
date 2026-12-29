@@ -1,0 +1,2 @@
+Node v24.22.3 npm 11.19.1 Compose 2.40.3
+Docker local e porta 3860 livre neste instante. Nenhum serviço iniciado.

@@ -49,11 +49,11 @@ async function a11y(page: Page) {
   ).toEqual([]);
 }
 async function capture(page: Page, name: string) {
-  await mkdir("docs/evidence/missao-03", { recursive: true });
+  await mkdir(".test-audit/missao-03", { recursive: true });
   // Never capture a QR, manual key, credential, TOTP or recovery code. Mask the
   // sensitive container and all inputs before producing shareable screenshots.
   await page.screenshot({
-    path: `docs/evidence/missao-03/${name}.png`,
+    path: `.test-audit/missao-03/${name}.png`,
     fullPage: true,
     maskColor: "#475569",
     mask: [page.locator("[data-sensitive]"), page.locator("input")],

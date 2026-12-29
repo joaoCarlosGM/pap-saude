@@ -144,6 +144,10 @@
     {
       "name": "20261030090000_beta1_courses_lms",
       "sha256": "a1b0e1df4652003ca66e20c44fb55923714a49b76e4b3b277c02c5243e7a7239"
+    },
+    {
+      "name": "20261228010000_r03_observations",
+      "sha256": "2d5433d0e8f1989c9f40a387451d97491b4f5374d9d4714fac01e31f08555bb1"
     }
   ]
 }

@@ -1,11 +1,10 @@
+import {registrationRepository} from '../registration-repository'
 import { AccessDeniedError } from "../iam/authorization.errors";
 import { PERMISSIONS } from "../iam/permissions";
 import { requireClinicalProvenanceScope, recordClinicalMeasurementProvenance } from "../clinical-revision/clinical-provenance.service";
 import type { Prisma } from "@prisma/client";
 import { inClinicalWriteTransaction, lockEditableEncounter } from "../encounters/clinical-write-transaction";
-import {
-  EdemaGrade,
-} from "@prisma/client";
+
 
 import {
   db,
@@ -105,7 +104,7 @@ async function createObstetricDataInTransaction(
     recordedAt,
   );
 
-  const result = await client.obstetricData.create({
+  const result = await registrationRepository(client).obstetrics({
     data: {
       encounterId:
         input.encounterId,
@@ -127,12 +126,13 @@ async function createObstetricDataInTransaction(
         input.fetalMovement ??
         null,
 
-      edema:
-        normalizeEdema(
-          input.edema ??
-            EdemaGrade.NONE,
-        ),
-
+      edema: input.edema == null ? null : normalizeEdema(input.edema),
+      movementDetail: input.movementDetail,
+      bleedingDetail: input.bleedingDetail,
+      edemaObservation: input.edemaObservation,
+      originalMovement: input.originalMovement,
+      originalBleeding: input.originalBleeding,
+      originalEdema: input.originalEdema,
       bleeding:
         input.bleeding ??
         null,
@@ -246,14 +246,14 @@ async function updateObstetricDataInTransaction(
       ...(input.fetalMovement !==
       undefined
         ? {
-            fetalMovement:
-              input.fetalMovement,
+            fetalMovement: input.fetalMovement, movementDetail: null,
           }
         : {}),
 
       ...(input.edema !==
       undefined
         ? {
+            edemaObservation: "avaliado",
             edema:
               normalizeEdema(
                 input.edema,
@@ -264,8 +264,7 @@ async function updateObstetricDataInTransaction(
       ...(input.bleeding !==
       undefined
         ? {
-            bleeding:
-              input.bleeding,
+            bleeding: input.bleeding, bleedingDetail: null,
           }
         : {}),
 

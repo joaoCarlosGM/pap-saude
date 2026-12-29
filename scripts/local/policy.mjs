@@ -16,7 +16,7 @@ export function parseLocalArguments(args) {
   if (!["init", "start", "stop", "migrate", "admin", "dev", "mail", "seed"].includes(commandArgs[0]) ||
       commandArgs.length > (commandArgs[0] === "mail" ? 2 : 1))
     throw new Error("INVALID_LOCAL_ARGUMENTS");
-  if (commandArgs[0] === "seed" && profile.name !== "p0-unified-rc") throw new Error("UNIFIED_PROFILE_ONLY");
+  if (commandArgs[0] === "seed" && !["p0-unified-rc","r03-close"].includes(profile.name)) throw new Error("UNIFIED_PROFILE_ONLY");
   return { profile, commandArgs };
 }
 export function assertSeparateCheckout(profile, hasPath) {

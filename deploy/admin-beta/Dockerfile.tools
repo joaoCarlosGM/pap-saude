@@ -3,6 +3,8 @@ FROM ${BETA_BUILDER_IMAGE} AS builder
 WORKDIR /app
 RUN node_modules/.bin/esbuild scripts/admin-beta/provision.ts --bundle --platform=node --format=cjs --external:argon2 --external:pg --external:@prisma/client --external:@prisma/adapter-pg --outfile=provision.cjs && npm prune --omit=dev --ignore-scripts --no-audit --offline
 FROM node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402
+# CVE-2026-124747. Resolve signed Alpine updates only during image construction.
+RUN apk add --no-cache --upgrade busybox busybox-binsh ssl_client
 WORKDIR /app
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn* /usr/local/bin/pnpm /usr/local/bin/pnpx
 ENV NODE_ENV=production

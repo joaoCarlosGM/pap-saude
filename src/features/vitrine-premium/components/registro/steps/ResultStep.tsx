@@ -1,5 +1,6 @@
 "use client"
 
+import { describeConsciousness } from "@/lib/consciousness"
 import {datingLabels,resolveDating,unitCivilDay} from "../../../lib/gestational-dating"
 import {formatDemoDate} from "../../../lib/demo/validation"
 import {SoapHistory} from "../SoapNotes"
@@ -8,7 +9,7 @@ import {registrationDetails} from "../../../lib/registration-record"
 import AssessmentDetails from "@/features/vitrine-premium/components/demo/AssessmentDetails"
 import {assessmentPresentation,DEMO_ASSESSMENT_NOTICE} from "@/features/vitrine-premium/lib/demo/assessment-presentation"
 import { RotateCcw, Save } from "lucide-react"
-import { calculateMeows } from "@/features/vitrine-premium/lib/meows"
+import { validateMeasures } from "@/features/vitrine-premium/lib/meows"
 import type { RegistrationData } from "@/features/vitrine-premium/types/registration"
 
 type ResultStepProps = {
@@ -30,7 +31,7 @@ export default function ResultStep({
   onChange,
   saved,
 }: ResultStepProps) {
-  const result = calculateMeows(data)
+  const result = validateMeasures(data)
   const details = registrationDetails(data)
   const dating = resolveDating(data,unitCivilDay())
   const referralData: [string, string | undefined][] = [
@@ -39,7 +40,7 @@ export default function ResultStep({
     ['Procedência da datação', data.dating?.source==='ultrasound' ? `${data.dating.exam} · ${data.dating.evidence}` : data.dating?.source==='due-date' ? `${data.dating.origin} · ${data.dating.evidence}` : undefined],
     ['Oxigenação', data.oxygenMode === 'supplemental' ? `Oxigênio suplementar${data.oxygenFlow ? ' · '+data.oxygenFlow+' L/min' : ''}` : data.oxygenMode === 'air' ? 'Ar ambiente' : undefined], ['Pressão sistólica', data.paSistolica], ['Pressão diastólica', data.paDiastolica],
     ['Frequência cardíaca', data.frequenciaCardiaca], ['Frequência respiratória', data.frequenciaRespiratoria],
-    ['Temperatura', data.temperatura], ['Saturação de O₂', data.saturacaoO2], ['Nível de consciência', data.nivelConsciencia],
+    ['Temperatura', data.temperatura], ['Saturação de O₂', data.saturacaoO2], ['Nível de consciência', describeConsciousness(data.nivelConsciencia)],
     ['Débito urinário', data.debitoUrinario], ['Proteinúria qualitativa', details.proteinuria],
     ['Modalidade do teste qualitativo', details.method], ['Proteinúria laboratorial', details.lab],
     ['Altura uterina', data.alturaUterina], ['BCF', data.bcf], ['Movimentação fetal', data.movimentacaoFetal],
@@ -76,11 +77,11 @@ export default function ResultStep({
 
             <div>
               <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-                SCORE MEOWS
+                MEOWS
               </p>
 
               <p className="mt-1 text-2xl font-bold text-slate-700">
-               {assessmentPresentation(result.classification).label}
+               {saved?'Registro salvo • protocolo pendente':assessmentPresentation(result.classification).label}
               </p>
 
               <p className="mt-1 text-sm text-slate-700">

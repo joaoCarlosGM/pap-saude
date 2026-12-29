@@ -1,0 +1,39 @@
+✔ scores systolic blood pressure draft bands (1.151525ms)
+✔ scores consensus temperature bands (0.128284ms)
+✔ pure aggregate sums valid component scores (0.143265ms)
+✔ complete numeric input remains policy unresolved (1.065556ms)
+✔ missing temperature produces incomplete evaluation (0.174603ms)
+✔ SpO2 does not create a component score (0.150837ms)
+✔ MEOWS policy remains explicitly unvalidated (1.116442ms)
+✔ MEOWS formula components are explicit (0.851944ms)
+✔ missing data produces incomplete result (0.188404ms)
+✔ invalid data is never converted to zero (0.096105ms)
+✔ SpO2 is collected but excluded from current formula (0.138279ms)
+✔ temperature matrix is consensus rule (0.189645ms)
+✔ numeric cardiovascular and respiratory rules remain provisional (0.102825ms)
+✔ isolated score three alert condition has consensus (0.068583ms)
+✔ all five unresolved protocol decisions remain explicit (0.130156ms)
+✔ global threshold is not silently encoded (0.134894ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 753.117643
+ℹ start of coverage report
+ℹ --------------------------------------------------------------------------------------------------
+ℹ file                        | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------------------------------------------
+ℹ src                         |        |          |         |
+ℹ  server                     |        |          |         |
+ℹ   meows                     |        |          |         |
+ℹ    meows-engine.errors.ts   | 100.00 |   100.00 |  100.00 |
+ℹ    meows-engine.ts          |  91.39 |    76.92 |  100.00 | 31-32 79-81 89-91 107-110 138 170-174
+ℹ    meows-policy.v1-draft.ts |  99.34 |    77.78 |  100.00 | 31-32 262
+ℹ    meows-scoring.ts         |  95.00 |    82.76 |  100.00 | 96-100
+ℹ --------------------------------------------------------------------------------------------------
+ℹ all files                   |  96.70 |    82.89 |  100.00 |
+ℹ --------------------------------------------------------------------------------------------------
+ℹ end of coverage report

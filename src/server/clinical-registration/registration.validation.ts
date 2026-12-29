@@ -1,12 +1,13 @@
-import { ConsciousnessState, EdemaGrade, ProteinuriaResult } from "@prisma/client";
+import { observationFields } from "@/lib/obstetric-observation";
+import { ConsciousnessState, ProteinuriaResult } from "@prisma/client";
 import type { RegistrationData } from "@/types/registration";
 import { normalizePatientBirthDate, normalizePatientCpf, normalizePatientName } from "../patients/patient.validation";
 import { normalizeHistoricalPregnancyDate } from "../pregnancies/pregnancy.validation";
 import { normalizeChiefComplaint } from "../encounters/encounter.validation";
 import { normalizeConsciousness, normalizeOxygenSaturation, normalizePositiveInteger, normalizeProteinuria, normalizeTemperature, normalizeUrineOutput } from "../vital-signs/vital-signs.validation";
-import { normalizeComplaints, normalizeEdema, normalizeNonNegativeDecimal, normalizeNotes, normalizePositiveDecimal, normalizePositiveInteger as normalizeFetalHeartRate } from "../obstetric-data/obstetric-data.validation";
+import { normalizeComplaints, normalizeNonNegativeDecimal, normalizeNotes, normalizePositiveDecimal, normalizePositiveInteger as normalizeFetalHeartRate } from "../obstetric-data/obstetric-data.validation";
 
-const FIELDS = [
+export const FIELDS = [
   "cpf", "nomeCompleto", "dataNascimento", "primeiroAtendimento", "dum",
   "paSistolica", "paDiastolica", "frequenciaCardiaca", "frequenciaRespiratoria",
   "temperatura", "saturacaoO2", "nivelConsciencia", "debitoUrinario", "proteinuria",
@@ -35,11 +36,21 @@ function decimalStorage(value: number | null, maximum: number) {
   if (value !== null && value > maximum) throw new RegistrationInputError();
   return value;
 }
-function optionalBoolean(value: string): boolean | null {
-  if (!value) return null;
-  if (value === "true") return true;
-  if (value === "false") return false;
-  throw new RegistrationInputError();
+
+export function registrationConsciousness(value: string) {
+  return normalizeConsciousness(value as ConsciousnessState);
+}
+
+export function normalizeRegistrationVitals(input: Pick<RegistrationData,
+  "paSistolica" | "paDiastolica" | "frequenciaCardiaca" | "frequenciaRespiratoria" | "temperatura" | "saturacaoO2">) {
+  return {
+    systolicBp: integerStorage(normalizePositiveInteger("systolicBp", numeric(input.paSistolica, true)!))!,
+    diastolicBp: integerStorage(normalizePositiveInteger("diastolicBp", numeric(input.paDiastolica, true)!))!,
+    heartRate: integerStorage(normalizePositiveInteger("heartRate", numeric(input.frequenciaCardiaca, true)!))!,
+    respiratoryRate: integerStorage(normalizePositiveInteger("respiratoryRate", numeric(input.frequenciaRespiratoria, true)!))!,
+    temperature: decimalStorage(normalizeTemperature(numeric(input.temperatura)), 999.9),
+    oxygenSaturation: normalizeOxygenSaturation(numeric(input.saturacaoO2)),
+  };
 }
 
 /** Reuses the authoritative domain validators; introduces no medical thresholds. */
@@ -62,22 +73,15 @@ export function validateRegistrationPayload(value: unknown) {
       },
       chiefComplaint: normalizeChiefComplaint(input.queixasPrincipais),
       vitalSigns: {
-        systolicBp: integerStorage(normalizePositiveInteger("systolicBp", numeric(input.paSistolica, true)!))!,
-        diastolicBp: integerStorage(normalizePositiveInteger("diastolicBp", numeric(input.paDiastolica, true)!))!,
-        heartRate: integerStorage(normalizePositiveInteger("heartRate", numeric(input.frequenciaCardiaca, true)!))!,
-        respiratoryRate: integerStorage(normalizePositiveInteger("respiratoryRate", numeric(input.frequenciaRespiratoria, true)!))!,
-        temperature: decimalStorage(normalizeTemperature(numeric(input.temperatura)), 999.9),
-        oxygenSaturation: normalizeOxygenSaturation(numeric(input.saturacaoO2)),
-        consciousness: normalizeConsciousness((input.nivelConsciencia || ConsciousnessState.ALERT) as ConsciousnessState),
+        ...normalizeRegistrationVitals(input),
+        consciousness: registrationConsciousness(input.nivelConsciencia),
         urineOutputMl: integerStorage(normalizeUrineOutput(numeric(input.debitoUrinario))),
         proteinuria: normalizeProteinuria((input.proteinuria || ProteinuriaResult.NOT_PERFORMED) as ProteinuriaResult),
       },
       obstetricData: {
         uterineHeightCm: decimalStorage(normalizeNonNegativeDecimal("uterineHeightCm", numeric(input.alturaUterina), 2), 999.99),
         fetalHeartRate: integerStorage(normalizeFetalHeartRate("fetalHeartRate", numeric(input.bcf))),
-        fetalMovement: optionalBoolean(input.movimentacaoFetal),
-        edema: normalizeEdema((input.edema || EdemaGrade.NONE) as EdemaGrade),
-        bleeding: optionalBoolean(input.sangramentoVaginal),
+        ...observationFields(input),
         weightKg: decimalStorage(normalizePositiveDecimal("weightKg", numeric(input.pesoAtual), 2), 9999.99),
         complaints: normalizeComplaints(input.queixasPrincipais),
         notes: normalizeNotes(input.observacoesProfissional),

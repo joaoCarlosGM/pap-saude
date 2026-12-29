@@ -1,0 +1,168 @@
+base,ensaio,status,resultado
+813ef48,results,PASS,✔ P01 active sessions must retain registration rights and an active institutional chain (3077.949799ms)
+813ef48,beta,PASS,✔ real verified global Commercial enters workspace destination without repeating onboarding (1723.868956ms)
+813ef48,beta,PASS,"✔ unauthenticated, primary and revoked MFA sessions never acquire operational commercial access (917.962187ms)"
+813ef48,beta,PASS,✔ Admin and Manager do not gain Commercial implicitly; scoped or permissionless Commercial is denied (2482.762049ms)
+813ef48,beta,PASS,✔ Commercial has no clinical or administrative API permission and logout terminates login navigation (944.686276ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAS 79 must not expose historical 3 (1.84847ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAS 80 must not expose historical 2 (0.274144ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAS 89 must not expose historical 2 (0.203477ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAS 90 must not expose historical 0 (0.201795ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAS 139 must not expose historical 0 (0.177328ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAS 140 must not expose historical 1 (0.090496ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAS 149 must not expose historical 1 (0.143486ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAS 150 must not expose historical 2 (0.147893ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAS 159 must not expose historical 2 (0.237609ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAS 160 must not expose historical 3 (0.359292ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAD 39 must not expose historical 3 (0.129506ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAD 40 must not expose historical 2 (0.057917ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAD 49 must not expose historical 2 (0.040872ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAD 50 must not expose historical 0 (0.037317ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAD 89 must not expose historical 0 (0.032809ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAD 90 must not expose historical 1 (0.033681ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAD 99 must not expose historical 1 (0.031477ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAD 100 must not expose historical 2 (0.052779ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAD 109 must not expose historical 2 (0.035283ms)
+cf0943a,scaleiso,PASS,✔ MEOWS PAD 110 must not expose historical 3 (0.031707ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FC 59 must not expose historical 3 (0.058929ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FC 60 must not expose historical 0 (0.036876ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FC 100 must not expose historical 0 (0.056856ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FC 101 must not expose historical 1 (0.038719ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FC 110 must not expose historical 1 (0.030946ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FC 111 must not expose historical 2 (0.028714ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FC 149 must not expose historical 2 (0.029134ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FC 150 must not expose historical 3 (0.031177ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FR 11 must not expose historical 3 (0.061102ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FR 12 must not expose historical 0 (0.038998ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FR 17 must not expose historical 0 (0.068664ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FR 18 must not expose historical 1 (0.051868ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FR 24 must not expose historical 1 (0.102244ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FR 25 must not expose historical 2 (0.075404ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FR 29 must not expose historical 2 (0.130487ms)
+cf0943a,scaleiso,PASS,✔ MEOWS FR 30 must not expose historical 3 (0.05969ms)
+cf0943a,scaleiso,PASS,✔ MEOWS TEMPERATURA 35.0 must not expose historical 3 (0.042634ms)
+cf0943a,scaleiso,PASS,✔ MEOWS TEMPERATURA 35.1 must not expose historical 0 (0.032018ms)
+cf0943a,scaleiso,PASS,✔ MEOWS TEMPERATURA 37.4 must not expose historical 0 (0.031438ms)
+cf0943a,scaleiso,PASS,✔ MEOWS TEMPERATURA 37.5 must not expose historical 1 (0.030697ms)
+cf0943a,scaleiso,PASS,✔ MEOWS TEMPERATURA 38.9 must not expose historical 1 (0.034091ms)
+cf0943a,scaleiso,PASS,✔ MEOWS TEMPERATURA 39.0 must not expose historical 3 (0.030716ms)
+cf0943a,scaleiso,PASS,✔ MEOWS oxygen air/ must not expose historical 0 (0.142696ms)
+cf0943a,scaleiso,PASS,✔ MEOWS oxygen supplemental/0 must not expose historical 2 (0.293353ms)
+cf0943a,scaleiso,PASS,✔ MEOWS oxygen supplemental/4.9 must not expose historical 2 (0.25786ms)
+cf0943a,scaleiso,PASS,✔ MEOWS oxygen supplemental/4.999999999999 must not expose historical 2 (0.062824ms)
+cf0943a,scaleiso,PASS,✔ MEOWS oxygen supplemental/5 must not expose historical 3 (0.038659ms)
+cf0943a,scaleiso,PASS,✔ MEOWS consciousness alerta (0.10575ms)
+cf0943a,scaleiso,PASS,✔ MEOWS consciousness confusa (0.073101ms)
+cf0943a,scaleiso,PASS,✔ MEOWS consciousness sonolenta (0.038588ms)
+cf0943a,scaleiso,PASS,✔ MEOWS consciousness inconsciente (0.056134ms)
+cf0943a,scaleiso,PASS,✔ MEOWS legacy classification and critical trigger are prohibited (0.271971ms)
+cf0943a,scaleiso,PASS,"✔ MEOWS missing fields never become normal, including missing oxygen flow (0.322587ms)"
+cf0943a,scaleiso,PASS,"✔ MEOWS invalid values and excess temperature precision are rejected, not rounded (0.188425ms)"
+cf0943a,scaleiso,PASS,✔ MEOWS SpO2 is preserved by callers and never adds a scoring component (0.181855ms)
+cf0943a,scaleiso2,PASS,✔ accessibility styles stay inside synthetic surfaces and cannot import external assets (4.090605ms)
+cf0943a,scaleiso2,PASS,"✔ Premium runtime dependency graph never imports operational code, database or clinical APIs (9.927274ms)"
+cf0943a,scaleiso2,PASS,✔ no root operational route literal in synthetic components; only explicit Commercial return escapes namespace (14.090349ms)
+cf0943a,scaleiso2,PASS,✔ R03 freezes each workspace change and rejects a byte mutation (13.81293ms)
+cf0943a,scaleiso2,PASS,"✔ Beta1 preserves authentication, clinical contracts, KPIs and all historical migrations; LMS additions are isolated (540.666853ms)"
+cf0943a,scaleiso2,PASS,"✔ destination exception rejects challenge, MFA, session, onboarding, scope and write bypasses (11.28269ms)"
+cf0943a,scaleiso2,PASS,✔ all showcase server leaves retain explicit commercial guard before mounting Premium and query rejection (0.411772ms)
+cf0943a,scaleiso2,PASS,✔ H46 security patch rejects unauthorized dependency mutations (25.355427ms)
+cf0943a,scaleiso2,PASS,✔ R03 hydration changes only the source of the dashboard civil day (1.114913ms)
+cf0943a,scaleclient2,PASS,"✔ preflight rejects required systolic BP before any request, including a repeated submission (3.963813ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects required diastolic BP before any request, including a repeated submission (0.408837ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects required heart rate before any request, including a repeated submission (0.163677ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects required respiratory rate before any request, including a repeated submission (0.301905ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects zero BP before any request, including a repeated submission (0.279091ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects fractional required integer before any request, including a repeated submission (0.257468ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects integer storage overflow before any request, including a repeated submission (0.215655ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects invalid optional numeric before any request, including a repeated submission (0.246352ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects non-finite numeric before any request, including a repeated submission (0.850594ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects temperature precision before any request, including a repeated submission (0.360113ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects temperature Decimal(4,1) overflow before any request, including a repeated submission (0.215506ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects uterine height Decimal(5,2) overflow before any request, including a repeated submission (0.123426ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects weight Decimal(6,2) overflow before any request, including a repeated submission (0.135885ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects saturation above range before any request, including a repeated submission (0.429238ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects negative saturation before any request, including a repeated submission (0.07948ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects fractional saturation before any request, including a repeated submission (0.26522ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects negative urine output before any request, including a repeated submission (0.090366ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects urine output storage overflow before any request, including a repeated submission (0.069254ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects missing consciousness before any request, including a repeated submission (0.067001ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects legacy consciousness before any request, including a repeated submission (0.061232ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects unsupported consciousness before any request, including a repeated submission (0.226963ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects unsupported proteinuria before any request, including a repeated submission (0.191319ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects prototype property is not proteinuria before any request, including a repeated submission (0.070786ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects negative uterine height before any request, including a repeated submission (0.071347ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects uterine height precision before any request, including a repeated submission (0.061983ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects fractional fetal heart rate before any request, including a repeated submission (0.111018ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects zero fetal heart rate before any request, including a repeated submission (0.233032ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects invalid fetal movement before any request, including a repeated submission (0.194283ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects unsupported edema before any request, including a repeated submission (0.142335ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects invalid bleeding before any request, including a repeated submission (0.110186ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects nonpositive weight before any request, including a repeated submission (0.187473ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects weight precision before any request, including a repeated submission (0.089545ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects missing name before any request, including a repeated submission (0.048272ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects short CPF before any request, including a repeated submission (0.042805ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects invalid birth date before any request, including a repeated submission (0.111008ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects future birth date before any request, including a repeated submission (0.045469ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects invalid last menstrual date before any request, including a repeated submission (0.096355ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects future last menstrual date before any request, including a repeated submission (0.107672ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects oversized complaint before any request, including a repeated submission (0.109916ms)"
+cf0943a,scaleclient2,PASS,"✔ preflight rejects oversized notes before any request, including a repeated submission (0.121203ms)"
+cf0943a,scaleclient2,PASS,✔ a valid save uses one atomic POST and stores only its opaque UUID (34.898968ms)
+cf0943a,scaleclient2,PASS,✔ lost response preserves the UUID for the exact repeated request (2.711743ms)
+cf0943a,scaleclient2,PASS,✔ reload recovery retrieves a committed result without resubmitting the form (1.839016ms)
+cf0943a,scaleclient2,PASS,✔ NOT_FOUND retains the previous UUID until server cancellation creates a safe barrier (2.685915ms)
+cf0943a,scaleclient2,PASS,✔ a completed operation must be acknowledged before clearing its UUID for a new record (2.733155ms)
+cf0943a,scaleclient2,PASS,✔ a different authenticated identity never reuses another identity's saved operation (3.47144ms)
+cf0943a,scaleclient2,PASS,✔ unavailable durable storage fails closed before issuing a clinical POST (0.446053ms)
+cf0943a,scaleclient2,PASS,✔ simultaneous submissions in the same origin lock reuse one durable operation identity (0.779777ms)
+cf0943a,scaleclient2,PASS,✔ unavailable cross-tab locking fails closed before a clinical POST (0.29158ms)
+cf0943a,scaleprot,PASS,✔ R03 reviewed source bytes (4.039558ms)
+cf0943a,scaleprot,PASS,"✔ exactly three reported, unapproved references; missing PDFs never acquire an URL (1.615129ms)"
+cf0943a,scaleprot,PASS,"✔ schema rejects unknown fields, fabricated approval, source URLs, bad hashes and duplicated checklist ids (3.969272ms)"
+cf0943a,scaleprot,PASS,"✔ search normalizes accents/case and matches code, keyword and combined finite filters (1.268475ms)"
+cf0943a,scaleprot,PASS,✔ all twelve finite deep links have stable query contracts and preserve the allowed pathname (1.348346ms)
+cf0943a,scaleprot,PASS,"✔ unknown, duplicated, cross-tenant and traversal query values are denied (0.278741ms)"
+cf0943a,scaleprot,PASS,✔ fourth protocol is accepted by data alone and uses the same renderer and four tabs (23.957773ms)
+cf0943a,scaleprot,PASS,✔ SSR preserves explicit missing PDF and disables every document action without fake downloads (9.211296ms)
+cf0943a,scaleprot,PASS,"✔ loading, genuine empty catalogue, error and missing-data states render without false success (3.640375ms)"
+cf0943a,scaleprot,PASS,✔ checklist and flow are documentary-only and do not create clinical actions or persistence (11.559612ms)
+cf0943a,scaleprot,PASS,✔ derived six-step tutorial does not navigate to paused modules and frozen core is unchanged (7.182263ms)
+cf0943a,scaleprot,PASS,✔ commercial guards remain before query parsing and the original course player stays guarded (38.380582ms)
+cf0943a,scaleprot,PASS,✔ original-document page deep links are bounded integers and remain exclusive to that tab (0.682431ms)
+cf0943a,scaleprot,PASS,✔ private document capabilities cannot redirect the PDF renderer to arbitrary or clinical URLs (11.126918ms)
+cf0943a,scaleinstitutional,PASS,✔ interruption after AUTHORIZED rolls back the entire clinical graph and retry safely completes once (1399.878115ms)
+cf0943a,scaleinstitutional,PASS,✔ interruption after CLAIMED rolls back the entire clinical graph and retry safely completes once (417.844313ms)
+cf0943a,scaleinstitutional,PASS,✔ interruption after PATIENT rolls back the entire clinical graph and retry safely completes once (309.940135ms)
+cf0943a,scaleinstitutional,PASS,✔ interruption after PREGNANCY rolls back the entire clinical graph and retry safely completes once (340.329802ms)
+cf0943a,scaleinstitutional,PASS,✔ interruption after ENCOUNTER rolls back the entire clinical graph and retry safely completes once (355.519352ms)
+cf0943a,scaleinstitutional,PASS,✔ interruption after STARTED rolls back the entire clinical graph and retry safely completes once (513.501839ms)
+cf0943a,scaleinstitutional,PASS,✔ interruption after VITALS rolls back the entire clinical graph and retry safely completes once (428.928308ms)
+cf0943a,scaleinstitutional,PASS,✔ interruption after OBSTETRICS rolls back the entire clinical graph and retry safely completes once (428.673755ms)
+cf0943a,scaleinstitutional,PASS,✔ interruption after EVALUATED rolls back the entire clinical graph and retry safely completes once (414.491722ms)
+cf0943a,scaleinstitutional,PASS,✔ interruption after COMPLETED rolls back the entire clinical graph and retry safely completes once (489.322496ms)
+cf0943a,scaleinstitutional,PASS,✔ interruption after FINALIZED rolls back the entire clinical graph and retry safely completes once (398.689593ms)
+cf0943a,scaleinstitutional,PASS,"✔ concurrent same-key submissions create exactly one graph, result, completion audit and activity (727.477965ms)"
+cf0943a,scaleinstitutional,PASS,✔ same-key different payload is a conflict and cannot alter the original record (381.189526ms)
+cf0943a,scaleinstitutional,PASS,✔ HTTP response lost after COMMIT is recovered through GET and repeated POST without duplication (304.438591ms)
+cf0943a,scaleinstitutional,PASS,✔ interactive transaction timeout leaves no partial graph and same-key retry remains valid (1460.297253ms)
+cf0943a,scaleinstitutional,PASS,✔ cancel tombstone rejects a late original POST and survives repeated cancellation (304.187256ms)
+cf0943a,scaleinstitutional,PASS,✔ cancel racing an already claimed POST returns the committed result and cannot delete it (392.515867ms)
+cf0943a,scaleinstitutional,PASS,✔ invalid payload and unknown fields fail before any graph write (67.281065ms)
+cf0943a,scaleinstitutional,PASS,"✔ CSRF, missing identity headers, queries and oversized bodies fail closed (55.896366ms)"
+cf0943a,scaleinstitutional,PASS,"✔ tenant, role and session are revalidated for replay and status; Admin and Commercial gain no implicit clinical access (374.448856ms)"
+cf0943a,scaleinstitutional,PASS,"✔ pending claim cannot commit; terminal operations cannot be edited, deleted or truncated (150.857768ms)"
+cf0943a,scaleclinical,PASS,✔ R03 operational policy is shared and never released by the synthetic client (3.615287ms)
+cf0943a,scaleclinical,PASS,"✔ R03 isolated stores, sessions, replay and reset (2905.882342ms)"
+cf0943a,scaleclinical,PASS,"✔ R03 identical persisted chart, cards, attachments and appointment contracts in both contexts (4712.017639ms)"
+cf0943a,scaleclinical,PASS,"✔ R03 scoped commands reject unknown resources, stale agenda updates and actor substitution (829.540436ms)"
+cf0943a,scaleequiv,PASS,✔ P01 equivalent observations persist across Prisma and both synthetic stores (1541.150602ms)
+cf0943a,scalerestart2,PASS,PASS before two synthetic stores
+cf0943a,scalerestart2,PASS,PASS offline two synthetic stores
+cf0943a,scalerestart2,PASS,PASS after two synthetic stores
+6fd3ff9,composecheck,PASS,"✔ migration manifest is exact; infrastructure pins Alpine, deployment quarantine and local database isolation (169.457111ms)"
+d8e9c2b,course,PASS,"PASS R08/R25/R37 service paths, peer denial, separate enrollments, audit and grant revocation"
+d8e9c2b,lmsupgrade.log,PASS,"PASS { users: 13, grants: 1, current: 1 }"
+d8e9c2b,lmsupgrade.log,PASS,"PASS { users: 13, grants: 1, current: 1 }"
+d8e9c2b,coursepersist,PASS,"PASS { users: 13, grants: 1, current: 0 }"
+d8e9c2b,coursepersist,PASS,"PASS after restart { learners: 2, enrollments: 2, lessons: 4, approvals: 2, audits: 2 }"

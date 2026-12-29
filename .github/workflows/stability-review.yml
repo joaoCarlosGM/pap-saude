@@ -1,0 +1,67 @@
+name: PAP stability review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pap-stability-review
+  cancel-in-progress: false
+jobs:
+  isolated-review:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'docs/r02-meows-transparencia-review'
+    runs-on: ubuntu-24.04
+    env:
+      REVIEW_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      DATABASE_URL: postgresql://build_no_connect:unused@127.0.0.1:1/beta_build_only
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.REVIEW_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 24, cache: npm}
+      - run: npm ci
+      - name: Prepare isolated Linux review tools
+        run: |
+          if ! command -v skopeo || ! command -v pg_config || [[ ! -x "$(pg_config --bindir)/initdb" ]]; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends -y skopeo postgresql-16 libpq-dev
+          fi
+          bash scripts/stability/runner-check.sh
+      - run: npx prisma generate && npx next typegen && npx tsc --noEmit && npm run lint
+      - run: node scripts/security/guard-f04-ci-workflow.mjs && node --test tests/security/f04-ci-workflow.test.mjs tests/premium-unified/ci-policy.test.mjs
+      - run: node scripts/security/guard-sql-injection.mjs
+      - run: node --test tests/stability/{workspace-sql,review-contract,upgrade-history,compatibility-ci,preventive}.test.mjs
+      - run: node --test tests/stability/oci-review.test.mjs
+      - run: npm run test:beta1:unit
+      - run: npx tsx --test tests/h47/*test.* tests/stability/identity.test.mjs tests/vitrine-premium/*.test.mjs tests/clinical/meows-{engine,policy}.test.ts
+      - run: bash scripts/stability/restore.sh
+      - run: npm run test:beta1:upgrade && npm run test:beta1:lms
+      - run: node tests/premium-unified/seed-isolated.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: node -e 'require("node:fs").accessSync(require("@playwright/test").chromium.executablePath(),1)'
+      - run: bash tests/stability/provision-audit.sh
+      - run: bash tests/stability/lab-web.test.sh
+      - run: bash scripts/stability/check-lab.sh clinical
+      - run: bash scripts/stability/check-lab.sh lms
+      - run: npm audit --audit-level=high && npm audit --prefix docker/migrator --audit-level=high
+      - run: bash scripts/admin-beta/build-images.sh "$REVIEW_SHA" --h46
+      - run: node scripts/admin-beta/scan-images.mjs "pap-admin-beta-web:$REVIEW_SHA" "pap-admin-beta-migrator:$REVIEW_SHA" "pap-admin-beta-tools:$REVIEW_SHA"
+      - run: bash scripts/stability/image-inventory.sh "$REVIEW_SHA"
+      - run: PAP_H47_TEST=1 PAP_COMMERCIAL_GREP="H47 canonical" PAP_H47_WEB_IMAGE="pap-admin-beta-web:$REVIEW_SHA" node tests/beta1/run-isolated.mjs commercial-browser
+      - name: Seal isolated OCI review bundle
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 8 && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          bash scripts/stability/seal-review.sh
+      - name: Retain encrypted review only
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 8 && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r03-encrypted-${{ env.REVIEW_SHA }}
+          path: ${{ runner.temp }}/r03-${{ env.REVIEW_SHA }}.cms
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error

@@ -1,0 +1,35 @@
+✔ PAP_ADMIN appoints PAP_MANAGER using real MFA and canonical global scope (3528.872991ms)
+✔ Manager requires MFA for navigation and protected APIs even after completed onboarding (27.901316ms)
+✔ manager cannot grant/revoke Managers/Admins, self-elevate or inject actor/scope (91.885794ms)
+✔ manager authorizes/revokes eligible Commercial only; privileged targets protected (76.382578ms)
+✔ persisted grant drift cannot give Manager lifecycle, role.manage or patient privileges (72.18018ms)
+✔ manager requests corrections and forwards exactly one pending UBS under concurrency (175.389793ms)
+✔ manager cannot activate/suspend/archive via legacy PATCH or alternative payloads (63.075009ms)
+✔ privileged services bind MFA to exact actor session, not any verified sibling session (8.66867ms)
+✔ primary admin session blocked through old organization and role endpoints (9.36054ms)
+✔ verified PAP_ADMIN activation atomic and concurrent repeat records one activation (177.449014ms)
+✔ Manager denied other-admin security and metrics; organization list omits clinical counters (28.159422ms)
+✔ Commercial denied private organizations, request contacts, roles, security and metrics (34.310681ms)
+✔ Manager organization.read returns only delegated fields across unrelated organizations (867.748701ms)
+✔ Manager organization.read cannot authorize undelegated global resources (183.259058ms)
+✔ global nonclinical roles denied clinical GET/POST/PATCH with forged org and demo query (47.244011ms)
+✔ Professional requires real MFA: primary denied, verified own-unit allowed and foreign-unit denied (318.506768ms)
+✔ anonymous and unassigned accounts cannot read or self-promote through admin API (815.055235ms)
+✔ CSRF rejects foreign origin; expired/revoked verified sessions cannot activate (843.67392ms)
+✔ old PATCH archival requires exact name, password and fresh TOTP (10.009004ms)
+✔ Admin lifecycle audited and preserves existing password, sessions and MFA (66.429784ms)
+✔ institutional invitations cannot self-elevate Manager through Beta or legacy route (78.769095ms)
+✔ Manager may invite a new professional but cannot bootstrap own institutional contact (84.495492ms)
+✔ pending invitation cannot grant clinical access after target is appointed Manager (234.066763ms)
+✔ PAP_ADMIN revocation of Manager immediately affects the same verified session (32.917339ms)
+✔ normal login still accepts existing password and recovery factor without identity reset (194.851091ms)
+✔ strong archival succeeds without deleting clinical history and rejects code replay (1493.553937ms)
+✔ revoked delegated inviter cannot authorize acceptance of an outstanding institutional invitation (989.36753ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11781.152916

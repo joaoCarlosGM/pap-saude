@@ -1,3 +1,4 @@
+import {registrationRepository} from '../registration-repository'
 import type { Prisma } from "@prisma/client";
 import { inClinicalWriteTransaction, lockEditableEncounter } from "./clinical-write-transaction";
 import {
@@ -17,10 +18,6 @@ import {
 import {
   validateEncounterPregnancy,
 } from "./encounter-consistency";
-
-import {
-  requireEncounterOrganizationContext,
-} from "./encounter-organization.service";
 
 import {
   type CancelEncounterInput,
@@ -78,44 +75,7 @@ async function createEncounterInTransaction(
   input: CreateEncounterInput,
   client: Prisma.TransactionClient,
 ) {
-  const occurredAt =
-    normalizeEncounterDate(
-      input.occurredAt,
-    );
-
-  const chiefComplaint =
-    normalizeChiefComplaint(
-      input.chiefComplaint,
-    );
-
-  await requireEncounterOrganizationContext(
-    input.patientId,
-    input.organizationId,
-    client,
-  );
-
-  await validateEncounterPregnancy(
-    input.patientId,
-    input.pregnancyId ?? null,
-    occurredAt,
-    client,
-  );
-
-  return client.encounter.create({
-    data: {
-      patientId:
-        input.patientId,
-      organizationId:
-        input.organizationId,
-      pregnancyId:
-        input.pregnancyId ??
-        null,
-      chiefComplaint,
-      occurredAt,
-      status:
-        EncounterStatus.DRAFT,
-    },
-  });
+  return registrationRepository(client).encounter(input,'draft');
 }
 
 export async function getEncounterById(

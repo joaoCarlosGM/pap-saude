@@ -1,0 +1,16 @@
+✔ F04.7/8/9: unauthenticated endpoints deny access (624.835089ms)
+✔ F04.7/8/9: clinical professional has no administrative reporting access (667.357292ms)
+✔ F04.8: municipal aggregates include own UBS only and suppress small user cohorts (388.241857ms)
+✔ F04.7: monitoring cannot count a foreign municipality's RNDS backlog (326.030114ms)
+✔ F04.9: integration inventory hides config and is scoped and paged by UBS (189.124089ms)
+✔ F04.7/8/9: malformed duplicate oversized or unknown filters are rejected (229.285005ms)
+✔ F04.8/9: global PAP admin observes org hierarchy without clinical records (457.590654ms)
+✔ F04.9: inventory pagination returns only 25 units at a time (496.025809ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4500.12592

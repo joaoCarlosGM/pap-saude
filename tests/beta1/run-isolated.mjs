@@ -1,3 +1,4 @@
+import {targetCount} from '../../scripts/local/upgrade-history.mjs'
 import {execFileSync,spawnSync} from 'node:child_process';
 import {createServer} from 'node:net';
 import {randomBytes,randomUUID} from 'node:crypto';
@@ -14,10 +15,10 @@ const dir=mkdtempSync(join(tmpdir(),'pap-beta1-tests-')),owner=randomUUID(),name
 const password=randomBytes(24).toString('hex');let cid,showcaseContainer,showcaseWeb,showcaseNetwork;
 function docker(args,input){return execFileSync('docker',args,{input,encoding:'utf8',stdio:['pipe','pipe','pipe']}).trim();}
 assertDockerEndpoint(process.env.DOCKER_HOST||JSON.parse(docker(['context','inspect']))[0].Endpoints.docker.Host);
-function runtimeAcl(){
- const script=readFileSync('scripts/db/f04-role-separation.sql','utf8');docker(['exec','-i',cid,'psql','-U','pap_user','-d',dbName,'-v','runtime_role=pap_beta_runtime','-v','migrator_role=pap_beta_migrator'],script);
+function runtimeAcl(database=dbName){
+ const script=readFileSync('scripts/db/f04-role-separation.sql','utf8');docker(['exec','-i',cid,'psql','-U','pap_user','-d',database,'-v','ON_ERROR_STOP=1','-v','runtime_role=pap_beta_runtime','-v','migrator_role=pap_beta_migrator'],script);
  const sql=`SET ROLE pap_beta_runtime; DO $$ DECLARE t text; BEGIN FOR t IN SELECT tablename FROM pg_tables WHERE schemaname='public' AND (tablename='courses' OR tablename LIKE 'course_%') LOOP IF NOT (has_table_privilege(current_user,t,'SELECT') AND has_table_privilege(current_user,t,'INSERT') AND has_table_privilege(current_user,t,'UPDATE') AND has_table_privilege(current_user,t,'DELETE')) THEN RAISE EXCEPTION 'LMS_RUNTIME_ACL_MISSING'; END IF; END LOOP; IF has_schema_privilege(current_user,'public','CREATE') OR has_table_privilege(current_user,'_prisma_migrations','SELECT') OR has_table_privilege(current_user,'audit_events','UPDATE,DELETE') OR has_table_privilege(current_user,'clinical_provenance_events','UPDATE,DELETE') OR has_column_privilege(current_user,'clinical_registration_operations','keyHash','UPDATE') THEN RAISE EXCEPTION 'RUNTIME_PRIVILEGE_ESCALATION'; END IF; END $$; RESET ROLE;`;
- docker(['exec','-i',cid,'psql','-U','pap_user','-d',dbName,'-v','ON_ERROR_STOP=1'],sql);writeFileSync(join(dir,'runtime-acl.json'),JSON.stringify({status:'PASS',lmsTables:13,schemaCreate:false,migrationRead:false,auditRewrite:false,clinicalLedgerRewrite:false,operationIdentityRewrite:false})+'\n',{mode:0o600});
+ docker(['exec','-i',cid,'psql','-U','pap_user','-d',database,'-v','ON_ERROR_STOP=1'],sql);writeFileSync(join(dir,database===dbName?'runtime-acl.json':'restored-runtime-acl.json'),JSON.stringify({status:'PASS',lmsTables:13,schemaCreate:false,migrationRead:false,auditRewrite:false,clinicalLedgerRewrite:false,operationIdentityRewrite:false})+'\n',{mode:0o600});
 }
 const log=(label,args,env)=>{
  const r=spawnSync(args[0],args.slice(1),{env,encoding:'utf8'}),output=(r.stdout||'')+(r.stderr||'');writeFileSync(join(dir,label+'.log'),output,{mode:0o600});
@@ -44,17 +45,19 @@ try{
   const upgradeEnv={...env,PAP_BETA1_CONTINUITY:join(dir,'private-continuity.json')};
   log('baseline35-migrate',['node_modules/.bin/prisma','migrate','deploy','--config',config],upgradeEnv);
   log('baseline35-fixture',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','before'],upgradeEnv);
-  log('upgrade36',['node_modules/.bin/prisma','migrate','deploy'],upgradeEnv);
-  log('continuity36',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],upgradeEnv);
-  log('replay36',['node_modules/.bin/prisma','migrate','deploy'],upgradeEnv);
-  log('drift36',['node_modules/.bin/prisma','migrate','diff','--from-config-datasource','--to-schema','prisma/schema.prisma','--exit-code'],upgradeEnv);runtimeAcl();
+  log('upgrade'+targetCount,['node_modules/.bin/prisma','migrate','deploy'],upgradeEnv);
+  log('continuity'+targetCount,['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],upgradeEnv);
+  log('replay'+targetCount,['node_modules/.bin/prisma','migrate','deploy'],upgradeEnv);
+  log('drift'+targetCount,['node_modules/.bin/prisma','migrate','diff','--from-config-datasource','--to-schema','prisma/schema.prisma','--exit-code'],upgradeEnv);runtimeAcl();
   const dump=execFileSync('docker',['exec',cid,'pg_dump','-U','pap_user','-d',dbName,'--format=custom','--no-owner','--no-privileges'],{maxBuffer:16*1024*1024});writeFileSync(join(dir,'private-upgrade.dump'),dump,{mode:0o600});
   docker(['exec',cid,'createdb','-U','pap_user','pap_beta1_restore_test']);execFileSync('docker',['exec','-i',cid,'pg_restore','-U','pap_user','-d','pap_beta1_restore_test','--exit-on-error','--single-transaction','--no-owner','--no-privileges'],{input:dump,stdio:['pipe','pipe','pipe']});
-  const restoreEnv={...upgradeEnv,DATABASE_URL:upgradeEnv.DATABASE_URL.replace('/'+dbName+'?','/pap_beta1_restore_test?')};log('restored-continuity36',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],restoreEnv);
+  runtimeAcl('pap_beta1_restore_test');
+  const restoreEnv={...upgradeEnv,DATABASE_URL:upgradeEnv.DATABASE_URL.replace('/'+dbName+'?','/pap_beta1_restore_test?')};log('restored-drift'+targetCount,['node_modules/.bin/prisma','migrate','diff','--from-config-datasource','--to-schema','prisma/schema.prisma','--exit-code'],restoreEnv);
+  log('restored-continuity'+targetCount,['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],restoreEnv);
   const owned=JSON.parse(docker(['inspect',cid]))[0];if(owned.Config.Labels['pap.owner']!==owner)throw Error('Restart ownership mismatch');docker(['restart',cid]);let resumed=false;for(let i=0;i<40;i++){try{if(docker(['exec',cid,'psql','-h','127.0.0.1','-U','pap_user','-d',dbName,'-Atqc','SELECT 1'])==='1'){resumed=true;break;}}catch{}await new Promise(r=>setTimeout(r,500));}if(!resumed)throw Error('Owned continuity PG restart failed');
-  const resumedPort=JSON.parse(docker(['inspect','--format','{{json .NetworkSettings.Ports}}',cid]))['5432/tcp'][0].HostPort;const resumedOriginal=new URL(upgradeEnv.DATABASE_URL);resumedOriginal.port=resumedPort;const resumedRestore=new URL(restoreEnv.DATABASE_URL);resumedRestore.port=resumedPort;writeFileSync(join(dir,'restart-endpoint.json'),JSON.stringify({oldPort:port,newPort:resumedPort,containerUnchanged:true})+'\n',{mode:0o600});log('restart-original-continuity36',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],{...upgradeEnv,DATABASE_URL:resumedOriginal.toString()});log('restart-restore-continuity36',['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],{...restoreEnv,DATABASE_URL:resumedRestore.toString()});
+  const resumedPort=JSON.parse(docker(['inspect','--format','{{json .NetworkSettings.Ports}}',cid]))['5432/tcp'][0].HostPort;const resumedOriginal=new URL(upgradeEnv.DATABASE_URL);resumedOriginal.port=resumedPort;const resumedRestore=new URL(restoreEnv.DATABASE_URL);resumedRestore.port=resumedPort;writeFileSync(join(dir,'restart-endpoint.json'),JSON.stringify({oldPort:port,newPort:resumedPort,containerUnchanged:true})+'\n',{mode:0o600});log('restart-original-continuity'+targetCount,['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],{...upgradeEnv,DATABASE_URL:resumedOriginal.toString()});log('restart-restore-continuity'+targetCount,['node_modules/.bin/tsx','tests/beta1/upgrade-continuity.ts','after'],{...restoreEnv,DATABASE_URL:resumedRestore.toString()});
   log('operator-copy-helper',[process.execPath,'scripts/local/validate-beta1-copy.mjs','--backup',join(dir,'private-upgrade.dump'),'--validate-isolated-copy'],upgradeEnv);
-  console.log(`PASS upgrade35->36, replay, restore and owned PG restart; seven synthetic MFA sessions preserved; private evidence ${dir}`);
+  console.log(`PASS upgrade35->${targetCount}, replay, restore and owned PG restart; seven synthetic MFA sessions preserved; private evidence ${dir}`);
  }else{
  log('migrate',['node_modules/.bin/prisma','migrate','deploy'],env);
  if(selected==='browser'||selected==='commercial-browser'){
@@ -82,6 +85,9 @@ try{
       const psql = sql => docker(['exec','-i',showcaseContainer,'psql','-X','-U','pap_h47_owner','-d','pap_h47_showcase','-v','ON_ERROR_STOP=1'],sql);
       psql(`CREATE ROLE pap_h47_runtime LOGIN PASSWORD '${syntheticPassword}';`);
       psql(readFileSync('deploy/h47/synthetic-schema.sql','utf8'));
+      psql(readFileSync('scripts/stability/002-workspace-audit.sql','utf8'));
+      psql(readFileSync('scripts/stability/003-clinical.sql','utf8'));
+      psql(readFileSync('scripts/stability/004-longitudinal.sql','utf8'));
       const syntheticPort = JSON.parse(docker(['inspect','--format','{{json .NetworkSettings.Ports}}',showcaseContainer]))['5432/tcp'][0].HostPort;
       syntheticEnv = {
         PAP_H47_SYNTHETIC_ENABLED: '1',

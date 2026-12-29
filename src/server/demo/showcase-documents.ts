@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import type { PoolClient } from 'pg'
+import type { Prisma } from '@prisma/client'
 import { z } from 'zod'
 import { validatePdf } from '@/lib/synthetic-pdf'
 import { originalDocuments } from '@/features/vitrine-premium/lib/protocol-originals'
@@ -24,9 +24,12 @@ export async function inspectShowcasePdf(input: unknown, data: Buffer) {
   catch { throw new ShowcaseStateError(400, 'INVALID_SYNTHETIC_DOCUMENT') }
 }
 
-export async function listShowcaseDocuments(client: PoolClient, scope: string, generation: string): Promise<ReviewAttachment[]> {
-  const { rows } = await client.query(`SELECT id,patient_id,group_id,version,name,category,sha256,pages,archived,created_at,octet_length(data) AS bytes
-    FROM h47_showcase.documents WHERE scope=$1 AND generation=$2 ORDER BY created_at DESC,id`, [scope, generation])
+export async function listShowcaseDocuments(client: Prisma.TransactionClient, scope: string, generation: string): Promise<ReviewAttachment[]> {
+  const rows = await client.$queryRaw<Array<{
+    id:string; patient_id:string; group_id:string; version:number; name:string; category:ReviewAttachment['category']
+    sha256:string; pages:number; archived:boolean; created_at:Date; bytes:number
+  }>>`SELECT id,patient_id,group_id,version,name,category,sha256,pages,archived,created_at,octet_length(data) AS bytes
+    FROM h47_showcase.documents WHERE scope=${scope} AND generation=${generation}::uuid ORDER BY created_at DESC,id`
   return rows.map(row => {
     const url = showcaseStatePath + '/documento/' + row.id
     return { id: row.id, patientId: row.patient_id, groupId: row.group_id, version: row.version, name: row.name,
@@ -35,10 +38,10 @@ export async function listShowcaseDocuments(client: PoolClient, scope: string, g
   })
 }
 
-export async function storeShowcaseDocument(client: PoolClient, scope: string, file: Awaited<ReturnType<typeof inspectShowcasePdf>>) {
+export async function storeShowcaseDocument(client: Prisma.TransactionClient, scope: string, file: Awaited<ReturnType<typeof inspectShowcasePdf>>) {
   const { generation, operationId, patientId, groupId, name, category, data, sha256, pages } = file
-  const { rows: [previous] } = await client.query(`SELECT patient_id,name,category,sha256,group_id FROM h47_showcase.documents
-    WHERE scope=$1 AND generation=$2 AND id=$3`, [scope, generation, operationId])
+  const [previous] = await client.$queryRaw<{patient_id:string;name:string;category:string;sha256:string;group_id:string}[]>`SELECT patient_id,name,category,sha256,group_id FROM h47_showcase.documents
+    WHERE scope=${scope} AND generation=${generation}::uuid AND id=${operationId}::uuid`
   if (previous) {
     if (previous.patient_id !== patientId || previous.name !== name || previous.category !== category ||
         previous.sha256 !== sha256 || (groupId && previous.group_id !== groupId)) {
@@ -46,20 +49,20 @@ export async function storeShowcaseDocument(client: PoolClient, scope: string, f
     }
     return false
   }
-  const { rows: [quota] } = await client.query(`SELECT count(*) AS count,coalesce(sum(octet_length(data)),0) AS bytes
-    FROM h47_showcase.documents WHERE scope=$1`, [scope])
+  const [quota] = await client.$queryRaw<{count:bigint;bytes:bigint}[]>`SELECT count(*) AS count,coalesce(sum(octet_length(data)),0) AS bytes
+    FROM h47_showcase.documents WHERE scope=${scope}`
   if (Number(quota.count) >= 200 || Number(quota.bytes) + data.length > 104857600) {
     throw new ShowcaseStateError(409, 'SYNTHETIC_DOCUMENT_LIMIT')
   }
   let version = 1
   if (groupId) {
-    const { rows: [group] } = await client.query(`SELECT version FROM h47_showcase.documents
-      WHERE scope=$1 AND generation=$2 AND patient_id=$3 AND group_id=$4 ORDER BY version DESC LIMIT 1`, [scope,generation,patientId,groupId])
+    const [group] = await client.$queryRaw<{version:number}[]>`SELECT version FROM h47_showcase.documents
+      WHERE scope=${scope} AND generation=${generation}::uuid AND patient_id=${patientId} AND group_id=${groupId}::uuid ORDER BY version DESC LIMIT 1`
     if (!group) throw new ShowcaseStateError(404, 'SYNTHETIC_DOCUMENT_NOT_FOUND')
     version = group.version + 1
   }
-  await client.query(`INSERT INTO h47_showcase.documents
+  await client.$executeRaw`INSERT INTO h47_showcase.documents
     (scope,generation,id,patient_id,group_id,version,name,category,data,sha256,pages)
-    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`, [scope,generation,operationId,patientId,groupId??operationId,version,name,category,data,sha256,pages])
+    VALUES (${scope},${generation}::uuid,${operationId}::uuid,${patientId},${groupId??operationId}::uuid,${version}::int,${name},${category},${data},${sha256},${pages}::int)`
   return true
 }

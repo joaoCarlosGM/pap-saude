@@ -11,7 +11,7 @@ import '@/components/premium/premium.css'
 import { DemoProvider, useDemo } from '@/features/vitrine-premium/components/demo/DemoProvider'
 import DemoOnboarding from '@/features/vitrine-premium/components/demo/DemoOnboarding'
 import DemoDialogs from '@/features/vitrine-premium/components/demo/DemoDialogs'
-function Workspace({children}:{children:React.ReactNode}) {
+function Workspace({children,courses}:{courses:boolean;children:React.ReactNode}) {
   const demo=useDemo(), router=useRouter(), pathname=usePathname()
   const workspace = useRef<HTMLDivElement>(null)
   const timer=useRef<ReturnType<typeof setTimeout>|null>(null), main=useRef<HTMLElement>(null), navigating=useRef(false)
@@ -55,7 +55,7 @@ function Workspace({children}:{children:React.ReactNode}) {
     timer.current=setTimeout(()=>{router.push(next.pathname+next.search+next.hash);timer.current=setTimeout(()=>{delete document.documentElement.dataset.vitrineLeaving},1600)},100)
   }
   return <div ref={workspace} data-vitrine-premium onClickCapture={navigate} className="flex h-dvh overflow-hidden bg-gray-50">
-    <Sidebar open={demo.mainMenuOpen} onClose={demo.closeMainMenu}/>
+    <Sidebar courses={courses} open={demo.mainMenuOpen} onClose={demo.closeMainMenu}/>
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       <div className="shrink-0 border-b border-slate-200 bg-white p-2 md:hidden">
         <button type="button" aria-label="Abrir menu" aria-expanded={demo.mainMenuOpen} onClick={demo.openMainMenu}
@@ -67,6 +67,6 @@ function Workspace({children}:{children:React.ReactNode}) {
     <DemoOnboarding/>
   </div>
 }
-export default function DashboardShell({children,snapshot}:{children:React.ReactNode;snapshot?:import('../../lib/demo/persistence').ShowcaseSnapshot}) {
-  return <DemoProvider snapshot={snapshot}><CourseMemory><Workspace>{children}</Workspace></CourseMemory></DemoProvider>
+export default function DashboardShell({children,snapshot,initialDay,courses=false}:{courses?:boolean;initialDay:string;children:React.ReactNode;snapshot?:import('../../lib/demo/persistence').ShowcaseSnapshot}) {
+  return <DemoProvider initialDay={initialDay} snapshot={snapshot}><CourseMemory><Workspace courses={courses}>{children}</Workspace></CourseMemory></DemoProvider>
 }

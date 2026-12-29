@@ -1,0 +1,70 @@
+ID,implementação ou requisito,teste,estágio,revisão de referência,insumo ou evidência,pendência,resultado atual
+P01,Persistência e escopo clínico,"clinical, schema-parity e registration-access",laboratório clínico,b269544,V09 e V14,paridade institucional e reinício da imagem,PENDING CI
+P02,LMS,lab-courses e certificate,beta1:lms e laboratório,b269544,V09,seed limpo e candidato,PENDING CI
+P03,H47,showcase.spec,commercial-browser,b269544,V19,novas larguras e auditoria ativa,PENDING CI
+P04,Matriz funcional,R01–R39,vários,b269544,MATRIZ-HOMOLOGACAO.csv,execução integral na candidata,NOT RUN
+P05,Admin,R01–R10,"parcial, sem E2E integral",b269544,R03-04,"adesão, organizações, usuários",NOT RUN
+P06,Segurança,"SQL, npm audit, Trivy",guard e scan,b269544,V08 e V11,"triagem, dependências e imagens",BLOCKED
+P07,Protocolos,R23,sem gate jurídico,b269544,R03-03,validação externa CTO,BLOCKED
+P08,Cobertura,R35,sem gate global no workflow,b269544,R03-06,linhas e branches,NOT RUN
+V01,Continuidade,upgrade-continuity,upgrade,b269544,81a2992,Prisma completo,PENDING CI
+V02,Cópia,validate-beta1-copy,manual,b269544,81a2992,cópia descartável,NOT RUN
+V03,Seed,seed-isolated,seed,b269544,81a2992,replay e restauração,PENDING CI
+V04,Versão,run-isolated,upgrade,b269544,81a2992,Prisma completo,PENDING CI
+V05,Insumos OCI,review-contract,contratos,b269544,97d2aaa,verificar pacote real,PENDING CI
+V06,Conversão OCI,release-identity,H47,b269544,97d2aaa,digests de registro,BLOCKED
+V07,Rollback,promotion e restore,H47 SQL,b269544,a392bff,promoção descartável real,BLOCKED
+V08,SQL,workspace-sql,guard,b269544,8029c01,nenhuma para o controle local,PASS
+V09,P01,clinical e lab-courses,check-lab,b269544,ff81fa1,revalidar ciclo alterado,PENDING CI
+V10,Reinício e importação,stack-restart e import-review,lab e seal,b269544,ff81fa1,runner,PENDING CI
+V11,Fixture SQL,row-lock-policy,beta1:unit,b269544,380c680,nenhuma local,PASS
+V12,Integridade,isolation e manifesto,unit,b269544,ci-local,sem alteração de hashes,PASS
+V13,Dependências,runner-check,setup,b269544,b269544,runner remoto,PENDING CI
+V14,SQL sintético,provision-audit,lab e H47,b269544,380c680,imagem H47 com 002,PENDING CI
+V15,Temporários,oci-review V15,inventory,b269544,aa0c4aa,pico real do runner,PENDING CI
+V16,ACL e drift,preventive e upgrade-continuity,upgrade,b269544,380c680,restore Prisma,PENDING CI
+V17,Processos,lab-web.test e stack-restart,lab,b269544,b269544,Next e bancos juntos,PENDING CI
+V18,Transporte,verifyImported,seal,b269544,aa0c4aa,Skopeo e OCI reais,PENDING CI
+V19,Telas,h47-parity,commercial-browser,b269544,b269544,E2E 4 larguras,PENDING CI
+V20,Diagnóstico,preflight e controle negativo,local,b269544,ci-local,nenhuma local,PASS
+V21,Rastreabilidade,conferência dos IDs,local,b269544,MATRIZ-CI-V21.csv,atualizar com próximo CI,PASS
+R01,Acesso,Entrar e tentar sessão revogada,sem jornada integral neste CI,b269544,MATRIZ-HOMOLOGACAO.csv R01 histórico PASS 14c7ddb / 0572f62 / 24f8381,MFA exigido e revogação respeitada,NOT RUN
+R02,Adesão,Aprovar solicitação duas vezes,sem jornada integral neste CI,b269544,MATRIZ-HOMOLOGACAO.csv R02 histórico NOT RUN 0572f62,Uma UBS no município correto,NOT RUN
+R03,Convites,Aceitar e reutilizar convite,sem jornada integral neste CI,b269544,MATRIZ-HOMOLOGACAO.csv R03 histórico PASS 7c15182 / 24f8381,Segundo uso recusado,NOT RUN
+R04,Recuperação,Solicitar reset e testar expiração,sem jornada integral neste CI,b269544,MATRIZ-HOMOLOGACAO.csv R04 histórico PASS 24f8381,Sem reuso ou envio externo,NOT RUN
+R05,Organizações,"Criar empresa, município e UBS e trocar contexto",sem jornada integral neste CI,b269544,MATRIZ-HOMOLOGACAO.csv R05 histórico NOT RUN 24f8381 / 0572f62,Hierarquia e filtros preservados,NOT RUN
+R06,Permissões,Atribuir e remover perfil do profissional,sem jornada integral neste CI,b269544,MATRIZ-HOMOLOGACAO.csv R06 histórico PASS 24f8381 / 24f8381 + 7e1e304,Perda de acesso efetiva,NOT RUN
+R07,Usuários,Editar e inativar usuário de teste,sem jornada integral neste CI,b269544,MATRIZ-HOMOLOGACAO.csv R07 histórico NOT RUN 0572f62 / 24f8381,Dados persistem e acesso cessa,NOT RUN
+R08,LMS,"Criar curso, aula e avaliação e publicar",beta1:lms e lab LMS,b269544,MATRIZ-HOMOLOGACAO.csv R08 histórico PASS 14c7ddb / 59cb58c,Visibilidade apenas após publicação,PENDING CI
+R09,Auditoria,Consultar ações anteriores por período,sem jornada integral neste CI,b269544,MATRIZ-HOMOLOGACAO.csv R09 histórico PASS 24f8381,"Atores, ações e contexto íntegros",NOT RUN
+R10,Comercial,Convidar conta global e revisar aceite,sem jornada integral neste CI,b269544,MATRIZ-HOMOLOGACAO.csv R10 histórico PASS 7c15182 / 76bc241,Acesso apenas comercial,NOT RUN
+R11,Login,Entrar com MFA e abrir área alheia,sem jornada integral neste CI,b269544,MATRIZ-HOMOLOGACAO.csv R11 histórico NOT RUN 14c7ddb / 0572f62 / 76bc241,Rota permitida abre e cruzamento negado,NOT RUN
+R12,Dashboard,Abrir e filtrar indicadores,H47 parcial,b269544,MATRIZ-HOMOLOGACAO.csv R12 histórico NOT RUN 0bd83de + extensão b496775,Totais iguais à massa do perfil,PENDING CI
+R13,Registro,Percorrer cinco etapas F1 e salvar,"lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R13 histórico PASS 0bd83de + extensão b496775,"Registro único, sem score e releitura fiel",PENDING CI
+R14,Precisão,Digitar 37.55 em F1,"lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R14 histórico PASS 0bd83de + extensão b496775,Estado inválido,PENDING CI
+R15,Resultado,Corrigir para 37.5 e ver resultado,"lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R15 histórico PASS 0bd83de + extensão b496775,Painel sem classificação,PENDING CI
+R16,PAP-ID,"Buscar, emitir cartão e ler QR",H47 parcial,b269544,MATRIZ-HOMOLOGACAO.csv R16 histórico NOT RUN 24f8381 + 7e1e304,Identidade correta sem dados no QR,PENDING CI
+R17,Exportação,Baixar PNG e PDF da carteira,H47 parcial,b269544,MATRIZ-HOMOLOGACAO.csv R17 histórico NOT RUN 24f8381 + 7e1e304,Arquivos legíveis e vinculados ao titular,PENDING CI
+R18,Revogação,Revogar e tentar QR antigo,"lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R18 histórico PASS 24f8381 + 7e1e304,Resolução recusada,PENDING CI
+R19,Atendimento,Localizar F1 e abrir detalhes,"lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R19 histórico NOT RUN 0bd83de + extensão b496775 / 24f8381 + 7e1e304,Sem duplicação nem dados de outro ator,PENDING CI
+R20,Histórico,Abrir prontuário antigo e novo,"lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R20 histórico NOT RUN 0bd83de + extensão b496775,Versão e dados históricos preservados,PENDING CI
+R21,Agenda,"Criar, reagendar e reabrir em outro navegador","lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R21 histórico NOT RUN 24f8381 + 7e1e304 / 0bd83de + extensão b496775,Novo horário persistido no servidor,PENDING CI
+R22,Documentos,"Anexar, abrir e tentar acesso alheio",H47 parcial,b269544,MATRIZ-HOMOLOGACAO.csv R22 histórico PASS 24f8381 + 7e1e304,Integridade e escopo preservados,PENDING CI
+R23,Protocolos,"Filtrar, abrir versão e conferir licença do PDF",sem jornada integral neste CI,b269544,MATRIZ-HOMOLOGACAO.csv R23 histórico BLOCKED 7ecedce / 0bd83de + extensão b496775,Proveniência correta e autorização documentada,BLOCKED
+R24,Ferramentas,"Abrir cada ferramenta, validar entrada inválida",sem jornada integral neste CI,b269544,MATRIZ-HOMOLOGACAO.csv R24 histórico NOT RUN 0bd83de + extensão b496775,Erro sem gerar conduta,NOT RUN
+R25,Cursos,Abrir aula e retomar avaliação,beta1:lms e lab LMS,b269544,MATRIZ-HOMOLOGACAO.csv R25 histórico FAIL 14c7ddb / 0bd83de + extensão b496775,Progresso do usuário persistido,PENDING CI
+R26,Perfil,Editar campos permitidos e recarregar,"lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R26 histórico PASS 0bd83de + extensão b496775 | ef1dc7a,Escopo inalterado,PENDING CI
+R27,Acessibilidade,Navegar por teclado e revisar foco e contraste,H47 parcial,b269544,MATRIZ-HOMOLOGACAO.csv R27 histórico NOT RUN 14c7ddb / 0572f62 / 0bd83de + extensão b496775,Sem obstruções ou perda de foco,PENDING CI
+R28,Persistência,Reiniciar serviços e reler F1,"lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R28 histórico NOT RUN 99fc078 + 38dc674 / 0bd83de + extensão b496775 | ef1dc7a,Estado idêntico,PENDING CI
+R29,Concorrência,Repetir comando simultâneo e cruzar geração,"lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R29 histórico PASS 24f8381 + 7e1e304,Uma gravação e recusa cruzada,PENDING CI
+R30,Reset,Reiniciar massa e repetir comando anterior,"lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R30 histórico PASS 24f8381 + 7e1e304,Geração antiga recusada e outro ator preservado,PENDING CI
+R31,Falha,Interromper store isolado e repetir após retorno,"lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R31 histórico PASS 99fc078 + 38dc674,Sem fallback de memória ou duplicação,PENDING CI
+R32,Tenant,Trocar de UBS e tentar URL anterior,"lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R32 histórico PASS 561b911,Sem vazamento de prontuário,PENDING CI
+R33,Controle adicional,Registrar como colega e tentar acesso entre UBS,"lab clínico, cobertura parcial",b269544,MATRIZ-HOMOLOGACAO.csv R33 histórico PASS 38dc674,"Mesma UBS compartilha, outra não",PENDING CI
+R34,Controle adicional,Auditar lockfiles,npm audit e scan,b269544,MATRIZ-HOMOLOGACAO.csv R34 histórico PASS 38dc674,Sem altas,PENDING CI
+R35,Controle adicional,Executar cobertura de toda a base,sem jornada integral neste CI,b269544,MATRIZ-HOMOLOGACAO.csv R35 histórico NOT RUN 38dc674,Cobertura global,NOT RUN
+R36,Controle adicional,Semear e reiniciar PostgreSQL,seed,b269544,MATRIZ-HOMOLOGACAO.csv R36 histórico PASS 38dc674,Quatro UBS e oito profissionais preservados,PENDING CI
+R37,Controle adicional,Validar emissão e acesso a certificado,beta1:lms e lab LMS,b269544,MATRIZ-HOMOLOGACAO.csv R37 histórico NOT RUN 38dc674,Certificado persistido,PENDING CI
+R38,Controle adicional,Homologar imagem congelada,inventory e seal,b269544,MATRIZ-HOMOLOGACAO.csv R38 histórico BLOCKED 38dc674,Manifesto e digest OCI verificáveis,PENDING CI
+R39,Controle adicional,Promover e reverter por digest,promotion unitário,b269544,MATRIZ-HOMOLOGACAO.csv R39 histórico BLOCKED 38dc674,Identidade e compatibilidade comprovadas,BLOCKED
+R40,Controle adicional,Executar aceite no WSL,CTO,b269544,MATRIZ-HOMOLOGACAO.csv R40 histórico PENDING CTO APPROVAL 38dc674,Aceite individual do CTO,PENDING CTO APPROVAL

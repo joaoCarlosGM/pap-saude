@@ -1,0 +1,112 @@
+{
+  "onboarding": {
+    "pass": 5,
+    "fail": 0,
+    "evidencia": "onboarding.txt"
+  },
+  "adminb": {
+    "pass": 27,
+    "fail": 0,
+    "evidencia": "adminb.txt"
+  },
+  "e2eb": {
+    "pass": 5,
+    "fail": 0,
+    "evidencia": "e2eb.txt"
+  },
+  "journeyfresh": {
+    "pass": 8,
+    "fail": 0,
+    "evidencia": "journeyfresh.txt"
+  },
+  "invitesfresh": {
+    "pass": 40,
+    "fail": 0,
+    "evidencia": "invitesfresh.txt"
+  },
+  "templates": {
+    "pass": 31,
+    "fail": 0,
+    "evidencia": "templates.txt"
+  },
+  "admine": {
+    "pass": 8,
+    "fail": 0,
+    "evidencia": "admine.txt"
+  },
+  "retryadmin-http": {
+    "pass": 26,
+    "fail": 0,
+    "evidencia": "retryadmin-http.txt"
+  },
+  "retryf04-audit-idor": {
+    "pass": 10,
+    "fail": 0,
+    "evidencia": "retryf04-audit-idor.txt"
+  },
+  "retryrole-adversarial": {
+    "pass": 10,
+    "fail": 0,
+    "evidencia": "retryrole-adversarial.txt"
+  },
+  "retryrole-governance": {
+    "pass": 6,
+    "fail": 0,
+    "evidencia": "retryrole-governance.txt"
+  },
+  "f04-operations": {
+    "pass": 8,
+    "fail": 0,
+    "evidencia": "f04-operations.txt"
+  },
+  "admin-mfa": {
+    "pass": 8,
+    "fail": 0,
+    "evidencia": "admin-mfa.txt"
+  },
+  "lms": {
+    "pass": 13,
+    "fail": 0,
+    "evidencia": "lms.txt"
+  },
+  "beta2": {
+    "pass": 10,
+    "fail": 1,
+    "evidencia": "beta2.txt"
+  },
+  "coverage2": {
+    "pass": 4,
+    "fail": 0,
+    "evidencia": "coverage2.txt"
+  },
+  "engine": {
+    "pass": 16,
+    "fail": 0,
+    "evidencia": "engine.txt"
+  },
+  "measured": {
+    "pass": 142,
+    "fail": 0,
+    "evidencia": "measured.txt"
+  },
+  "catalog": {
+    "pass": 17,
+    "fail": 0,
+    "evidencia": "catalog.txt"
+  },
+  "guardsFinal": {
+    "pass": 14,
+    "fail": 0,
+    "evidencia": "guardsFinal.txt"
+  },
+  "locallatest": {
+    "pass": 33,
+    "fail": 0,
+    "evidencia": "locallatest.txt"
+  },
+  "deployment": {
+    "pass": 4,
+    "fail": 0,
+    "evidencia": "deployment.txt"
+  }
+}

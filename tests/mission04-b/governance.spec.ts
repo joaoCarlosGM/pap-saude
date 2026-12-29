@@ -33,9 +33,9 @@ async function cookie(page: Page, token: string) {
   ]);
 }
 async function capture(page: Page, name: string) {
-  await mkdir("docs/evidence/missao-04-b", { recursive: true });
+  await mkdir(".test-audit/missao-04-b", { recursive: true });
   await page.screenshot({
-    path: `docs/evidence/missao-04-b/${name}.png`,
+    path: `.test-audit/missao-04-b/${name}.png`,
     fullPage: true,
     mask: [page.locator("input"), page.locator("[data-sensitive]")],
     maskColor: "#475569",

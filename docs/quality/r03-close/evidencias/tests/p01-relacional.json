@@ -1,0 +1,175 @@
+{
+  "revision": "c99a1c560575f70d986ecb35438bc467fa0cb29a",
+  "scope": "Execuções dirigidas durante o desenvolvimento. O ensaio SQL ampliou o caso P01 da suíte de seis. Sem CI integral.",
+  "checks": [
+    {
+      "command": "tsx --test tests/stability/obstetric-observation.test.ts tests/p0-remediation/clinical-registration-client.test.ts",
+      "exitCode": 0,
+      "passed": 52,
+      "failed": 0,
+      "results": [
+        "✔ preflight rejects required systolic BP before any request, including a repeated submission (2.351269ms)",
+        "✔ preflight rejects required diastolic BP before any request, including a repeated submission (0.2318ms)",
+        "✔ preflight rejects required heart rate before any request, including a repeated submission (0.172871ms)",
+        "✔ preflight rejects required respiratory rate before any request, including a repeated submission (0.295867ms)",
+        "✔ preflight rejects zero BP before any request, including a repeated submission (0.295035ms)",
+        "✔ preflight rejects fractional required integer before any request, including a repeated submission (0.219792ms)",
+        "✔ preflight rejects integer storage overflow before any request, including a repeated submission (0.18581ms)",
+        "✔ preflight rejects invalid optional numeric before any request, including a repeated submission (0.178279ms)",
+        "✔ preflight rejects non-finite numeric before any request, including a repeated submission (0.531492ms)",
+        "✔ preflight rejects temperature precision before any request, including a repeated submission (0.246152ms)",
+        "✔ preflight rejects temperature Decimal(4,1) overflow before any request, including a repeated submission (0.195505ms)",
+        "✔ preflight rejects uterine height Decimal(5,2) overflow before any request, including a repeated submission (0.160282ms)",
+        "✔ preflight rejects weight Decimal(6,2) overflow before any request, including a repeated submission (0.157358ms)",
+        "✔ preflight rejects saturation above range before any request, including a repeated submission (0.137517ms)",
+        "✔ preflight rejects negative saturation before any request, including a repeated submission (0.106811ms)",
+        "✔ preflight rejects fractional saturation before any request, including a repeated submission (1.827829ms)",
+        "✔ preflight rejects negative urine output before any request, including a repeated submission (0.127773ms)",
+        "✔ preflight rejects urine output storage overflow before any request, including a repeated submission (0.097427ms)",
+        "✔ preflight rejects missing consciousness before any request, including a repeated submission (0.138679ms)",
+        "✔ preflight rejects legacy consciousness before any request, including a repeated submission (0.121072ms)",
+        "✔ preflight rejects unsupported consciousness before any request, including a repeated submission (0.21236ms)",
+        "✔ preflight rejects unsupported proteinuria before any request, including a repeated submission (0.143847ms)",
+        "✔ preflight rejects prototype property is not proteinuria before any request, including a repeated submission (0.108344ms)",
+        "✔ preflight rejects negative uterine height before any request, including a repeated submission (0.134182ms)",
+        "✔ preflight rejects uterine height precision before any request, including a repeated submission (0.184619ms)",
+        "✔ preflight rejects fractional fetal heart rate before any request, including a repeated submission (0.1591ms)",
+        "✔ preflight rejects zero fetal heart rate before any request, including a repeated submission (0.206181ms)",
+        "✔ preflight rejects invalid fetal movement before any request, including a repeated submission (0.165019ms)",
+        "✔ preflight rejects unsupported edema before any request, including a repeated submission (0.153372ms)",
+        "✔ preflight rejects invalid bleeding before any request, including a repeated submission (0.19207ms)",
+        "✔ preflight rejects nonpositive weight before any request, including a repeated submission (0.113942ms)",
+        "✔ preflight rejects weight precision before any request, including a repeated submission (0.126381ms)",
+        "✔ preflight rejects missing name before any request, including a repeated submission (0.087181ms)",
+        "✔ preflight rejects short CPF before any request, including a repeated submission (0.071107ms)",
+        "✔ preflight rejects invalid birth date before any request, including a repeated submission (0.141513ms)",
+        "✔ preflight rejects future birth date before any request, including a repeated submission (0.091788ms)",
+        "✔ preflight rejects invalid last menstrual date before any request, including a repeated submission (0.161774ms)",
+        "✔ preflight rejects future last menstrual date before any request, including a repeated submission (0.104578ms)",
+        "✔ preflight rejects oversized complaint before any request, including a repeated submission (0.10573ms)",
+        "✔ preflight rejects oversized notes before any request, including a repeated submission (0.09913ms)",
+        "✔ a valid save uses one atomic POST and stores only its opaque UUID (26.958993ms)",
+        "✔ lost response preserves the UUID for the exact repeated request (1.746777ms)",
+        "✔ reload recovery retrieves a committed result without resubmitting the form (0.993049ms)",
+        "✔ NOT_FOUND retains the previous UUID until server cancellation creates a safe barrier (1.198209ms)",
+        "✔ a completed operation must be acknowledged before clearing its UUID for a new record (30.400809ms)",
+        "✔ a different authenticated identity never reuses another identity's saved operation (2.005307ms)",
+        "✔ unavailable durable storage fails closed before issuing a clinical POST (0.398973ms)",
+        "✔ simultaneous submissions in the same origin lock reuse one durable operation identity (1.191249ms)",
+        "✔ unavailable cross-tab locking fails closed before a clinical POST (0.458432ms)",
+        "✔ P01 blank, not assessed and explicit absence remain distinct (1.838606ms)",
+        "✔ P01 boolean observations never imply intensity or grade (0.247384ms)",
+        "✔ P01 preserve both grade spellings and reject out-of-contract terms (0.524342ms)"
+      ]
+    },
+    {
+      "command": "tsx --test tests/p0-remediation/clinical-registration.integration.test.ts",
+      "exitCode": 0,
+      "passed": 21,
+      "failed": 0,
+      "results": [
+        "✔ interruption after AUTHORIZED rolls back the entire clinical graph and retry safely completes once (1005.371292ms)",
+        "✔ interruption after CLAIMED rolls back the entire clinical graph and retry safely completes once (284.925876ms)",
+        "✔ interruption after PATIENT rolls back the entire clinical graph and retry safely completes once (254.365871ms)",
+        "✔ interruption after PREGNANCY rolls back the entire clinical graph and retry safely completes once (344.755157ms)",
+        "✔ interruption after ENCOUNTER rolls back the entire clinical graph and retry safely completes once (292.981982ms)",
+        "✔ interruption after STARTED rolls back the entire clinical graph and retry safely completes once (273.629284ms)",
+        "✔ interruption after VITALS rolls back the entire clinical graph and retry safely completes once (329.004177ms)",
+        "✔ interruption after OBSTETRICS rolls back the entire clinical graph and retry safely completes once (460.644125ms)",
+        "✔ interruption after EVALUATED rolls back the entire clinical graph and retry safely completes once (415.051494ms)",
+        "✔ interruption after COMPLETED rolls back the entire clinical graph and retry safely completes once (356.700103ms)",
+        "✔ interruption after FINALIZED rolls back the entire clinical graph and retry safely completes once (534.989733ms)",
+        "✔ concurrent same-key submissions create exactly one graph, result, completion audit and activity (1183.409292ms)",
+        "✔ same-key different payload is a conflict and cannot alter the original record (702.12771ms)",
+        "✔ HTTP response lost after COMMIT is recovered through GET and repeated POST without duplication (824.885377ms)",
+        "✔ interactive transaction timeout leaves no partial graph and same-key retry remains valid (1913.15091ms)",
+        "✔ cancel tombstone rejects a late original POST and survives repeated cancellation (419.060189ms)",
+        "✔ cancel racing an already claimed POST returns the committed result and cannot delete it (522.884176ms)",
+        "✔ invalid payload and unknown fields fail before any graph write (107.681583ms)",
+        "✔ CSRF, missing identity headers, queries and oversized bodies fail closed (55.245743ms)",
+        "✔ tenant, role and session are revalidated for replay and status; Admin and Commercial gain no implicit clinical access (978.64213ms)",
+        "✔ pending claim cannot commit; terminal operations cannot be edited, deleted or truncated (251.50998ms)"
+      ]
+    },
+    {
+      "command": "tsx --test tests/stability/clinical.test.ts",
+      "exitCode": 0,
+      "passed": 6,
+      "failed": 0,
+      "results": [
+        "✔ R03 operational policy is shared and never released by the synthetic client (2.201233ms)",
+        "✔ R03 isolated stores, sessions, replay and reset (1381.32479ms)",
+        "✔ R03 identical persisted chart, cards, attachments and appointment contracts in both contexts (4006.155456ms)",
+        "✔ R03 scoped commands reject unknown resources, stale agenda updates and actor substitution (535.220218ms)",
+        "✔ P01 equivalent observations persist across Prisma and both synthetic stores (889.058475ms)",
+        "✔ R32 explicit session scope, stale writes and revoked unit isolation (2068.919025ms)"
+      ]
+    },
+    {
+      "command": "tsx --test --test-name-pattern=\"P01 equivalent\" tests/stability/clinical.test.ts",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "results": [
+        "✔ P01 equivalent observations persist across Prisma and both synthetic stores (1706.744771ms)"
+      ]
+    },
+    {
+      "command": "tsx --test --test-name-pattern=\"migration manifest\" tests/admin-beta-deployment/deployment.test.ts",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "results": [
+        "✔ migration manifest is exact; infrastructure pins Alpine, deployment quarantine and local database isolation (165.153168ms)"
+      ]
+    },
+    {
+      "command": "node --test tests/vitrine-premium/isolation.test.mjs",
+      "exitCode": 0,
+      "passed": 9,
+      "failed": 0,
+      "results": [
+        "✔ accessibility styles stay inside synthetic surfaces and cannot import external assets (2.562938ms)",
+        "✔ Premium runtime dependency graph never imports operational code, database or clinical APIs (3.727487ms)",
+        "✔ no root operational route literal in synthetic components; only explicit Commercial return escapes namespace (3.354434ms)",
+        "✔ R03 freezes each workspace change and rejects a byte mutation (6.527633ms)",
+        "✔ Beta1 preserves authentication, clinical contracts, KPIs and all historical migrations; LMS additions are isolated (576.547169ms)",
+        "✔ destination exception rejects challenge, MFA, session, onboarding, scope and write bypasses (9.185806ms)",
+        "✔ all showcase server leaves retain explicit commercial guard before mounting Premium and query rejection (0.416749ms)",
+        "✔ H46 security patch rejects unauthorized dependency mutations (32.082657ms)",
+        "✔ R03 hydration changes only the source of the dashboard civil day (0.676751ms)"
+      ]
+    },
+    {
+      "command": "node --import ./tests/protocols/load.mjs --test tests/protocols/catalog.test.mjs",
+      "exitCode": 0,
+      "passed": 14,
+      "failed": 0,
+      "results": [
+        "✔ R03 reviewed source bytes (2.758584ms)",
+        "✔ exactly three reported, unapproved references; missing PDFs never acquire an URL (1.029865ms)",
+        "✔ schema rejects unknown fields, fabricated approval, source URLs, bad hashes and duplicated checklist ids (1.312651ms)",
+        "✔ search normalizes accents/case and matches code, keyword and combined finite filters (1.373824ms)",
+        "✔ all twelve finite deep links have stable query contracts and preserve the allowed pathname (5.026667ms)",
+        "✔ unknown, duplicated, cross-tenant and traversal query values are denied (0.228795ms)",
+        "✔ fourth protocol is accepted by data alone and uses the same renderer and four tabs (28.388139ms)",
+        "✔ SSR preserves explicit missing PDF and disables every document action without fake downloads (8.119105ms)",
+        "✔ loading, genuine empty catalogue, error and missing-data states render without false success (15.586166ms)",
+        "✔ checklist and flow are documentary-only and do not create clinical actions or persistence (20.548427ms)",
+        "✔ derived six-step tutorial does not navigate to paused modules and frozen core is unchanged (15.037919ms)",
+        "✔ commercial guards remain before query parsing and the original course player stays guarded (64.793682ms)",
+        "✔ original-document page deep links are bounded integers and remain exclusive to that tab (0.617452ms)",
+        "✔ private document capabilities cannot redirect the PDF renderer to arbitrary or clinical URLs (10.100255ms)"
+      ]
+    },
+    {
+      "command": "tsx tests/stability/restart.ts before | offline | after (etapas separadas)",
+      "exitCode": 0,
+      "results": [
+        "PASS before two synthetic stores",
+        "PASS offline two synthetic stores",
+        "PASS after two synthetic stores"
+      ]
+    }
+  ]
+}

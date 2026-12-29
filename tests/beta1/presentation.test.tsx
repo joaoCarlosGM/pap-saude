@@ -17,8 +17,8 @@ test('all supplied hero assets contain only passive abstract SVG primitives',()=
  const files=readdirSync('public/brand/banners');assert.equal(files.length,16);
  for(const f of files){const svg=readFileSync('public/brand/banners/'+f,'utf8');assert.doesNotMatch(svg,/<(?:script|image|foreignObject|use|iframe)\b|onload=|href=|https?:\/\/(?!www.w3.org\/2000\/svg)/i);}
 });
-test('approved operational dashboard and synthetic KPI engine remain byte-identical',()=>{
- for(const p of ['src/server/clinical-dashboard/clinical-dashboard.service.ts','src/components/dashboard/ClinicalDashboardView.tsx','src/features/vitrine-premium/lib/demo/meows.ts']){
+test('operational dashboard, canonical engine and draft policy retain their historical bytes',()=>{
+ for(const p of ['src/server/clinical-dashboard/clinical-dashboard.service.ts','src/components/dashboard/ClinicalDashboardView.tsx','src/server/meows/meows-engine.ts','src/server/meows/meows-policy.v1-draft.ts','src/server/meows/meows-scoring.ts']){
   const baseline=execFileSync('git',['show',`c7b1d755:${p}`],{encoding:'utf8',stdio:['ignore','pipe','ignore']});assert.equal(readFileSync(p,'utf8'),baseline,p);
  }
 });

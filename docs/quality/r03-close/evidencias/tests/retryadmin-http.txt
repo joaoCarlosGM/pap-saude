@@ -1,0 +1,34 @@
+✔ admin API rejects unauthenticated access (718.254551ms)
+✔ PAP admin can create a municipality under PAP (869.854475ms)
+✔ municipal admin lists only its municipality and direct health units (616.434737ms)
+✔ municipal admin cannot create health unit under another municipality (633.909129ms)
+✔ cross-tenant organization mutation and nonexistent organization are externally indistinguishable (568.065287ms)
+✔ admin user directory does not expose users from another municipality (704.506104ms)
+✔ admin mutation rejects untrusted Origin (555.501565ms)
+✔ professional invitation creates only an INVITED membership and stores no plaintext token (713.91895ms)
+✔ municipal admin cannot invite a professional into another municipality (627.449675ms)
+✔ invitation activates password membership and professional role exactly once (1349.754046ms)
+✔ invitation acceptance rejects untrusted Origin (569.371297ms)
+✔ onboarding progress is private to the authenticated user (687.744628ms)
+✔ onboarding completion persists and replay can restart it (751.147969ms)
+✔ onboarding versions are independent (617.623713ms)
+✔ onboarding mutation rejects untrusted Origin (796.292531ms)
+✔ PAP admin can list the system role matrix (689.196099ms)
+✔ municipal admin cannot see global or foreign role assignments (710.480696ms)
+✔ PAP admin can assign scoped system role to an active member (905.877354ms)
+✔ municipal admin cannot escalate privileges through role assignment API (695.862211ms)
+✔ PAP admin can revoke a non-critical role assignment (726.47405ms)
+✔ last active PAP admin cannot be revoked (620.352552ms)
+✔ PAP admin security posture exposes no credential secrets (593.298411ms)
+✔ municipal admin cannot access global security console (739.074992ms)
+✔ PAP admin can revoke one target session without revoking the others (608.477457ms)
+✔ PAP admin can revoke all sessions of another user (625.064409ms)
+✔ PAP admin MFA reset revokes factors recovery credentials challenges and sessions (612.380134ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28974.363651

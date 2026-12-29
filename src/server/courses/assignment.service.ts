@@ -13,7 +13,7 @@ export async function availableCourses(token:string,organizationId:string){retur
  });}
 export async function eligibleMembers(tx:Prisma.TransactionClient,userId:string,organizationId:string){
  await requireUnit(tx,userId,organizationId,PERMISSIONS.COURSE_ASSIGN);
- const rows=await tx.membership.findMany({where:{organizationId,status:'ACTIVE',userId:{not:userId},user:{isActive:true,roleAssignments:{some:{organizationId,role:{key:'PROFESSIONAL',system:true}}}}},select:{userId:true,user:{select:{displayName:true}}},orderBy:{userId:'asc'},take:1001});
+ const rows=await tx.membership.findMany({where:{organizationId,status:'ACTIVE',userId:{not:userId},user:{isActive:true,roleAssignments:{some:{organizationId,role:{key:{in:['PROFESSIONAL','R03_LAB_LEARNER']},system:true}}}}},select:{userId:true,user:{select:{displayName:true}}},orderBy:{userId:'asc'},take:1001});
  if(rows.length>1000)fail('COURSE_TEAM_TOO_LARGE');
  const result=[];for(const row of rows)if((await authorize({userId:row.userId,permission:PERMISSIONS.COURSE_PROGRESS_OWN_READ,organizationId},tx)).allowed)result.push({id:row.userId,name:row.user.displayName});return result;
 }

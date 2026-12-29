@@ -1,0 +1,41 @@
+✔ P0 fixed profile is disjoint from every legacy resource and cannot be mutated (1.005945ms)
+✔ P0 URL boundary rejects legacy, production, ambiguous, cross-profile and socket targets (0.309316ms)
+✔ P0 resource ownership denies legacy labels/volumes/ports, bind mounts and public bindings (0.421695ms)
+✔ CLI requires an explicit known P0 selector and blocks profile mixing before any operation (0.307243ms)
+✔ isolated launcher initializes once, preserves credentials, migrates only marked P0 and resumes without deleting data (1651.837933ms)
+✔ wrong marker and cross-profile config fail before migrations; production and .env are refused (901.741544ms)
+✔ legacy checkout and symlinked private directory are rejected without reading credentials or calling Docker (99.302251ms)
+✔ partial/foreign P0 resources fail closed: foreign-label (170.265692ms)
+✔ partial/foreign P0 resources fail closed: foreign-volume (179.670065ms)
+✔ partial/foreign P0 resources fail closed: other-consumer (246.398008ms)
+✔ partial/foreign P0 resources fail closed: unmarked-populated (263.057948ms)
+✔ owned empty partial volume recovers safely; marker is never rewritten on resume (1202.976937ms)
+✔ private env-file symlink and inherited Docker remote context are blocked before resource access (139.270553ms)
+✔ independent P0 setups generate new random secrets and never inherit production key values (88.91038ms)
+✔ local database policy refuses all remote, default-port and ambiguous targets (0.873605ms)
+✔ only explicitly local Docker transports are accepted (0.554044ms)
+✔ container isolation rejects bind mounts, foreign volumes and public bindings (1.198014ms)
+✔ private local credentials and captured tokens are excluded from Git and Docker contexts (1.031774ms)
+✔ P0 fixed profile is disjoint from every legacy resource and cannot be mutated (0.983361ms)
+✔ P0 URL boundary rejects legacy, production, ambiguous, cross-profile and socket targets (0.341755ms)
+✔ P0 resource ownership denies legacy labels/volumes/ports, bind mounts and public bindings (0.389076ms)
+✔ CLI requires an explicit known P0 selector and blocks profile mixing before any operation (0.359641ms)
+✔ isolated launcher initializes once, preserves credentials, migrates only marked P0 and resumes without deleting data (1733.620414ms)
+✔ wrong marker and cross-profile config fail before migrations; production and .env are refused (810.822769ms)
+✔ legacy checkout and symlinked private directory are rejected without reading credentials or calling Docker (78.10009ms)
+✔ partial/foreign P0 resources fail closed: foreign-label (174.563314ms)
+✔ partial/foreign P0 resources fail closed: foreign-volume (163.243717ms)
+✔ partial/foreign P0 resources fail closed: other-consumer (273.742385ms)
+✔ partial/foreign P0 resources fail closed: unmarked-populated (263.380395ms)
+✔ owned empty partial volume recovers safely; marker is never rewritten on resume (1166.131569ms)
+✔ private env-file symlink and inherited Docker remote context are blocked before resource access (130.858539ms)
+✔ independent P0 setups generate new random secrets and never inherit production key values (83.212767ms)
+✔ unified profile rejects readable private configuration before any Docker operation (80.775607ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10083.295006

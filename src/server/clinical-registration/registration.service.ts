@@ -4,13 +4,11 @@ import { AuditOutcome, Prisma, type ClinicalRegistrationOperation } from "@prism
 import { db } from "../db/client";
 import { validateSession } from "../auth/session.service";
 import { InvalidSessionError, ExpiredSessionError, RevokedSessionError, InactiveSessionUserError } from "../auth/session.errors";
-import { requirePermission } from "../iam/authorization.service";
+import { requireRegistrationAccess } from "../iam/registration-access";
 import { AccessDeniedError } from "../iam/authorization.errors";
-import { PERMISSIONS } from "../iam/permissions";
-import { createPatient, findPatientByCpf } from "../patients/patient.service";
+import { registrationPatient, registrationPregnancy } from "../registration-repository";
 import { PatientCpfConflictError } from "../patients/patient.errors";
 import { hasActivePatientOrganizationLink, linkPatientToOrganization } from "../patients/patient-organization.service";
-import { createPregnancy, getActivePregnancyForPatient } from "../pregnancies/pregnancy.service";
 import { ActivePregnancyConflictError } from "../pregnancies/pregnancy.errors";
 import { createEncounter, startEncounter, completeEncounter } from "../encounters/encounter.service";
 import { createVitalSigns } from "../vital-signs/vital-signs.service";
@@ -24,7 +22,6 @@ export class RegistrationOperationError extends Error {
 export type RegistrationStage = "AUTHORIZED" | "CLAIMED" | "PATIENT" | "PREGNANCY" | "ENCOUNTER" | "STARTED" | "VITALS" | "OBSTETRICS" | "EVALUATED" | "COMPLETED" | "FINALIZED";
 export type RegistrationIdentity = { sessionToken: string; organizationId: string; operationKey: string };
 type Actor = { userId: string; sessionId: string; organizationId: string };
-const permissions = [PERMISSIONS.PATIENT_READ, PERMISSIONS.PATIENT_CREATE, PERMISSIONS.PREGNANCY_READ, PERMISSIONS.PREGNANCY_CREATE, PERMISSIONS.ENCOUNTER_READ, PERMISSIONS.ENCOUNTER_CREATE, PERMISSIONS.ENCOUNTER_UPDATE, PERMISSIONS.VITAL_SIGNS_CREATE, PERMISSIONS.OBSTETRIC_DATA_CREATE, PERMISSIONS.MEOWS_READ, PERMISSIONS.MEOWS_EVALUATE] as const;
 
 function identity(input: RegistrationIdentity) {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.operationKey)) throw new RegistrationInputError();
@@ -44,7 +41,7 @@ async function authorize(input: RegistrationIdentity, tx: Prisma.TransactionClie
     }
     throw error;
   }
-  for (const permission of permissions) await requirePermission({ userId: actor.user.id, organizationId: input.organizationId, permission }, tx);
+  await requireRegistrationAccess(tx, actor.user.id, input.organizationId);
   return { userId: actor.user.id, sessionId: actor.session.id, organizationId: input.organizationId };
 }
 function selector(actor: Actor, keyHash: string) {
@@ -103,7 +100,8 @@ export function createClinicalRegistrationService(options: { afterStage?: (stage
     const payload = validateRegistrationPayload(input.payload);
     // Generated timestamps never enter the fingerprint. HMAC avoids persisting
     // a dictionary-checkable unsalted digest of names or dates of birth.
-    const fingerprint = createHmac("sha256", key.operationKey).update("pap:clinical-registration:payload:v1:").update(JSON.stringify(payload)).digest("hex");
+    const sign = (value:unknown)=>createHmac("sha256", key.operationKey).update("pap:clinical-registration:payload:v1:").update(JSON.stringify(value)).digest("hex");
+    const fingerprint=sign(payload);
     let failureActor: Actor | undefined;
     let stage: RegistrationStage | "VALIDATION" = "VALIDATION";
     try {
@@ -115,25 +113,27 @@ export function createClinicalRegistrationService(options: { afterStage?: (stage
         const existing = await tx.clinicalRegistrationOperation.findUnique({ where: selector(actor, key.keyHash) });
         if (existing) {
           if (existing.status === "CANCELLED") throw new RegistrationOperationError("REGISTRATION_OPERATION_CANCELLED", 409);
-          if (existing.requestFingerprint !== fingerprint) throw new RegistrationOperationError("REGISTRATION_OPERATION_PAYLOAD_CONFLICT", 409);
+          if (existing.requestFingerprint !== fingerprint) {
+            const o=payload.obstetricData
+            const legacy=existing.status==="COMPLETED" && existing.encounterId && !o.movementDetail && !o.bleedingDetail &&
+              (!o.originalEdema || o.originalEdema===o.edema) &&
+              await tx.obstetricData.findUnique({where:{encounterId:existing.encounterId},select:{recordVersion:true}})
+            // Only reproduce the legacy serialization for replay verification. Never write its default.
+            if (!legacy || legacy.recordVersion!==1 || existing.requestFingerprint!==sign({...payload,obstetricData:{
+              uterineHeightCm:o.uterineHeightCm,fetalHeartRate:o.fetalHeartRate,fetalMovement:o.fetalMovement,
+              edema:o.edema??"NONE",bleeding:o.bleeding,weightKg:o.weightKg,complaints:o.complaints,notes:o.notes,
+            }})) throw new RegistrationOperationError("REGISTRATION_OPERATION_PAYLOAD_CONFLICT", 409);
+          }
           return { status: "COMPLETED" as const, replayed: true, registration: await completedResult(existing, actor, tx) };
         }
         const operation = await tx.clinicalRegistrationOperation.create({ data: { actorUserId: actor.userId, organizationId: actor.organizationId, keyHash: key.keyHash, requestFingerprint: fingerprint } });
         await observe("CLAIMED");
-        let patient = payload.patient.cpf ? await findPatientByCpf(payload.patient.cpf, tx) : null;
-        if (patient) {
-          // A CPF is never permission to attach a foreign tenant's chart.
-          if (!await hasActivePatientOrganizationLink(patient.id, actor.organizationId, tx)) throw new RegistrationOperationError("REGISTRATION_PATIENT_REQUIRES_REVIEW", 409);
-          if (!patient.isActive) throw new AccessDeniedError();
-        } else {
-          patient = await createPatient(payload.patient, tx);
-          await linkPatientToOrganization({ patientId: patient.id, organizationId: actor.organizationId, isPrimary: true }, tx);
-        }
+        const patient = await registrationPatient(tx,payload.patient,actor.organizationId,
+          ()=>new RegistrationOperationError("REGISTRATION_PATIENT_REQUIRES_REVIEW",409),async patientId=>{
+          await linkPatientToOrganization({patientId,organizationId:actor.organizationId,isPrimary:true},tx);
+        });
         await observe("PATIENT");
-        let pregnancy = await getActivePregnancyForPatient(patient.id, tx);
-        if (!pregnancy && (payload.pregnancy.firstPrenatal || payload.pregnancy.lastMenstrualDate)) {
-          pregnancy = await createPregnancy({ patientId: patient.id, lastMenstrualDate: payload.pregnancy.lastMenstrualDate, firstPrenatalAt: payload.pregnancy.firstPrenatal ? new Date() : null }, tx);
-        }
+        const pregnancy = await registrationPregnancy(tx,patient.id,payload.pregnancy);
         await observe("PREGNANCY");
         const encounter = await createEncounter({ patientId: patient.id, pregnancyId: pregnancy?.id ?? null, organizationId: actor.organizationId, chiefComplaint: payload.chiefComplaint }, tx);
         await observe("ENCOUNTER");

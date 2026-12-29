@@ -2,6 +2,8 @@
 # 1. BASE
 # ============================================================
 FROM node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402 AS base
+# CVE-2026-124747. Resolve signed Alpine updates only during image construction.
+RUN apk add --no-cache --upgrade busybox busybox-binsh ssl_client
 
 WORKDIR /app
 

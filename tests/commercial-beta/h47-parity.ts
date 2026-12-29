@@ -12,7 +12,7 @@ export async function capturePresentation(page: Page, origin: string, output: st
   await welcome(page, true);
 
   const samples = [];
-  for (const width of [390, 1440]) {
+  for (const width of [375, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of modules) {
       await page.goto(origin + '/vitrine/' + route);

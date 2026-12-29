@@ -1,5 +1,6 @@
 'use client'
-import { createContext, useContext, useState, useRef, useEffect, useCallback, type Dispatch, type SetStateAction } from 'react'
+import {unitCivilDay} from "../../lib/gestational-dating"
+import { useSyncExternalStore, createContext, useContext, useState, useRef, useEffect, useCallback, type Dispatch, type SetStateAction } from 'react'
 import { dashboardFrom, initialDemo, patientViews, saveDemo, type DemoState } from '@/features/vitrine-premium/lib/demo/data'
 import { editDemoProfile, type DemoProfile } from '@/features/vitrine-premium/lib/demo/profile'
 import {normalizeIdentifier} from '../../lib/demo/validation'
@@ -16,6 +17,7 @@ import {CardServiceProvider, useCardService, type CardService} from './CardServi
 import {addSyntheticIdentity,mergeDemoLedgers,type DemoLedger,type SyntheticIdentity} from '@/features/vitrine-premium/lib/pap-id'
 
 type DemoContext = {
+  referenceDay: string
   identityLedger: DemoLedger | null
   identityLedgers: DemoLedger[]
   importIdentityLedger: (ledger: unknown) => void
@@ -26,6 +28,7 @@ type DemoContext = {
   appendNote: (encounterId: string, note: SoapNote) => Promise<void>
   reset: () => Promise<void>
   durable: boolean
+  saveProfile: (patch: Partial<DemoProfile>) => Promise<void>
   updateProfile: (patch: Partial<DemoProfile>) => void
   mainMenuOpen: boolean
   conversationMenuOpen: boolean
@@ -82,7 +85,18 @@ function usePersistentShowcase(snapshot?: ShowcaseSnapshot) {
   return { state, setState, registrySnapshot, acceptSnapshot, persist }
 }
 
-export function DemoProvider({ children, snapshot }: { children: React.ReactNode; snapshot?: ShowcaseSnapshot }) {
+function subscribeDay(refresh: () => void) {
+  const timer = window.setInterval(refresh, 60_000)
+  window.addEventListener('focus', refresh)
+  return () => {
+    window.clearInterval(timer)
+    window.removeEventListener('focus', refresh)
+  }
+}
+
+export function DemoProvider({ children, snapshot, initialDay }: { initialDay: string; children: React.ReactNode; snapshot?: ShowcaseSnapshot }) {
+  // Hydrate the same civil day as SSR before subscribing to the browser clock.
+  const referenceDay = useSyncExternalStore(subscribeDay, unitCivilDay, () => initialDay)
   const registry=useCardService()
   const { state, setState, registrySnapshot, acceptSnapshot, persist } = usePersistentShowcase(snapshot)
   const hydrate = (value:DemoState) => (registry?.people ?? []).reduce((current,identity) => {
@@ -118,7 +132,7 @@ export function DemoProvider({ children, snapshot }: { children: React.ReactNode
     return () => {active = false; window.removeEventListener('pap:vitrine-chart',refresh)}
   }, [chart])
   const durableActivity = chart ? activity.filter(event => authorized.has(event.patientId)) : []
-  const views = patientViews(visible)
+  const views = patientViews(visible, referenceDay)
   const durableEncounters = views.flatMap(patient => {
     const events = durableActivity.filter(event => event.patientId === patient.id && ['consulta','soap'].includes(event.data.kind))
     if (!events.length) return []
@@ -147,7 +161,13 @@ export function DemoProvider({ children, snapshot }: { children: React.ReactNode
     async refresh() {
       const response = await fetch(showcaseStatePath, { cache: 'no-store', credentials: 'same-origin' })
       if (!response.ok) throw Error('SYNTHETIC_WORKSPACE_UNAVAILABLE')
-      return acceptSnapshot(await response.json()).ledgers
+      const next: ShowcaseSnapshot = await response.json()
+      if (next.generation !== registrySnapshot.generation) {
+        // A switch in another tab must never merge a different unit into this chart.
+        window.location.replace('/vitrine/dashboard')
+        throw Error('SYNTHETIC_GENERATION_CHANGED')
+      }
+      return acceptSnapshot(next).ledgers
     },
     async issue(patientId, operationId) {
       const updated = await persist({ kind: 'issue', patientId, operationId })
@@ -199,7 +219,7 @@ export function DemoProvider({ children, snapshot }: { children: React.ReactNode
           patient.id===`demo-patient-${current.next}` ? {...patient, agendaIdentity: identity.subject} : patient)}
       })
     },
-    durable: !!snapshot, activity:registrySnapshot?.events ?? durableActivity, state:{...visible,patients:visible.patients.filter(patient => permitted(patient.id)),encounters:merged.filter(visit => permitted(visit.paciente.id))}, save: async (data,operationId) => {
+    referenceDay, durable: !!snapshot, activity:registrySnapshot?.events ?? durableActivity, state:{...visible,patients:visible.patients.filter(patient => permitted(patient.id)),encounters:merged.filter(visit => permitted(visit.paciente.id))}, save: async (data,operationId) => {
       if (snapshot) {
         const { edemaProvenance, ...record } = data
         void edemaProvenance
@@ -257,6 +277,10 @@ export function DemoProvider({ children, snapshot }: { children: React.ReactNode
       await resetAppointments().catch(() => {})
       window.dispatchEvent(new Event('pap:vitrine-reset'))
     },
+    async saveProfile(patch){
+      if(!snapshot)throw Error('PROFILE_STORE_UNAVAILABLE')
+      await persist({kind:'profile',data:editDemoProfile(state.profile,patch),operationId:crypto.randomUUID()})
+    },
     updateProfile: patch => setState(current => ({ ...current, profile: editDemoProfile(current.profile, patch) })),
     mainMenuOpen, conversationMenuOpen,
     openMainMenu: () => { setConversationMenuOpen(false); setMainMenuOpen(true) },
@@ -273,5 +297,5 @@ export function DemoProvider({ children, snapshot }: { children: React.ReactNode
 export function useDemo() {
   const value = useContext(Context)
   if (!value) throw Error('Demo provider missing')
-  return { ...value, patients: patientViews(value.state), dashboard: dashboardFrom(value.state) }
+  return { ...value, patients: patientViews(value.state, value.referenceDay), dashboard: dashboardFrom(value.state, value.referenceDay) }
 }

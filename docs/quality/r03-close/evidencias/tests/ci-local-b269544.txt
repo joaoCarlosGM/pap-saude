@@ -1,0 +1,78 @@
+Extrato local, sem dados de conexão. Base 1bb9d19. Insumos de implementação consolidados até b269544.
+Pré-validação incremental, sem CI remoto. Últimos ajustes e testes complementares indicados abaixo.
+beta-syntax exit=0
+cms exit=0
+history exit=0
+isolation exit=0
+✔ accessibility styles stay inside synthetic surfaces and cannot import external assets (3.220882ms)
+✔ Premium runtime dependency graph never imports operational code, database or clinical APIs (25.422619ms)
+✔ no root operational route literal in synthetic components; only explicit Commercial return escapes namespace (7.476206ms)
+✔ R03 freezes each workspace change and rejects a byte mutation (9.216754ms)
+✔ Beta1 preserves authentication, clinical contracts, KPIs and all historical migrations; LMS additions are isolated (679.402729ms)
+✔ destination exception rejects challenge, MFA, session, onboarding, scope and write bypasses (11.384957ms)
+✔ all showcase server leaves retain explicit commercial guard before mounting Premium and query rejection (1.639906ms)
+✔ H46 security patch rejects unauthorized dependency mutations (37.907307ms)
+✔ R03 hydration changes only the source of the dashboard civil day (1.40423ms)
+ℹ pass 9
+ℹ fail 0
+ℹ skipped 0
+lint exit=0
+processes exit=0
+PASS group restart, port reuse and failed shutdown propagation
+runner exit=0
+✔ V09/V10 PR8 requires SQL, migration replay, clinical, LMS and offline OCI checks (14.339077ms)
+✔ V14 every disposable synthetic provisioner installs owner audit before clinical records (1.762921ms)
+✔ V16 restore rechecks privileges and schema before restart (0.272161ms)
+✔ V13 V19 mandatory runner preparation and retained parity widths (12.53977ms)
+ℹ pass 4
+ℹ fail 0
+ℹ skipped 0
+science exit=0
+sql exit=0
+✔ audited lock helper has exactly16 closed SELECT lock templates and an exact source fingerprint (21.538797ms)
+✔ lock AST rejects Unsafe execution, DML, private columns, arbitrary tables, concatenation and direct pg (30.181012ms)
+✔ repository scanner requires every reviewed file and rejects raw SQL elsewhere (2787.006828ms)
+ℹ pass 3
+ℹ fail 0
+ℹ skipped 0
+syntax-check-lab.sh exit=0
+syntax-image-inventory.sh exit=0
+syntax-import-review.sh exit=0
+syntax-lab-web.sh exit=0
+syntax-lab-web.test.sh exit=0
+syntax-restore.sh exit=0
+syntax-runner-check.sh exit=0
+syntax-seal-review.sh exit=0
+types exit=0
+Complementos após o início do coletor
+bash tests/stability/provision-audit.sh com PG_BINDIR local 16.16 exit=0
+PASS 14 forced RLS tables, owner audit, invalid revision, runtime denial, scope isolation
+node --test --test-name-pattern=V15 tests/stability/oci-review.test.mjs exit=0
+PASS 1/1 V15/V18 exported blobs survive staging cleanup and import rejects changed descriptors
+openssl cms -encrypt com os parâmetros de seal-review.sh e entrada sintética exit=0
+eslint scripts/stability/oci-review.mjs tests/stability/oci-review.test.mjs exit=0
+bash -n em preflight, runner-check, check-lab e provision-audit exit=0
+node --test tests/stability/{compatibility-ci,preventive}.test.mjs 4/4 após adicionar provision-audit
+node scripts/security/guard-f04-ci-workflow.mjs exit=0
+Controle negativo do coletor, função check extraída do script
+expected-failure exit=1 false
+later exit=0 true
+resultado agregado 1 esperado
+git diff --quiet 1bb9d19 HEAD -- src/server/meows prisma scripts/security exit=0
+Arquivos de implementação
+.github/workflows/stability-review.yml
+scripts/stability/check-lab.sh
+scripts/stability/image-inventory.sh
+scripts/stability/import-review.sh
+scripts/stability/lab-web.sh
+scripts/stability/oci-review.mjs
+scripts/stability/preflight.sh
+scripts/stability/runner-check.sh
+tests/beta1/row-lock-policy.test.mjs
+tests/beta1/run-isolated.mjs
+tests/commercial-beta/h47-parity.ts
+tests/h47/showcase-state.integration.test.ts
+tests/stability/lab-web.test.sh
+tests/stability/oci-review.test.mjs
+tests/stability/preventive.test.mjs
+tests/stability/provision-audit.sh

@@ -1,0 +1,127 @@
+{
+  "scope": "Linux local, execução dirigida por alteração durante o desenvolvimento. Não somar reexecuções ou tratar como suíte integral.",
+  "checks": [
+    {
+      "revision": "6300205",
+      "command": "tsx --test --test-name-pattern='integrity:' tests/stability/identity.test.mjs",
+      "exitCode": 0,
+      "observed": [
+        "✔ integrity: exact authorized migration and schema, historical tree preserved (47.169347ms)",
+        "✔ integrity: reject historical edits, deletion, engine changes and unapproved additions (1342.034912ms)",
+        "ℹ pass 2",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "revision": "intermediário antes da vinculação da geração em 88c86fb",
+      "command": "tsx --test tests/p0-remediation/clinical-registration.integration.test.ts",
+      "exitCode": 0,
+      "observed": [
+        "✔ interruption after AUTHORIZED rolls back the entire clinical graph and retry safely completes once (1183.12348ms)",
+        "✔ interruption after CLAIMED rolls back the entire clinical graph and retry safely completes once (328.071314ms)",
+        "✔ interruption after PATIENT rolls back the entire clinical graph and retry safely completes once (304.341579ms)",
+        "✔ interruption after PREGNANCY rolls back the entire clinical graph and retry safely completes once (523.332496ms)",
+        "✔ interruption after ENCOUNTER rolls back the entire clinical graph and retry safely completes once (293.139913ms)",
+        "✔ interruption after STARTED rolls back the entire clinical graph and retry safely completes once (288.405371ms)",
+        "✔ interruption after VITALS rolls back the entire clinical graph and retry safely completes once (378.766888ms)",
+        "✔ interruption after OBSTETRICS rolls back the entire clinical graph and retry safely completes once (537.123951ms)",
+        "✔ interruption after EVALUATED rolls back the entire clinical graph and retry safely completes once (283.456505ms)",
+        "✔ interruption after COMPLETED rolls back the entire clinical graph and retry safely completes once (322.559597ms)",
+        "✔ interruption after FINALIZED rolls back the entire clinical graph and retry safely completes once (338.670715ms)",
+        "✔ concurrent same-key submissions create exactly one graph, result, completion audit and activity (605.209159ms)",
+        "✔ same-key different payload is a conflict and cannot alter the original record (253.672304ms)",
+        "✔ HTTP response lost after COMMIT is recovered through GET and repeated POST without duplication (322.599427ms)",
+        "✔ interactive transaction timeout leaves no partial graph and same-key retry remains valid (1419.1561ms)",
+        "✔ cancel tombstone rejects a late original POST and survives repeated cancellation (362.935361ms)",
+        "✔ cancel racing an already claimed POST returns the committed result and cannot delete it (233.38033ms)",
+        "✔ invalid payload and unknown fields fail before any graph write (66.982453ms)",
+        "✔ CSRF, missing identity headers, queries and oversized bodies fail closed (68.915863ms)",
+        "✔ tenant, role and session are revalidated for replay and status; Admin and Commercial gain no implicit clinical access (399.537458ms)",
+        "✔ pending claim cannot commit; terminal operations cannot be edited, deleted or truncated (119.182373ms)",
+        "✔ P01 historical v1 replay preserves identifiers, original observations and completion audit (200.054423ms)",
+        "✔ P01 canonical encounter rejects synthetic completion on institutional DB and foreign pregnancy (283.769249ms)",
+        "ℹ pass 23",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "revision": "88c86fb",
+      "command": "tsx --test --test-name-pattern='P01 canonical encounter' tests/p0-remediation/clinical-registration.integration.test.ts",
+      "exitCode": 0,
+      "observed": [
+        "✔ P01 canonical encounter rejects synthetic completion on institutional DB and foreign pregnancy (1045.121538ms)",
+        "ℹ pass 1",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "revision": "88c86fb",
+      "command": "tsx --test --test-name-pattern='P01 equivalent|R03 isolated stores|identical persisted' tests/stability/clinical.test.ts",
+      "exitCode": 0,
+      "observed": [
+        "✔ R03 isolated stores, sessions, replay and reset (1466.735235ms)",
+        "✔ R03 identical persisted chart, cards, attachments and appointment contracts in both contexts (4933.078533ms)",
+        "✔ P01 equivalent observations persist across Prisma and both synthetic stores (1581.735416ms)",
+        "ℹ pass 3",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "revision": "88c86fb",
+      "command": "node --test --test-name-pattern='R03 freezes|Beta1 preserves' tests/vitrine-premium/isolation.test.mjs",
+      "exitCode": 0,
+      "observed": [
+        "✔ R03 freezes each workspace change and rejects a byte mutation (14.243312ms)",
+        "✔ Beta1 preserves authentication, clinical contracts, KPIs and all historical migrations; LMS additions are isolated (739.727269ms)",
+        "ℹ pass 2",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "revision": "88c86fb",
+      "command": "node --import ./tests/protocols/load.mjs --test --test-name-pattern='R03 reviewed' tests/protocols/catalog.test.mjs",
+      "exitCode": 0,
+      "observed": [
+        "✔ R03 reviewed source bytes (3.474686ms)",
+        "ℹ pass 1",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "revision": "d43d8d3",
+      "command": "node --test tests/stability/upgrade-history.test.mjs",
+      "exitCode": 0,
+      "observed": [
+        "✔ R03 upgrade: exact Git baselines and complete restore only (610.988138ms)",
+        "ℹ pass 1",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "revision": "d43d8d3",
+      "command": "tsx tests/beta1/sql-continuity.ts",
+      "exitCode": 0,
+      "observed": [
+        "PASS baseline35: seven synthetic identities, credentials, active TOTP factors, sessions, two patients and legacy notification captured privately",
+        "PASS continuity: same seven identities/password hashes/MFA/sessions, clinical links and notification; new LMS empty",
+        "PASS PostgreSQL SQL 35 -> 37 without Prisma migration runner"
+      ]
+    },
+    {
+      "revision": "db42e84",
+      "command": "node --test --test-name-pattern='R38 input binding' tests/stability/oci-review.test.mjs",
+      "exitCode": 0,
+      "observed": [
+        "✔ R38 input binding includes both relational upgrades and rejects a stale clinical schema (109.203007ms)",
+        "ℹ pass 1",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "revision": "88c86fb",
+      "command": "node scripts/security/guard-sql-injection.mjs",
+      "exitCode": 1,
+      "observed": "28 ocorrências em 5 arquivos, controle mantido."
+    }
+  ]
+}

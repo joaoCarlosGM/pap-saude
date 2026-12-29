@@ -1,0 +1,39 @@
+38dc674 R03.6: prova persistência nas duas instâncias, recusa offline e idempotência após restart
+99fc078 R03.7: semeia dois municípios, quatro UBS e dois profissionais por unidade com credenciais locais e replay seguro
+7ecedce R03.8: valida SHA real da PR, permite inicialização do catálogo Java do Trivy e testa delta exato
+b496775 R03.3: captura nove superfícies por perfil em desktop, tablet e celular
+0bd83de R03.6: limita delta do Dockerfile à atualização Alpine e trava bytes do tools e dos templates
+d28ea86 R03.2: usa agenda do servidor em áreas persistentes e separa notificações do armazenamento local
+7c15182 R03.5/8: atualiza BusyBox durante build e vincula inventário CycloneDX ao ID de cada imagem
+7e1e304 R03.6: verifica conflitos, edição da agenda, documentos e identidades entre contextos
+24f8381 R03.4/5: isola testes F04 sem DELETE da auditoria e elimina imagem remota de e-mail
+76bc241 R03.3/6: reutiliza contrato H47 completo nos dois bancos e confere releitura por colega
+8a5c9a3 R03.4: restaura aviso explícito de acesso pendente em convites
+c793be6 R03.8: isola publicação legada de pushes e PRs e adiciona validação sem credenciais de escrita
+342a42d R03.7: separa laboratório em 3860 e 16436–16438, verifica destino e propriedade
+0572f62 R03.4: preserva evidências anteriores nas jornadas de gestão e convites
+14c7ddb R03.6: verifica pins históricos e atuais e isola novas capturas de onboarding
+ceb8f9b R03.2/3: compartilha registros sintéticos por UBS, audita revisões e testa revogação, reset e tablet
+59cb58c R03.5: corrige mysql2 e dependências transitivas nos dois lockfiles (npm audit)
+3769478 Registra evidências, limites de paridade e roteiro de revisão WSL
+622c367 Isola superfícies sintéticas, centraliza avaliação no servidor e protege identidade de artefatos
+19dcb67 S0: map PR8 references, routes and integration decisions
+b622ba7 docs(regulatory): vincular evidências 5C à release congelada e aceite local
+fb7544c docs(R02): Rev03 — aceite funcional integral local e promoção CI/CD imutável
+d94bca0 docs(R02): Rev03 — aceite funcional integral local e promoção CI/CD imutável
+5506d39 docs(R02): Rev03 — aceite funcional integral local e promoção CI/CD imutável
+e645a1b docs(R02): Rev03 — aceite funcional integral local e promoção CI/CD imutável
+068f574 docs(R02): Rev03 — aceite funcional integral local e promoção CI/CD imutável
+672108c docs(quality): instituir gates rígidos de estabilização e aceite local R02
+d2cd3c2 docs(codex): preparar prompt de partida da R02 revisão 02
+87371c4 docs(R02): alinhar contrato de arquitetura, paridade e MEOWS aos 5C
+317f4c6 docs(R02): alinhar contrato de arquitetura, paridade e MEOWS aos 5C
+60f2237 docs(R02): alinhar contrato de arquitetura, paridade e MEOWS aos 5C
+3d4a6d3 docs(R02): alinhar contrato de arquitetura, paridade e MEOWS aos 5C
+fbc8581 docs(R02): substituir missão por sequência de unificação e homologação 5C
+a7bfc09 docs(architecture): registrar base canônica e fronteiras PAP Beta 1
+2e08acc docs(R02): reforçar escopo numérico e evidências de homologação 5C
+f9e09c3 docs(R02): reforçar escopo numérico e evidências de homologação 5C
+422fcc8 docs(meows): add transparency requirements and independent review gates
+1b62029 docs(regulatory): define R02 transparent MEOWS engineering mission
+f70c3a8 docs(regulatory): add R01.1 offline completion and review mission

@@ -48,6 +48,7 @@ function AppointmentForm({patients, target, actor, unit, onCreated, onClose, dra
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
+  const {durable: serverBacked} = useDemo()
   const previous = useRef<{command:ChartCommand; signature:string} | undefined>(undefined)
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -62,6 +63,7 @@ function AppointmentForm({patients, target, actor, unit, onCreated, onClose, dra
         patient, kind, slot: kind === 'solicitacao' ? null : formSlot(data),
         professional: field(data, 'professional'), unit: field(data, 'unit'), reason: field(data, 'reason'),
       }, actor)
+      if (serverBacked && (!persist || !privateIds.has(patient.id))) throw Error('CHART_UNAVAILABLE')
       if (persist && privateIds.has(patient.id)) {
         const next = agendaCommand(item,0,item.events[0].id,draft?.vaccineId)
         const signature = JSON.stringify(next.data)
@@ -185,8 +187,9 @@ function AppointmentCard({readOnly,item, actor, onUpdate, showPatient, linkedPat
 }
 
 export default function AgendaPanel({patient,draft,focusId}: {patient?: Patient; draft?: AgendaDraft; focusId?: string}) {
-  const {patients, activity, state: {profile}} = useDemo()
-  const appointments = useAppointments()
+  const {patients, activity, durable: serverBacked, state: {profile}} = useDemo()
+  const localAppointments = useAppointments()
+  const appointments = serverBacked ? [] : localAppointments
   const chart = useLongitudinal()
   const service = useCardService()
   const authorized = service?.people
@@ -235,7 +238,7 @@ export default function AgendaPanel({patient,draft,focusId}: {patient?: Patient;
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-0">
         <h2 className="font-semibold text-slate-900">Compromissos</h2>
-        <p className="text-sm text-slate-600">{chart?.enabled ? 'Novos compromissos são salvos no laboratório privado.' : service?.chart ? 'Laboratório privado e demonstrações deste navegador.' : 'Compromissos sintéticos deste navegador.'}</p>
+        <p className="text-sm text-slate-600">{serverBacked ? 'Compromissos salvos no banco sintético da unidade ou da sessão comercial.' : chart?.enabled ? 'Novos compromissos são salvos no laboratório privado.' : service?.chart ? 'Laboratório privado e demonstrações deste navegador.' : 'Compromissos sintéticos deste navegador.'}</p>
       </div>
       <Button type="button" className="min-h-11" disabled={!!patient && (!selected || chart?.loading || chart?.error)}
         onClick={() => {setMessage('');setCreating(true)}}>Novo compromisso</Button>
@@ -289,7 +292,7 @@ export default function AgendaPanel({patient,draft,focusId}: {patient?: Patient;
     </details>}
     {focused && <AppointmentCard readOnly={examples.some(item=>item.id===focused.id)} key={focused.id} item={focused} actor={actor} onUpdate={setMessage}
       onClose={() => setOpened('')} showPatient={!patient}
-      persist={privateAppointment(focused) ? command => savePrivate(focused.patient.id,command) : undefined}
+      persist={serverBacked || privateAppointment(focused) ? command => savePrivate(focused.patient.id,command) : undefined}
       vaccineId={(privateAppointment(focused)?.data as Extract<ChartCommand['data'],{kind:'agenda'}> | undefined)?.vaccineId}
       linkedPatientId={targets.find(target => target.key === focused.patient.key)?.id}/>}
   </section>
