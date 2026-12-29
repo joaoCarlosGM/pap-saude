@@ -1,0 +1,95 @@
+[v14log]
+✔ R03 upgrade: exact Git baselines and complete restore only (691.192902ms)
+✔ V01–V04 enforce application order independently of the ledger set (241.152631ms)
+ℹ pass 2
+ℹ fail 0
+ℹ skipped 0
+[v56log]
+✔ promotion reuses the approved artifacts and backs up before any deployment (5.485252ms)
+✔ promotion refuses incompatible schemas, preserves the old image on backup failure (2.002003ms)
+✔ when the candidate cannot start, promotion rolls back to the exact prior image (0.574017ms)
+✔ H47 binds release inputs to a committed Git tree and evidence bytes (246.109433ms)
+✔ H47 accepts exactly the three fixed repositories addressed by immutable digest (15.979778ms)
+✔ promotion rejects moving tags, local build and inactive web (7.754187ms)
+✔ staging has no web build, checks both model and running digest (0.691814ms)
+Checked inputs 57
+✔ V05: reject each mutated or missing file and reject additional inputs (506.981596ms)
+✔ V06: convert fixture descriptors to fixed repositories; reject reassignment and config swap (1908.058733ms)
+ℹ pass 9
+ℹ fail 0
+ℹ skipped 0
+[v60]
+Checked inputs 60
+✔ V05: reject each mutated or missing file and reject additional inputs (2259.626566ms)
+✔ V06: convert fixture descriptors to fixed repositories; reject reassignment and config swap (3341.235455ms)
+ℹ pass 2
+ℹ fail 0
+ℹ skipped 0
+[vci]
+✔ unified branch runs validation while legacy publishing stays unreachable on prod pushes (104.105304ms)
+✔ actual SQL-context gate accepts only allowlisted GitHub push/PR contexts, without contacting any database (74.571611ms)
+✔ release guard rejects adversarial workflow changes (1253.203518ms)
+✔ deploy SSH remains one command with complete arguments, without network access (210.101694ms)
+ℹ pass 4
+ℹ fail 0
+ℹ skipped 0
+[vclinic]
+✔ interruption after AUTHORIZED rolls back the entire clinical graph and retry safely completes once (1812.387665ms)
+✔ interruption after CLAIMED rolls back the entire clinical graph and retry safely completes once (648.349522ms)
+✔ interruption after PATIENT rolls back the entire clinical graph and retry safely completes once (436.718984ms)
+✔ interruption after PREGNANCY rolls back the entire clinical graph and retry safely completes once (540.813288ms)
+✔ interruption after ENCOUNTER rolls back the entire clinical graph and retry safely completes once (433.565259ms)
+✔ interruption after STARTED rolls back the entire clinical graph and retry safely completes once (439.685798ms)
+✔ interruption after VITALS rolls back the entire clinical graph and retry safely completes once (490.092429ms)
+✔ interruption after OBSTETRICS rolls back the entire clinical graph and retry safely completes once (544.830968ms)
+✔ interruption after EVALUATED rolls back the entire clinical graph and retry safely completes once (729.880095ms)
+✔ interruption after COMPLETED rolls back the entire clinical graph and retry safely completes once (548.288007ms)
+✔ interruption after FINALIZED rolls back the entire clinical graph and retry safely completes once (725.677095ms)
+✔ concurrent same-key submissions create exactly one graph, result, completion audit and activity (1318.369586ms)
+✔ same-key different payload is a conflict and cannot alter the original record (397.185361ms)
+✔ HTTP response lost after COMMIT is recovered through GET and repeated POST without duplication (518.630448ms)
+✔ interactive transaction timeout leaves no partial graph and same-key retry remains valid (1532.432254ms)
+✔ cancel tombstone rejects a late original POST and survives repeated cancellation (537.580864ms)
+✔ cancel racing an already claimed POST returns the committed result and cannot delete it (404.586714ms)
+✔ invalid payload and unknown fields fail before any graph write (93.23346ms)
+✔ CSRF, missing identity headers, queries and oversized bodies fail closed (81.784151ms)
+✔ tenant, role and session are revalidated for replay and status; Admin and Commercial gain no implicit clinical access (711.687291ms)
+✔ pending claim cannot commit; terminal operations cannot be edited, deleted or truncated (163.725154ms)
+✔ P01 historical v1 replay preserves identifiers, original observations and completion audit (225.023783ms)
+✔ P01 canonical encounter rejects synthetic completion on institutional DB and foreign pregnancy (375.825442ms)
+ℹ pass 23
+ℹ fail 0
+ℹ skipped 0
+✔ certificate requires persisted completion, ownership and a pass on this assessment (2.296617ms)
+✔ R03 operational policy is shared and never released by the synthetic client (3.448175ms)
+✔ R03 isolated stores, sessions, replay and reset (1536.640018ms)
+✔ R03 identical persisted chart, cards, attachments and appointment contracts in both contexts (4335.074324ms)
+✔ R03 scoped commands reject unknown resources, stale agenda updates and actor substitution (1240.881966ms)
+✔ P01 equivalent observations persist across Prisma and both synthetic stores (1682.471292ms)
+✔ R32 explicit session scope, stale writes and revoked unit isolation (2046.671532ms)
+✔ P01 profile is private within the same unit and revocation serializes with writes (983.389662ms)
+✔ P01 SOAP appends to a historical visit without rewriting the original snapshot (324.253794ms)
+✔ P01 blank, not assessed and explicit absence remain distinct (1.912908ms)
+✔ P01 boolean observations never imply intensity or grade (0.222416ms)
+✔ P01 preserve both grade spellings and reject out-of-contract terms (0.479884ms)
+✔ P01 active sessions must retain registration rights and an active institutional chain (1825.015094ms)
+Matched 12 tables and 81 core columns
+✔ P01 compare local synthetic schemas and institutional core columns (74.681564ms)
+ℹ pass 14
+ℹ fail 0
+ℹ skipped 0
+PASS R32 Chromium 375px, Enter, two units, same PNG URL 200/404/200 and byte equality, stale request 409, unchanged destination, no pageerrors
+PASS R26 edit, reload, retained IAM scope COMMERCIAL
+PASS R26 edit, reload, retained IAM scope PROFESSIONAL
+PASS HTTP before
+PASS HTTP offline
+PASS HTTP after
+[checklms2]
+PASS professional catalog, player reload and synthetic certificate
+PASS commercial catalog, player reload and synthetic certificate
+PASS R08/R25/R37 service paths, peer denial, separate enrollments, audit and grant revocation
+[v7restore]
+SQL migrations 37
+cd749fb8732c52ba71077484ff9b71cefa2785d93cbcb0c60665d01a2cd2040e  /tmp/check.dump
+cbddb729fd8fe46107c2e219f7ca760d477e042827c357f096105d2c946eb55d  /tmp/check.dump
+PASS restore / synthetic workspace and active triggers
